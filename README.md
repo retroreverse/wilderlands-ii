@@ -32,6 +32,8 @@ Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `
 
 > Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
 
+- **Obsidian DOS vs. NT Audit Findings (P0/P1/P2):**
+  - **Elwynor 3.00 ZIP:** Omits 93 files (69 scripts, 7 events, 5 entry files, 11 spells, 1 text file) and adds a startup licensing check.
 - **Preserved original bugs / `(sic)` quirks:**
   - `W2A.C`: /* (sic) BCC32 -k keeps the original EBP frame for these routines. */
   - `W2A.C`: /* (sic) Taking the address keeps the comparison on the BCC32 stack without volatile loads. */
