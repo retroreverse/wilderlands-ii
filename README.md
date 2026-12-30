@@ -27,3 +27,13 @@ python3 build.py --target utils  # support utilities only
 ```
 
 Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
+
+## Known Original Bugs & DOS/NT Divergences (For Future Light-Patch Pass)
+
+> Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
+
+- **Preserved original bugs / `(sic)` quirks:**
+  - `W2A.C`: /* (sic) BCC32 -k keeps the original EBP frame for these routines. */
+  - `W2A.C`: /* (sic) Taking the address keeps the comparison on the BCC32 stack without volatile loads. */
+  - `W2A.C`: /* (sic) Repeated self-assignments preserve BCC32 reference counts and register allocation. */
+
