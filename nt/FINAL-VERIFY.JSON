@@ -1,0 +1,9 @@
+{
+  "clean_build_exit": 0,
+  "cmp_exit": 0,
+  "fdiff_functions_matching": 279,
+  "fdiff_differences": 0,
+  "source_tests": 7,
+  "source_reproducibility": "5/5 identical",
+  "sha256": "8a17bcecb897786b741028c66471ac2f017cb3438453a73c69406b0c061c88c8"
+}

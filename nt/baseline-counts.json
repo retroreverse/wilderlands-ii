@@ -1,0 +1,41 @@
+{
+  "sub": {
+    "distinct": 279,
+    "occurrences": 1171
+  },
+  "data": {
+    "distinct": 609,
+    "occurrences": 2128
+  },
+  "string": {
+    "distinct": 0,
+    "occurrences": 0
+  },
+  "global": {
+    "distinct": 0,
+    "occurrences": 0
+  },
+  "shard": {
+    "distinct": 2426,
+    "occurrences": 14038
+  },
+  "labels": {
+    "distinct": 0,
+    "occurrences": 0
+  },
+  "locals": {
+    "distinct": 0,
+    "occurrences": 0
+  },
+  "padding": {
+    "distinct": 0,
+    "occurrences": 0
+  },
+  "goto": 0,
+  "storage_views": {
+    "distinct": 2
+  },
+  "field_slots": {
+    "distinct": 16
+  }
+}

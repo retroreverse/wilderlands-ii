@@ -1,0 +1,918 @@
+{
+ "thunk": {
+  "0x419e9c": [
+   "cw3220mt.DLL",
+   "__startupd"
+  ],
+  "0x419ea2": [
+   "cw3220mt.DLL",
+   "__ExceptionHandler"
+  ],
+  "0x419ea8": [
+   "cw3220mt.DLL",
+   "_memset"
+  ],
+  "0x419eae": [
+   "cw3220mt.DLL",
+   "_tolower"
+  ],
+  "0x419eb4": [
+   "cw3220mt.DLL",
+   "___debuggerDisableTerminateCallback"
+  ],
+  "0x419eba": [
+   "cw3220mt.DLL",
+   "_abort"
+  ],
+  "0x419ec0": [
+   "cw3220mt.DLL",
+   "_strcat"
+  ],
+  "0x419ec6": [
+   "cw3220mt.DLL",
+   "_mkdir"
+  ],
+  "0x419ecc": [
+   "cw3220mt.DLL",
+   "@_CatchCleanup$qv"
+  ],
+  "0x419ed2": [
+   "cw3220mt.DLL",
+   "__ErrorMessage"
+  ],
+  "0x419ed8": [
+   "cw3220mt.DLL",
+   "@__unlockDebuggerData$qv"
+  ],
+  "0x419ede": [
+   "cw3220mt.DLL",
+   "_strstr"
+  ],
+  "0x419ee4": [
+   "cw3220mt.DLL",
+   "__startup"
+  ],
+  "0x419eea": [
+   "cw3220mt.DLL",
+   "_itoa"
+  ],
+  "0x419ef0": [
+   "cw3220mt.DLL",
+   "_strcmp"
+  ],
+  "0x419ef6": [
+   "cw3220mt.DLL",
+   "_exit"
+  ],
+  "0x419efc": [
+   "cw3220mt.DLL",
+   "_memmove"
+  ],
+  "0x419f02": [
+   "cw3220mt.DLL",
+   "_flushall"
+  ],
+  "0x419f08": [
+   "cw3220mt.DLL",
+   "_rand"
+  ],
+  "0x419f0e": [
+   "cw3220mt.DLL",
+   "_srand"
+  ],
+  "0x419f14": [
+   "cw3220mt.DLL",
+   "_fclose"
+  ],
+  "0x419f1a": [
+   "cw3220mt.DLL",
+   "_toupper"
+  ],
+  "0x419f20": [
+   "cw3220mt.DLL",
+   "_strncpy"
+  ],
+  "0x419f26": [
+   "cw3220mt.DLL",
+   "_strcpy"
+  ],
+  "0x419f2c": [
+   "cw3220mt.DLL",
+   "_strlen"
+  ],
+  "0x419f32": [
+   "cw3220mt.DLL",
+   "_fgets"
+  ],
+  "0x419f38": [
+   "cw3220mt.DLL",
+   "_fopen"
+  ],
+  "0x419f3e": [
+   "cw3220mt.DLL",
+   "_unlink"
+  ],
+  "0x419f44": [
+   "cw3220mt.DLL",
+   "_fprintf"
+  ],
+  "0x419f4a": [
+   "cw3220mt.DLL",
+   "_sprintf"
+  ],
+  "0x419f50": [
+   "cw3220mt.DLL",
+   "__free_heaps"
+  ],
+  "0x419f56": [
+   "cw3220mt.DLL",
+   "@__lockDebuggerData$qv"
+  ],
+  "0x419f5c": [
+   "cw3220mt.DLL",
+   "__ctype"
+  ],
+  "0x419f62": [
+   "cw3220mt.DLL",
+   "_strchr"
+  ],
+  "0x419f68": [
+   "cw3220mt.DLL",
+   "_atol"
+  ],
+  "0x419f6e": [
+   "KERNEL32.dll",
+   "GetVersion"
+  ],
+  "0x419f74": [
+   "KERNEL32.dll",
+   "GetProcAddress"
+  ],
+  "0x419f7a": [
+   "KERNEL32.dll",
+   "GetModuleHandleA"
+  ],
+  "0x419f80": [
+   "WGSERVER.EXE",
+   "_fsdbkg"
+  ],
+  "0x419f86": [
+   "WGSERVER.EXE",
+   "_fsdapr"
+  ],
+  "0x419f8c": [
+   "WGSERVER.EXE",
+   "_fileup"
+  ],
+  "0x419f92": [
+   "WGSERVER.EXE",
+   "_dfsthn"
+  ],
+  "0x419f98": [
+   "WGSERVER.EXE",
+   "_ynopt"
+  ],
+  "0x419f9e": [
+   "WGSERVER.EXE",
+   "_vfyadn"
+  ],
+  "0x419fa4": [
+   "WGSERVER.EXE",
+   "_dfaSetBlk"
+  ],
+  "0x419faa": [
+   "WGSERVER.EXE",
+   "_dfaOpen"
+  ],
+  "0x419fb0": [
+   "WGSERVER.EXE",
+   "_stzcpy"
+  ],
+  "0x419fb6": [
+   "WGSERVER.EXE",
+   "_dfaGetLock"
+  ],
+  "0x419fbc": [
+   "WGSERVER.EXE",
+   "_dfaDelete"
+  ],
+  "0x419fc2": [
+   "WGSERVER.EXE",
+   "_shocst"
+  ],
+  "0x419fc8": [
+   "WGSERVER.EXE",
+   "_uacoff"
+  ],
+  "0x419fce": [
+   "WGSERVER.EXE",
+   "_dfaInsertV"
+  ],
+  "0x419fd4": [
+   "WGSERVER.EXE",
+   "_usroff"
+  ],
+  "0x419fda": [
+   "WGSERVER.EXE",
+   "_dfaRstBlk"
+  ],
+  "0x419fe0": [
+   "WGSERVER.EXE",
+   "_dfaClose"
+  ],
+  "0x419fe6": [
+   "WGSERVER.EXE",
+   "_dfaUpdateV"
+  ],
+  "0x419fec": [
+   "WGSERVER.EXE",
+   "_sameto"
+  ],
+  "0x419ff2": [
+   "WGSERVER.EXE",
+   "_endcnc"
+  ],
+  "0x419ff8": [
+   "WGSERVER.EXE",
+   "_dfaAcqNPLock"
+  ],
+  "0x419ffe": [
+   "WGSERVER.EXE",
+   "_sameas"
+  ],
+  "0x41a004": [
+   "WGSERVER.EXE",
+   "_rtkick"
+  ],
+  "0x41a00a": [
+   "WGSERVER.EXE",
+   "_fsdego"
+  ],
+  "0x41a010": [
+   "WGSERVER.EXE",
+   "_dfaAcqLock"
+  ],
+  "0x41a016": [
+   "WGSERVER.EXE",
+   "_dclvda"
+  ],
+  "0x41a01c": [
+   "WGSERVER.EXE",
+   "_prfmsg"
+  ],
+  "0x41a022": [
+   "WGSERVER.EXE",
+   "_condex"
+  ],
+  "0x41a028": [
+   "WGSERVER.EXE",
+   "_cntdir"
+  ],
+  "0x41a02e": [
+   "WGSERVER.EXE",
+   "_outprf"
+  ],
+  "0x41a034": [
+   "WGSERVER.EXE",
+   "_othusn"
+  ],
+  "0x41a03a": [
+   "WGSERVER.EXE",
+   "_cncchr"
+  ],
+  "0x41a040": [
+   "WGSERVER.EXE",
+   "_clsmsg"
+  ],
+  "0x41a046": [
+   "WGSERVER.EXE",
+   "_numbyts"
+  ],
+  "0x41a04c": [
+   "WGSERVER.EXE",
+   "_clrprf"
+  ],
+  "0x41a052": [
+   "WGSERVER.EXE",
+   "_bgnedt"
+  ],
+  "0x41a058": [
+   "WGSERVER.EXE",
+   "_nctime"
+  ],
+  "0x41a05e": [
+   "WGSERVER.EXE",
+   "_margv"
+  ],
+  "0x41a064": [
+   "WGSERVER.EXE",
+   "_bgncnc"
+  ],
+  "0x41a06a": [
+   "WGSERVER.EXE",
+   "_margn"
+  ],
+  "0x41a070": [
+   "WGSERVER.EXE",
+   "_margc"
+  ],
+  "0x41a076": [
+   "WGSERVER.EXE",
+   "_alczer"
+  ],
+  "0x41a07c": [
+   "WGSERVER.EXE",
+   "_now"
+  ],
+  "0x41a082": [
+   "WGSERVER.EXE",
+   "_nterms"
+  ],
+  "0x41a088": [
+   "WGSERVER.EXE",
+   "_lngopt"
+  ],
+  "0x41a08e": [
+   "WGSERVER.EXE",
+   "_numfils"
+  ],
+  "0x41a094": [
+   "WGSERVER.EXE",
+   "_numopt"
+  ],
+  "0x41a09a": [
+   "WGSERVER.EXE",
+   "_opnmsg"
+  ],
+  "0x41a0a0": [
+   "WGSERVER.EXE",
+   "_l2as"
+  ],
+  "0x41a0a6": [
+   "WGSERVER.EXE",
+   "_input"
+  ],
+  "0x41a0ac": [
+   "WGSERVER.EXE",
+   "_parsin"
+  ],
+  "0x41a0b2": [
+   "WGSERVER.EXE",
+   "_prf"
+  ],
+  "0x41a0b8": [
+   "WGSERVER.EXE",
+   "_howbuy"
+  ],
+  "0x41a0be": [
+   "WGSERVER.EXE",
+   "_register_module"
+  ],
+  "0x41a0c4": [
+   "WGSERVER.EXE",
+   "_rstrin"
+  ],
+  "0x41a0ca": [
+   "WGSERVER.EXE",
+   "_rsvnam"
+  ],
+  "0x41a0d0": [
+   "WGSERVER.EXE",
+   "_hasmkey"
+  ],
+  "0x41a0d6": [
+   "WGSERVER.EXE",
+   "_gprintf"
+  ],
+  "0x41a0dc": [
+   "WGSERVER.EXE",
+   "_gmdnam"
+  ],
+  "0x41a0e2": [
+   "WGSERVER.EXE",
+   "_setmbk"
+  ],
+  "0x41a0e8": [
+   "WGSERVER.EXE",
+   "_ftfscb"
+  ],
+  "0x41a0ee": [
+   "WGSERVER.EXE",
+   "_skpwht"
+  ],
+  "0x41a0f4": [
+   "WGSERVER.EXE",
+   "_spr"
+  ],
+  "0x41a0fa": [
+   "WGSERVER.EXE",
+   "_stgopt"
+  ],
+  "0x41a100": [
+   "WGSERVER.EXE",
+   "_ftfbuf"
+  ],
+  "0x41a106": [
+   "WGSERVER.EXE",
+   "_fsdscb"
+  ],
+  "0x41a10c": [
+   "WGSERVER.EXE",
+   "_usaptr"
+  ],
+  "0x41a112": [
+   "WGSERVER.EXE",
+   "_usrnum"
+  ],
+  "0x41a118": [
+   "WGSERVER.EXE",
+   "_fsdroom"
+  ],
+  "0x41a11e": [
+   "WGSERVER.EXE",
+   "_usrptr"
+  ],
+  "0x41a124": [
+   "WGSERVER.EXE",
+   "_vdaptr"
+  ],
+  "0x41a12a": [
+   "WGSERVER.EXE",
+   "_vdatmp"
+  ],
+  "0x41a130": [
+   "WGSERVER.EXE",
+   "_fsdrft"
+  ],
+  "0x41a136": [
+   "WGSERVER.EXE",
+   "_fsdrhd"
+  ],
+  "0x41a13c": [
+   "WGSERVER.EXE",
+   "_fsdnan"
+  ],
+  "0x41a142": [
+   "GALGSBL.dll",
+   "_bturno"
+  ]
+ },
+ "iat": {
+  "0x43523c": [
+   "cw3220mt.DLL",
+   "__startupd"
+  ],
+  "0x435240": [
+   "cw3220mt.DLL",
+   "__ExceptionHandler"
+  ],
+  "0x435244": [
+   "cw3220mt.DLL",
+   "_memset"
+  ],
+  "0x435248": [
+   "cw3220mt.DLL",
+   "_tolower"
+  ],
+  "0x43524c": [
+   "cw3220mt.DLL",
+   "___debuggerDisableTerminateCallback"
+  ],
+  "0x435250": [
+   "cw3220mt.DLL",
+   "_abort"
+  ],
+  "0x435254": [
+   "cw3220mt.DLL",
+   "_strcat"
+  ],
+  "0x435258": [
+   "cw3220mt.DLL",
+   "_mkdir"
+  ],
+  "0x43525c": [
+   "cw3220mt.DLL",
+   "@_CatchCleanup$qv"
+  ],
+  "0x435260": [
+   "cw3220mt.DLL",
+   "__ErrorMessage"
+  ],
+  "0x435264": [
+   "cw3220mt.DLL",
+   "@__unlockDebuggerData$qv"
+  ],
+  "0x435268": [
+   "cw3220mt.DLL",
+   "_strstr"
+  ],
+  "0x43526c": [
+   "cw3220mt.DLL",
+   "__startup"
+  ],
+  "0x435270": [
+   "cw3220mt.DLL",
+   "_itoa"
+  ],
+  "0x435274": [
+   "cw3220mt.DLL",
+   "_strcmp"
+  ],
+  "0x435278": [
+   "cw3220mt.DLL",
+   "_exit"
+  ],
+  "0x43527c": [
+   "cw3220mt.DLL",
+   "_memmove"
+  ],
+  "0x435280": [
+   "cw3220mt.DLL",
+   "_flushall"
+  ],
+  "0x435284": [
+   "cw3220mt.DLL",
+   "_rand"
+  ],
+  "0x435288": [
+   "cw3220mt.DLL",
+   "_srand"
+  ],
+  "0x43528c": [
+   "cw3220mt.DLL",
+   "_fclose"
+  ],
+  "0x435290": [
+   "cw3220mt.DLL",
+   "_toupper"
+  ],
+  "0x435294": [
+   "cw3220mt.DLL",
+   "_strncpy"
+  ],
+  "0x435298": [
+   "cw3220mt.DLL",
+   "_strcpy"
+  ],
+  "0x43529c": [
+   "cw3220mt.DLL",
+   "_strlen"
+  ],
+  "0x4352a0": [
+   "cw3220mt.DLL",
+   "_fgets"
+  ],
+  "0x4352a4": [
+   "cw3220mt.DLL",
+   "_fopen"
+  ],
+  "0x4352a8": [
+   "cw3220mt.DLL",
+   "_unlink"
+  ],
+  "0x4352ac": [
+   "cw3220mt.DLL",
+   "_fprintf"
+  ],
+  "0x4352b0": [
+   "cw3220mt.DLL",
+   "_sprintf"
+  ],
+  "0x4352b4": [
+   "cw3220mt.DLL",
+   "__free_heaps"
+  ],
+  "0x4352b8": [
+   "cw3220mt.DLL",
+   "@__lockDebuggerData$qv"
+  ],
+  "0x4352bc": [
+   "cw3220mt.DLL",
+   "__ctype"
+  ],
+  "0x4352c0": [
+   "cw3220mt.DLL",
+   "_strchr"
+  ],
+  "0x4352c4": [
+   "cw3220mt.DLL",
+   "_atol"
+  ],
+  "0x4352cc": [
+   "KERNEL32.dll",
+   "GetVersion"
+  ],
+  "0x4352d0": [
+   "KERNEL32.dll",
+   "GetProcAddress"
+  ],
+  "0x4352d4": [
+   "KERNEL32.dll",
+   "GetModuleHandleA"
+  ],
+  "0x4352dc": [
+   "WGSERVER.EXE",
+   "_fsdbkg"
+  ],
+  "0x4352e0": [
+   "WGSERVER.EXE",
+   "_fsdapr"
+  ],
+  "0x4352e4": [
+   "WGSERVER.EXE",
+   "_fileup"
+  ],
+  "0x4352e8": [
+   "WGSERVER.EXE",
+   "_dfsthn"
+  ],
+  "0x4352ec": [
+   "WGSERVER.EXE",
+   "_ynopt"
+  ],
+  "0x4352f0": [
+   "WGSERVER.EXE",
+   "_vfyadn"
+  ],
+  "0x4352f4": [
+   "WGSERVER.EXE",
+   "_dfaSetBlk"
+  ],
+  "0x4352f8": [
+   "WGSERVER.EXE",
+   "_dfaOpen"
+  ],
+  "0x4352fc": [
+   "WGSERVER.EXE",
+   "_stzcpy"
+  ],
+  "0x435300": [
+   "WGSERVER.EXE",
+   "_dfaGetLock"
+  ],
+  "0x435304": [
+   "WGSERVER.EXE",
+   "_dfaDelete"
+  ],
+  "0x435308": [
+   "WGSERVER.EXE",
+   "_shocst"
+  ],
+  "0x43530c": [
+   "WGSERVER.EXE",
+   "_uacoff"
+  ],
+  "0x435310": [
+   "WGSERVER.EXE",
+   "_dfaInsertV"
+  ],
+  "0x435314": [
+   "WGSERVER.EXE",
+   "_usroff"
+  ],
+  "0x435318": [
+   "WGSERVER.EXE",
+   "_dfaRstBlk"
+  ],
+  "0x43531c": [
+   "WGSERVER.EXE",
+   "_dfaClose"
+  ],
+  "0x435320": [
+   "WGSERVER.EXE",
+   "_dfaUpdateV"
+  ],
+  "0x435324": [
+   "WGSERVER.EXE",
+   "_sameto"
+  ],
+  "0x435328": [
+   "WGSERVER.EXE",
+   "_endcnc"
+  ],
+  "0x43532c": [
+   "WGSERVER.EXE",
+   "_dfaAcqNPLock"
+  ],
+  "0x435330": [
+   "WGSERVER.EXE",
+   "_sameas"
+  ],
+  "0x435334": [
+   "WGSERVER.EXE",
+   "_rtkick"
+  ],
+  "0x435338": [
+   "WGSERVER.EXE",
+   "_fsdego"
+  ],
+  "0x43533c": [
+   "WGSERVER.EXE",
+   "_dfaAcqLock"
+  ],
+  "0x435340": [
+   "WGSERVER.EXE",
+   "_dclvda"
+  ],
+  "0x435344": [
+   "WGSERVER.EXE",
+   "_prfmsg"
+  ],
+  "0x435348": [
+   "WGSERVER.EXE",
+   "_condex"
+  ],
+  "0x43534c": [
+   "WGSERVER.EXE",
+   "_cntdir"
+  ],
+  "0x435350": [
+   "WGSERVER.EXE",
+   "_outprf"
+  ],
+  "0x435354": [
+   "WGSERVER.EXE",
+   "_othusn"
+  ],
+  "0x435358": [
+   "WGSERVER.EXE",
+   "_cncchr"
+  ],
+  "0x43535c": [
+   "WGSERVER.EXE",
+   "_clsmsg"
+  ],
+  "0x435360": [
+   "WGSERVER.EXE",
+   "_numbyts"
+  ],
+  "0x435364": [
+   "WGSERVER.EXE",
+   "_clrprf"
+  ],
+  "0x435368": [
+   "WGSERVER.EXE",
+   "_bgnedt"
+  ],
+  "0x43536c": [
+   "WGSERVER.EXE",
+   "_nctime"
+  ],
+  "0x435370": [
+   "WGSERVER.EXE",
+   "_margv"
+  ],
+  "0x435374": [
+   "WGSERVER.EXE",
+   "_bgncnc"
+  ],
+  "0x435378": [
+   "WGSERVER.EXE",
+   "_margn"
+  ],
+  "0x43537c": [
+   "WGSERVER.EXE",
+   "_margc"
+  ],
+  "0x435380": [
+   "WGSERVER.EXE",
+   "_alczer"
+  ],
+  "0x435384": [
+   "WGSERVER.EXE",
+   "_now"
+  ],
+  "0x435388": [
+   "WGSERVER.EXE",
+   "_nterms"
+  ],
+  "0x43538c": [
+   "WGSERVER.EXE",
+   "_lngopt"
+  ],
+  "0x435390": [
+   "WGSERVER.EXE",
+   "_numfils"
+  ],
+  "0x435394": [
+   "WGSERVER.EXE",
+   "_numopt"
+  ],
+  "0x435398": [
+   "WGSERVER.EXE",
+   "_opnmsg"
+  ],
+  "0x43539c": [
+   "WGSERVER.EXE",
+   "_l2as"
+  ],
+  "0x4353a0": [
+   "WGSERVER.EXE",
+   "_input"
+  ],
+  "0x4353a4": [
+   "WGSERVER.EXE",
+   "_parsin"
+  ],
+  "0x4353a8": [
+   "WGSERVER.EXE",
+   "_prf"
+  ],
+  "0x4353ac": [
+   "WGSERVER.EXE",
+   "_howbuy"
+  ],
+  "0x4353b0": [
+   "WGSERVER.EXE",
+   "_register_module"
+  ],
+  "0x4353b4": [
+   "WGSERVER.EXE",
+   "_rstrin"
+  ],
+  "0x4353b8": [
+   "WGSERVER.EXE",
+   "_rsvnam"
+  ],
+  "0x4353bc": [
+   "WGSERVER.EXE",
+   "_hasmkey"
+  ],
+  "0x4353c0": [
+   "WGSERVER.EXE",
+   "_gprintf"
+  ],
+  "0x4353c4": [
+   "WGSERVER.EXE",
+   "_gmdnam"
+  ],
+  "0x4353c8": [
+   "WGSERVER.EXE",
+   "_setmbk"
+  ],
+  "0x4353cc": [
+   "WGSERVER.EXE",
+   "_ftfscb"
+  ],
+  "0x4353d0": [
+   "WGSERVER.EXE",
+   "_skpwht"
+  ],
+  "0x4353d4": [
+   "WGSERVER.EXE",
+   "_spr"
+  ],
+  "0x4353d8": [
+   "WGSERVER.EXE",
+   "_stgopt"
+  ],
+  "0x4353dc": [
+   "WGSERVER.EXE",
+   "_ftfbuf"
+  ],
+  "0x4353e0": [
+   "WGSERVER.EXE",
+   "_fsdscb"
+  ],
+  "0x4353e4": [
+   "WGSERVER.EXE",
+   "_usaptr"
+  ],
+  "0x4353e8": [
+   "WGSERVER.EXE",
+   "_usrnum"
+  ],
+  "0x4353ec": [
+   "WGSERVER.EXE",
+   "_fsdroom"
+  ],
+  "0x4353f0": [
+   "WGSERVER.EXE",
+   "_usrptr"
+  ],
+  "0x4353f4": [
+   "WGSERVER.EXE",
+   "_vdaptr"
+  ],
+  "0x4353f8": [
+   "WGSERVER.EXE",
+   "_vdatmp"
+  ],
+  "0x4353fc": [
+   "WGSERVER.EXE",
+   "_fsdrft"
+  ],
+  "0x435400": [
+   "WGSERVER.EXE",
+   "_fsdrhd"
+  ],
+  "0x435404": [
+   "WGSERVER.EXE",
+   "_fsdnan"
+  ],
+  "0x43540c": [
+   "GALGSBL.dll",
+   "_bturno"
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "placeholder_distinct": [],
+  "unreferenced_byte_members": [
+    "unk_0x46",
+    "unk_0x48b"
+  ],
+  "goto_count": 0,
+  "goto_sic_exceptions": 0,
+  "function_comments": 279,
+  "member_offset_annotations": {
+    "W2A.C": 210,
+    "W2B.C": 132,
+    "W2C.C": 63,
+    "WDATA.C": 0,
+    "WDATA.H": 19,
+    "WLDREC.H": 124
+  },
+  "sic_comments": 5
+}

@@ -1,0 +1,4 @@
+LIBRARY WLD2
+EXPORTS
+    _init__wld2=_initialize_wilderlands @1
+    __DebuggerHookData @2
