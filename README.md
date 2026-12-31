@@ -28,11 +28,11 @@ python3 build.py --target utils  # support utilities only
 
 Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
 
-## Known Original Bugs & DOS/NT Divergences (For Future Light-Patch Pass)
+## Known Original Bugs & DOS/NT Notes
 
-> Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
+> Preserved verbatim to maintain byte-exactness (`cmp -s` exit 0) against the original binary.
 
-- **Obsidian DOS vs. NT Audit Findings (P0/P1/P2):**
+- **DOS vs. NT Audit Notes:**
   - **Elwynor 3.00 ZIP:** Omits 93 files (69 scripts, 7 events, 5 entry files, 11 spells, 1 text file) and adds a startup licensing check.
 - **Preserved original bugs / `(sic)` quirks:**
   - `W2A.C`: /* (sic) BCC32 -k keeps the original EBP frame for these routines. */
