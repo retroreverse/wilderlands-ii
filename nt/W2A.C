@@ -37,22 +37,22 @@ extern void command_who();
 extern void cast_player_illusion();
 extern void charm_room_monster();
 extern void resolve_monster_attack();
-extern __import char _ctype[];
-extern __import char bgnedt[];
-extern __import char bturno[];
-extern __import char ftfbuf[];
-extern __import char ftfscb[];
-extern __import char input[];
-extern __import char margc[];
-extern __import char margv[];
-extern __import char nterms[];
-extern __import char numbyts[];
-extern __import char numfils[];
-extern __import char othusn[];
-extern __import char usaptr[];
-extern __import char usrnum[];
-extern __import char usrptr[];
-extern __import char vdaptr[];
+extern __import char _ctype[];  /* runtime character classification table */
+extern __import char bgnedt[];  /* host editor entry point */
+extern __import char bturno[];  /* active terminal number */
+extern __import char ftfbuf[];  /* host file transfer buffer */
+extern __import char ftfscb[];  /* file transfer control block */
+extern __import char input[];  /* host input buffer */
+extern __import char margc[];  /* number of input words */
+extern __import char margv[];  /* input word pointers */
+extern __import char nterms[];  /* number of terminal slots */
+extern __import char numbyts[];  /* transfer byte count */
+extern __import char numfils[];  /* transfer file count */
+extern __import char othusn[];  /* other terminal number */
+extern __import char usaptr[];  /* current account record */
+extern __import char usrnum[];  /* current terminal number */
+extern __import char usrptr[];  /* current user session */
+extern __import char vdaptr[];  /* per-channel module data */
 extern void alczer();
 extern void atol();
 extern void bgncnc();
@@ -144,8 +144,8 @@ typedef char core_assert_pointer32[sizeof(void *)==4 ? 1 : -1];
 #pragma pack(push,1)
 typedef struct wld_player core_player_record;
 #pragma pack(pop)
-extern core_player_record *core_current_player_3;
-extern core_player_record *core_target_player_3;
+extern core_player_record *core_current_player_3;  /* active player record for core commands */
+extern core_player_record *core_target_player_3;  /* target record for core commands */
 typedef core_U32 core_dice_seed_t;
 #define core_dice_seed (*(core_dice_seed_t *)&dice_seed)
 /* WG32 prfmsg: call shape recovered from push immediate / caller cleanup.
@@ -748,7 +748,7 @@ typedef inventory_player_record *inventory_current_player_t;
 #define inventory_current_player (*(inventory_current_player_t *)&current_player)
 typedef inventory_player_record *inventory_target_player_t;
 #define inventory_target_player (*(inventory_target_player_t *)&target_player)
-extern inventory_U32 inventory_dice_seed;
+extern inventory_U32 inventory_dice_seed;  /* random state for inventory rolls */
 /* WG32 prfmsg: call shape recovered from push immediate / caller cleanup.
    Full variadic SDK contract remains to be recovered before general use. */
 void __cdecl inventory_prfmsg(int inventory_message, ...);
@@ -877,7 +877,7 @@ typedef combat_player_record *combat_current_player_t;
 #define combat_current_player (*(combat_current_player_t *)&current_player)
 typedef combat_player_record *combat_target_player_t;
 #define combat_target_player (*(combat_target_player_t *)&target_player)
-extern combat_U32 combat_dice_seed;
+extern combat_U32 combat_dice_seed;  /* random state for combat rolls */
 typedef /* WG32 prfmsg: call shape recovered from push immediate / caller cleanup.
    Full variadic SDK contract remains to be recovered before general use. */
 void __cdecl combat_prfmsg_t(int combat_message, ...);
@@ -1075,8 +1075,8 @@ typedef struct wld_player character_player_record;
 #pragma pack(pop)
 typedef character_player_record *character_current_player_t;
 #define character_current_player (*(character_current_player_t *)&current_player)
-extern character_player_record *character_target_player;
-extern character_U32 character_dice_seed;
+extern character_player_record *character_target_player;  /* target of the character action */
+extern character_U32 character_dice_seed;  /* random state for character rolls */
 typedef /* WG32 prfmsg: call shape recovered from push immediate / caller cleanup.
    Full variadic SDK contract remains to be recovered before general use. */
 void __cdecl character_prfmsg_t(int character_message, ...);
@@ -1208,7 +1208,7 @@ typedef editor_player_record *editor_current_player_t;
 #define editor_current_player (*(editor_current_player_t *)&current_player)
 typedef editor_player_record *editor_target_player_t;
 #define editor_target_player (*(editor_target_player_t *)&target_player)
-extern editor_U32 editor_dice_seed;
+extern editor_U32 editor_dice_seed;  /* random state for editor rolls */
 /* WG32 prfmsg: call shape recovered from push immediate / caller cleanup.
    Full variadic SDK contract remains to be recovered before general use. */
 void __cdecl editor_prfmsg(int editor_message, ...);
@@ -1534,7 +1534,7 @@ int import_world_text(void);
  */
 void __cdecl initialize_wilderlands(void)
 {
-    char *strings = core_text_a;
+    char *strings = core_text_a;  /* base of the module string pool */
     core_message_catalog_2 = core_opnmsg(strings + 838);
     core_dclvda(3000);
     core_setmbk(core_message_catalog_2);
@@ -1580,11 +1580,11 @@ void __cdecl initialize_wilderlands(void)
  */
 short process_session_input(void)
 {
-    char name[32];
-    char room_record[904];
-    char edit_record[180];
-    register int state, value;
-    register int *player;
+    char name[32];  /* display name */
+    char room_record[904];  /* room being processed */
+    char edit_record[180];  /* record under revision */
+    register int state, value;  /* current processing stage */
+    register int *player;  /* player record being processed */
     /* Reference counts retain the observed BC5 register allocation. */
      (void)value; (void)value; (void)value; (void)value; (void)value; (void)value; (void)value; (void)value; (void)value; (void)value;
      (void)value; (void)value; (void)value; (void)value; (void)value; (void)value; (void)value; (void)value; (void)value; (void)value;
@@ -3857,9 +3857,9 @@ void __cdecl delete_player_record(void *record)
  */
 int __cdecl roll_dice(int sides, int count)
 {
-    int total = 0;
+    int total = 0;  /* running total */
     int i;
-    int roll;
+    int roll;  /* dice result */
     if (sides < 1) return 0;
     core_srand(advance_dice_seed());
     for (i = 0; i < count; ++i) { roll = core_rand() % sides + 1; total += roll; }
@@ -3916,14 +3916,14 @@ void __cdecl initialize_room_record(void)
  */
 int __cdecl command_look(void)
 {
-    char first[32];
-    char second[32];
-    char condition[20];
-    int creature;
-    int carried;
-    int object;
-    int current;
-    int maximum;
+    char first[32];  /* first text operand */
+    char second[32];  /* second text operand */
+    char condition[20];  /* condition text */
+    int creature;  /* monster under consideration */
+    int carried;  /* inventory entry */
+    int object;  /* item being processed */
+    int current;  /* entry being examined */
+    int maximum;  /* upper limit */
     if (core_sameas(core_current_room_2->text + 0xb0, core_text_f_2) && !core_room_has_online_player(core_current_player_2->text + 0x5a)) {
         core_prfmsg_2(596); core_outprf(*core_usrnum_2); return 0;
     }
@@ -4001,10 +4001,10 @@ void __cdecl describe_room_to_player(core_builder_player_view *player, char *rec
  */
 core_command_entry * __cdecl find_command_entry(char *key, core_command_entry *table, int count)
 {
-    core_command_entry *low = table;
-    core_command_entry *high = table + count - 1;
-    core_command_entry *mid;
-    int comparison;
+    core_command_entry *low = table;  /* lower search bound */
+    core_command_entry *high = table + count - 1;  /* upper search bound */
+    core_command_entry *mid;  /* search midpoint */
+    int comparison;  /* key ordering result */
     /* (sic) Taking the address keeps the comparison on the BCC32 stack without volatile loads. */
     (void)&comparison;
     while (low <= high) {
@@ -4027,9 +4027,9 @@ core_command_entry * __cdecl find_command_entry(char *key, core_command_entry *t
  */
 void __cdecl dispatch_game_command(void)
 {
-    unsigned char *text;
-    core_command_entry *command;
-    int result = 1;
+    unsigned char *text;  /* message text */
+    core_command_entry *command;  /* selected command */
+    int result = 1;  /* operation status */
     if (*core_margc_2 == 0) {
         if ((*core_usrptr_2)->text[1] & 0x80) core_prf(core_text_a + 0x5ff);
         else if (!((*core_usrptr_2)->text[0] & 2)) core_prfmsg_2(0x23);
@@ -4071,7 +4071,7 @@ void __cdecl dispatch_game_command(void)
  */
 int __cdecl command_north(void)
 {
-    int destination;
+    int destination;  /* target location */
     if (core_sameas(core_margv_2[0], core_text_n_3)) {
         if (core_sameto(core_text_empty_4_2, &core_current_room_2->text[10])) {
             if (((core_current_player_2)->player.make_mode) == 1) {
@@ -4116,7 +4116,7 @@ int __cdecl command_north(void)
  */
 int __cdecl command_south(void)
 {
-    int destination;
+    int destination;  /* target location */
     if (core_sameas(core_margv_2[0], core_text_s)) {
         if (core_sameto(core_text_empty_4_2, &core_current_room_2->text[20])) {
             if (((core_current_player_2)->player.make_mode) == 1) {
@@ -4161,7 +4161,7 @@ int __cdecl command_south(void)
  */
 int __cdecl command_east(void)
 {
-    int destination;
+    int destination;  /* target location */
     if (core_sameas(core_margv_2[0], core_text_e)) {
         if (core_sameto(core_text_empty_4_2, &core_current_room_2->text[30])) {
             if (((core_current_player_2)->player.make_mode) == 1) {
@@ -4206,7 +4206,7 @@ int __cdecl command_east(void)
  */
 int __cdecl command_west(void)
 {
-    int destination;
+    int destination;  /* target location */
     if (core_sameas(core_margv_2[0], core_text_w)) {
         if (core_sameto(core_text_empty_4_2, &core_current_room_2->text[40])) {
             if (((core_current_player_2)->player.make_mode) == 1) {
@@ -4251,7 +4251,7 @@ int __cdecl command_west(void)
  */
 int __cdecl command_down(void)
 {
-    int destination;
+    int destination;  /* target location */
     if (core_sameas(core_margv_2[0], core_text_d)) {
         if (core_sameto(core_text_empty_4_2, &core_current_room_2->text[60])) {
             if (((core_current_player_2)->player.make_mode) == 1) {
@@ -4296,7 +4296,7 @@ int __cdecl command_down(void)
  */
 int __cdecl command_up(void)
 {
-    int destination;
+    int destination;  /* target location */
     if (core_sameas(core_margv_2[0], core_text_u)) {
         if (core_sameto(core_text_empty_4_2, &core_current_room_2->text[50])) {
             if (((core_current_player_2)->player.make_mode) == 1) {
@@ -4343,9 +4343,9 @@ int __cdecl command_up(void)
 void __cdecl load_room_for_player(char *key, core_record *p, core_record *r)
 {
     int i;
-    int ok;
-    char path[56];
-    char line[124];
+    int ok;  /* success flag */
+    char path[56];  /* file location */
+    char line[124];  /* text buffer */
     /* (sic) Repeated self-assignments preserve BCC32 reference counts and register allocation. */
     r = r; r = r; r = r; r = r;
     core_dfaSetBlk(core_room_file_2);
@@ -4415,11 +4415,11 @@ void __cdecl load_room_for_player(char *key, core_record *p, core_record *r)
  */
 void __cdecl list_players_in_room(void *record)
 {
-    int count;
-    int current;
+    int count;  /* number of entries */
+    int current;  /* entry being examined */
     int i;
-    char location[12];
-    char name[32];
+    char location[12];  /* location text */
+    char name[32];  /* display name */
     (void)&count;
     count = 0;
     core_strcpy(location, (char *)record + 90);
@@ -4516,7 +4516,7 @@ short __cdecl list_item_catalog(void)
  */
 short __cdecl command_conjure(void)
 {
-    int selection;
+    int selection;  /* menu choice */
     if (*core_margc_2 > 1) {
         selection = core_atol(core_margv_2[1]);
         if (((core_current_room_2)->room.item_count) > 5) {
@@ -4553,7 +4553,7 @@ short __cdecl command_conjure(void)
  * Queues game messages, flushes terminal output, writes the selected database record.
  */
 short command_summon(void) {
- int item;
+ int item;  /* selected item */
  if(*inventory_margc>1) {
   item=inventory_atol(inventory_margv[1]);
   if(inventory_current_room->room.monster_count>5) { inventory_print_message(77); inventory_outprf(inventory_usernum); return 0; }
@@ -4622,9 +4622,9 @@ short command_clear_room(void) {
  * Flushes terminal output.
  */
 void broadcast_room_message(inventory_record *player) {
- register char *** session=&inventory_usrptr;
- register char ** current=&inventory_scanned_player;
- char name[12],account[32]; int i;
+ register char *** session=&inventory_usrptr;  /* current terminal state */
+ register char ** current=&inventory_scanned_player;  /* entry being examined */
+ char name[12],account[32]; int i;  /* display name */
  inventory_strcpy(name,(char *)player+90);
  inventory_strcpy(account,(char *)player);
  for(i=0;i<*inventory_nterms;i++) {
@@ -4642,8 +4642,8 @@ void broadcast_room_message(inventory_record *player) {
  * Parameters: int item,int value,int index.
  */
 void synchronize_added_room_monster(int item,int value,int index) {
- register char *** session=&inventory_usrptr;
- char name[12],account[32]; int i;
+ register char *** session=&inventory_usrptr;  /* current terminal state */
+ char name[12],account[32]; int i;  /* display name */
  inventory_strcpy(name,(char *)(inventory_record *)((inventory_player_view *)inventory_current_player)+90);
  inventory_strcpy(account,(char *)(inventory_record *)((inventory_player_view *)inventory_current_player));
  for(i=0;i<*inventory_nterms;i++) {
@@ -4661,8 +4661,8 @@ void synchronize_added_room_monster(int item,int value,int index) {
  * Parameters: int item,volatile int index,inventory_record *player.
  */
 void synchronize_added_room_item(int item,volatile int index,inventory_record *player) {
- register char *** session=&inventory_usrptr;
- char name[12],account[32]; int i;
+ register char *** session=&inventory_usrptr;  /* current terminal state */
+ char name[12],account[32]; int i;  /* display name */
  inventory_strcpy(name,(char *)player+90);
  inventory_strcpy(account,(char *)player);
  for(i=0;i<*inventory_nterms;i++) {
@@ -4699,8 +4699,8 @@ void remove_room_monster(int index,inventory_record *player,inventory_record *ro
  */
 void synchronize_removed_room_monster(volatile int index,inventory_record *player,inventory_record *room) {
  register int i;
- register char *** session=&inventory_usrptr;
- char name[12],account[32]; int j;
+ register char *** session=&inventory_usrptr;  /* current terminal state */
+ char name[12],account[32]; int j;  /* display name */
  inventory_strcpy(name,(char *)player+90);
  inventory_strcpy(account,(char *)player);
  for(i=0;i<*inventory_nterms;i++) {
@@ -4737,8 +4737,8 @@ void remove_room_item(int index) {
  */
 void synchronize_removed_room_item(volatile int index) {
  register int i;
- register char *** session=&inventory_usrptr;
- char name[12],account[32]; int j;
+ register char *** session=&inventory_usrptr;  /* current terminal state */
+ char name[12],account[32]; int j;  /* display name */
  inventory_strcpy(name,(char *)(inventory_record *)((inventory_player_view *)inventory_current_player)+90);
  inventory_strcpy(account,(char *)(inventory_record *)((inventory_player_view *)inventory_current_player));
  for(i=0;i<*inventory_nterms;i++) {
@@ -4757,7 +4757,7 @@ void synchronize_removed_room_item(volatile int index) {
  * Writes the selected database record.
  */
 void damage_room_monster(int amount,int index,inventory_record *player,inventory_record *room) {
- int remaining=room->room.health[index]-amount;
+ int remaining=room->room.health[index]-amount;  /* amount left to process */
  room->room.health[index]=remaining;
  inventory_dfaSetBlk(inventory_room_file);
  inventory_dfaGetLock(0,room,0,5,0);
@@ -4770,9 +4770,9 @@ void damage_room_monster(int amount,int index,inventory_record *player,inventory
  * Parameters: volatile int value,volatile int index,inventory_record *player.
  */
 void synchronize_monster_health(volatile int value,volatile int index,inventory_record *player) {
- register char *** session=&inventory_usrptr;
- register inventory_player_record ** current=&inventory_target_player;
- char name[12],account[32]; int i;
+ register char *** session=&inventory_usrptr;  /* current terminal state */
+ register inventory_player_record ** current=&inventory_target_player;  /* entry being examined */
+ char name[12],account[32]; int i;  /* display name */
  inventory_strcpy(name,(char *)player+90);
  inventory_strcpy(account,(char *)player);
  for(i=0;i<*inventory_nterms;i++) {
@@ -4821,7 +4821,7 @@ short find_inventory_item(char *name) {
  * Queues game messages, flushes terminal output.
  */
 short command_ready(void) {
- int index;
+ int index;  /* table position */
  if(*inventory_margc>1) {
   index=find_inventory_item(inventory_margv[1]);
   if(index==-1) inventory_print_message(120);
@@ -4874,7 +4874,7 @@ short command_inventory(void) {
  * Queues game messages, flushes terminal output, writes the selected database record.
  */
 short command_drop(void) {
- int index,i;
+ int index,i;  /* table position */
  if(((inventory_player_view *)inventory_current_player)->item_count<1) inventory_print_message(120);
  else if(*inventory_margc>1) {
   index=find_inventory_item(inventory_margv[1]);
@@ -4918,9 +4918,9 @@ short command_disarm(void) {
  * Queues game messages, flushes terminal output.
  */
 short command_attack(void) {
- int dice,defense;
- char name[12],weapon[32],target[32];
- int index,damage,i;
+ int dice,defense;  /* roll parameters */
+ char name[12],weapon[32],target[32];  /* display name */
+ int index,damage,i;  /* table position */
  if(inventory_sameas(((char *)(inventory_current_room)+(0xb0)),inventory_text_d_2) ||
     inventory_sameas(((char *)(inventory_current_room)+(0xb0)),inventory_text_f) ||
     inventory_sameas(((char *)(inventory_current_room)+(0xb0)),inventory_text_g_2) ||
@@ -5045,8 +5045,8 @@ short __cdecl dexterity_attack_bonus(int n)
  */
 void __cdecl drop_monster_treasure(int combat_which,combat_U8 *name)
 {
- int count=0,i=0;
- combat_U8 n1[32],n2[32],n3[32],n4[32],n5[32],n6[32];
+ int count=0,i=0;  /* number of entries */
+ combat_U8 n1[32],n2[32],n3[32],n4[32],n5[32],n6[32];  /* n1 table */
  do {
   if(combat_monster_experience[(*(long *)((combat_U8 *)(combat_current_room)+(0x48+4*combat_which)))][i+1]!=0 && (*(long *)((combat_U8 *)(combat_current_room)+(0x7c)))<6) {
    (*(long *)((combat_U8 *)(combat_current_room)+(128+4*(*(long *)((combat_U8 *)(combat_current_room)+(124))))))=combat_monster_experience[(*(long *)((combat_U8 *)(combat_current_room)+(72+4*combat_which)))][i+1];
@@ -5090,9 +5090,9 @@ void __cdecl drop_monster_treasure(int combat_which,combat_U8 *name)
 short __cdecl announce_player_death(void)
 {
  int i;
- combat_U8 place[12],name[32];
- combat_U8 ***user=&combat_usrptr;
- combat_player_record **other=&combat_target_player;
+ combat_U8 place[12],name[32];  /* place table */
+ combat_U8 ***user=&combat_usrptr;  /* terminal index */
+ combat_player_record **other=&combat_target_player;  /* other participant */
  combat_strcpy(place,(combat_U8 *)combat_player+90);
  combat_strcpy(name,(combat_U8 *)combat_player);
  for(i=0;i<*combat_nterms;i++) {
@@ -5157,7 +5157,7 @@ int __cdecl command_remove(void)
  */
 short __cdecl calculate_attack_threshold(int kind,int n)
 {
- int bonus=0;
+ int bonus=0;  /* adjustment to the roll */
  if(*(long *)((combat_U8 *)combat_current_player+404)>0) bonus++;
  if(kind<4) {
   if(n==9)return (short)bonus+10;
@@ -5202,7 +5202,7 @@ void __cdecl heal_player(int n)
  */
 short __cdecl handle_weapon_shop(void)
 {
- int i,selected,sell,buy,found,cost;
+ int i,selected,sell,buy,found,cost;  /* shop selection, transaction direction and price */
  buy=0;sell=0;found=0;
  if(*combat_margc>1) {
   if(combat_sameas(combat_margv[0],combat_text_read) && combat_sameas(combat_margv[1],combat_text_sign)) {
@@ -5226,7 +5226,7 @@ short __cdecl handle_weapon_shop(void)
    combat_prfmsg(231,cost,combat_item_catalog+88*selected);combat_outprf(*combat_usrnum);return 0;
   } else {combat_prfmsg(230);combat_outprf(*combat_usrnum);return 0;}
  } else if(sell==1) {
-  int item=combat_find_inventory_item(combat_margv[1]);
+  int item=combat_find_inventory_item(combat_margv[1]);  /* selected item */
   if(item==-1){combat_prfmsg(120);combat_outprf(*combat_usrnum);}
   else {
    combat_player->items[24]--;
@@ -5250,7 +5250,7 @@ short __cdecl handle_weapon_shop(void)
  */
 short __cdecl handle_armor_shop(void)
 {
- int i,buy=0,selected,sell=0,found=0,cost;
+ int i,buy=0,selected,sell=0,found=0,cost;  /* shop selection, transaction direction and price */
  if(*combat_margc>1) {
   if(combat_sameas(combat_margv[0],combat_text_read) && combat_sameas(combat_margv[1],combat_text_sign)) {
    combat_prfmsg(228);combat_outprf(*combat_usrnum);return 0;
@@ -5273,7 +5273,7 @@ short __cdecl handle_armor_shop(void)
    combat_prfmsg(231,cost,combat_item_catalog+88*selected);combat_outprf(*combat_usrnum);return 0;
   } else {combat_prfmsg(230);combat_outprf(*combat_usrnum);return 0;}
  } else if(sell==1) {
-  int item=combat_find_inventory_item(combat_margv[1]);
+  int item=combat_find_inventory_item(combat_margv[1]);  /* selected item */
   if(item==-1){combat_prfmsg(120);combat_outprf(*combat_usrnum);}
   else {
    if(item<combat_player->items[25])combat_player->items[25]--;
@@ -5340,9 +5340,9 @@ void __cdecl save_departing_player(void)
  */
 void __cdecl advance_world_tick(void)
 {
- int i,r,save,read,threshold,damage,combat_which;
- combat_U8 path[56],weapon[16],line[124];
- combat_player_record **other=&combat_target_player;
+ int i,r,save,read,threshold,damage,combat_which;  /* combat rolls, hit threshold, damage and attack choice */
+ combat_U8 path[56],weapon[16],line[124];  /* file location */
+ combat_player_record **other=&combat_target_player;  /* other participant */
  combat_setmbk(combat_message_catalog);
  for(i=0;i<*combat_nterms;i++) {
  /* Discarded reads select the observed register allocation without code bytes. */
@@ -5487,7 +5487,7 @@ void __cdecl advance_world_tick(void)
 void __cdecl broadcast_room_combat(volatile int a,volatile int b,combat_U8 *place)
 {
  int i;
- combat_U8 ***user=&combat_usrptr;
+ combat_U8 ***user=&combat_usrptr;  /* terminal index */
  for(i=0;i<*combat_nterms;i++) {
   **user=combat_usroff(i);
   combat_scanned_player=combat_players+424*i;
@@ -5506,7 +5506,7 @@ void __cdecl broadcast_room_combat(volatile int a,volatile int b,combat_U8 *plac
  */
 int __cdecl command_block(void)
 {
- int value,changed=0;
+ int value,changed=0;  /* working value */
  if((*combat_margc==3 && combat_sameas(combat_margv[0],combat_text_a+0x3f)) ||
     (*combat_margc==2 && combat_sameas(combat_margv[0],combat_text_a+0x9b))) {
   if(combat_sameas(combat_margv[1],combat_text_a+11) || combat_sameas(combat_margv[1],combat_text_a+479)) {
@@ -5602,7 +5602,7 @@ int __cdecl command_title(void)
  */
 void __cdecl describe_room_exits(combat_U8 *p)
 {
- int count=0;
+ int count=0;  /* number of entries */
  combat_prfmsg(123);
  if(!combat_sameto(combat_text_a+0x515,p+10) && *(long *)(p+180)!=-2) {combat_prfmsg(124);count++;}
  if(!combat_sameto(combat_text_a+0x515,p+20) && *(long *)(p+184)!=-2) {combat_prfmsg(125);count++;}
@@ -5620,7 +5620,7 @@ void __cdecl describe_room_exits(combat_U8 *p)
  */
 int __cdecl command_concentrate(void)
 {
- int slot,used,kind,i;
+ int slot,used,kind,i;  /* index within the table */
  if(*combat_margc>1) {
   slot=combat_find_inventory_item(combat_margv[1]);
   if(slot==-1) {combat_prfmsg(342,combat_margv[1]);combat_outprf(*combat_usrnum);}
@@ -5822,7 +5822,7 @@ short check_elapsed_interval(character_U16 t,int interval) {
  * Queues game messages, flushes terminal output, writes the selected database record.
  */
 int command_regenerate(void) {
- int valid=1;
+ int valid=1;  /* validation result */
  if(*character_margc==2) { if(!character_sameas(character_margv[1],character_text_a+1694)) valid=0; }
  else if(*character_margc==3) {
  if(character_atol(character_margv[1])<1 || character_atol(character_margv[1])>character_monster_catalog_count) valid=0;
@@ -5874,7 +5874,7 @@ short check_elapsed_interval_volatile(character_U16 t,int interval) {
  * Queues game messages, flushes terminal output, writes the selected database record.
  */
 int command_event(void) {
- int valid=1;
+ int valid=1;  /* validation result */
  if(*character_margc==2 && character_sameas(character_margv[1],character_text_a+0x69e)) {
  (*(int *)(character_current_room+(216)))=0; character_dfaSetBlk(character_room_file); character_dfaGetLock(0,character_current_room,0,5,0); character_dfaUpdateV(character_current_room,1172); character_dfaSetBlk(character_player_file);
  character_prfmsg(369); character_outprf(*character_usrnum); return 0;
@@ -5945,7 +5945,7 @@ char *describe_player_race(void) {
  * Queues game messages, flushes terminal output, writes the selected database record.
  */
 int command_require(void) {
- int value,changed=0;
+ int value,changed=0;  /* working value */
  if(*character_margc==3) {
  if(!character_sameas(character_margv[2],character_text_a+1694))value=character_atol(character_margv[2]);
  if(character_sameas(character_margv[1],character_text_a+11) || character_sameas(character_margv[1],character_text_a+479)) {
@@ -6055,8 +6055,8 @@ short finish_room_description_edit(short status)
  */
 int command_cast(void)
 {
-    char clan[12],line[124],path[56],name[32];
-    int n,found;
+    char clan[12],line[124],path[56],name[32];  /* clan text */
+    int n,found;  /* search position and match flag */
     if(editor_sameas(editor_margv[1],editor_text_nathrak)) { editor_cast_player_illusion(); return 0; }
     if(editor_sameas(editor_margv[1],editor_text_nawatef)) { editor_charm_room_monster(); return 0; }
     found=1;
@@ -6079,7 +6079,7 @@ int command_cast(void)
         *editor_usaptr=editor_uacoff(*editor_usrnum);
         editor_session05=editor_usroff(*editor_usrnum);
         if(!found) {
-            const int ok=editor_find_room_monster(editor_margv[2]);
+            const int ok=editor_find_room_monster(editor_margv[2]);  /* matching monster slot */
             if(ok!=-1) { editor_script_target_monster=ok; editor_combat_script_guard=3; found=1; }
         }
     } else editor_combat_script_guard=0;
@@ -6328,7 +6328,7 @@ void print_health_prompt(int n)
  */
 int check_session_capacity(void)
 {
-    int n, answer=0, count;
+    int n, answer=0, count;  /* response value and number of entries */
     if (editor_allow_single_player == 1) answer=1;
     else {
         count=0;
@@ -6353,7 +6353,7 @@ int check_session_capacity(void)
  */
 void notify_player_departure(void)
 {
-    char name[32];
+    char name[32];  /* display name */
     int n;
     editor_strcpy(name,(char *)editor_current_player);
     for(n=0;n<*editor_nterms;n++) {
@@ -6376,8 +6376,8 @@ void notify_player_departure(void)
 void capitalize_name(editor_U8 *text)
 {
     editor_U8 *p;
-    int first=1;
-    int change=name_needs_capitalization(text);
+    int first=1;  /* first entry index */
+    int change=name_needs_capitalization(text);  /* name needs capitalization */
     for(p=text;*p;p++) {
         if(change) {
             if(*p==32) first=1;
@@ -6408,8 +6408,8 @@ int name_needs_capitalization(editor_U8 *text)
  */
 int offset_room_coordinates(char *key,int dx,int dy)
 {
-    char number[10],saved[10],encoded[10],copy[10],digit[4],x[5],y[5],letter[2];
-    int pos,i;
+    char number[10],saved[10],encoded[10],copy[10],digit[4],x[5],y[5],letter[2];  /* record number */
+    int pos,i;  /* position in the file */
     editor_strcpy(number,editor_bturno);
     editor_strcpy(saved,number);
     editor_strncpy(x,number,4); x[4]=0;
@@ -6469,7 +6469,7 @@ int offset_room_coordinates(char *key,int dx,int dy)
  */
 int export_rooms(void)
 {
-    char first[32],current[32];
+    char first[32],current[32];  /* first text operand */
     editor_exported_room=editor_export_room_storage;
     if((editor_export_file=editor_fopen(editor_text_junk_txt,editor_text_a_3))==0) {
         editor_gprintf(editor_text_error_unable_to_open_export_file_terminating_program);
@@ -6509,9 +6509,9 @@ void write_exported_room(void)
  */
 int import_world_text(void)
 {
-    int count,again=1;
-    char line[100],text[1000];
-    void *file;
+    int count,again=1;  /* number of entries */
+    char line[100],text[1000];  /* text buffer */
+    void *file;  /* open file handle */
     if((file=editor_fopen(editor_text_c_txt,editor_text_r))==0) {
         editor_shocst(editor_text_wilderland_import,editor_text_unable_to_open_import_file);
         return 0;

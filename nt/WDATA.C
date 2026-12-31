@@ -78,11 +78,11 @@ extern void command_whistle();
 extern void command_who();
 extern void command_yawn();
 
-int item_catalog_count = 0;
-int monster_catalog_count = 0;
-int room_catalog_count = 0;
-struct module_descriptor_t module_descriptor = {0, 0, 0, 0, 0, 0, 0, enter_wilderlands, process_session_input, dfsthn, 0, 0, save_departing_player, 0, delete_player_record, close_wilderlands};
-struct command_table_row command_table[152] = {
+int item_catalog_count = 0;  /* number of entries in the item catalog */
+int monster_catalog_count = 0;  /* number of entries in the monster catalog */
+int room_catalog_count = 0;  /* number of entries in the room catalog */
+struct module_descriptor_t module_descriptor = {0, 0, 0, 0, 0, 0, 0, enter_wilderlands, process_session_input, dfsthn, 0, 0, save_departing_player, 0, delete_player_record, close_wilderlands};  /* callbacks registered with the host */
+struct command_table_row command_table[152] = {  /* command words, handlers and access levels */
     {text_a, command_attack, 1},
     {text_ac, command_unhandled_action, 1},
     {text_actio, command_action, 1},
@@ -236,658 +236,658 @@ struct command_table_row command_table[152] = {
     {text_yawn, command_yawn, 1},
     {text_zigzag, command_unhandled_action, 1}
 };
-unsigned dice_seed = 3569;
-char text_a[1] = "a";
-char text_empty[] = "";
-char text_ac[2] = "ac";
-char text_t[] = "t";
-char text_actio[5] = "actio";
-char text_n[] = "n";
-char text_applau[6] = "applau";
-char text_d[] = "d";
-char text_attac[5] = "attac";
-char text_k[] = "k";
-char text_autocombat[] = "autocombat";
-char text_barf[] = "barf";
-char text_belch[] = "belch";
-char text_b[1] = "b";
-char text_e[] = "e";
-char text_bet[] = "bet";
-char text_blink[] = "blink";
-char text_block[] = "block";
-char text_blush[] = "blush";
-char text_boo[] = "boo";
-char text_bo[2] = "bo";
-char text_w[] = "w";
-char text_burn[] = "burn";
-char text_burp[] = "burp";
-char text_bu[2] = "bu";
-char text_y[] = "y";
-char text_cackle[] = "cackle";
-char text_ca[2] = "ca";
-char text_st[] = "st";
-char text_chivalry[] = "chivalry";
-char text_choke[] = "choke";
-char text_chuckle[] = "chuckle";
-char text_clean[5] = "clean";
-char text_up[] = "up";
-char text_commit[] = "commit";
-char text_commune[] = "commune";
-char text_concea[6] = "concea";
-char text_l[] = "l";
-char text_concentrate[] = "concentrate";
-char text_conjure[] = "conjure";
-char text_cough[] = "cough";
-char text_cowe[4] = "cowe";
-char text_r[] = "r";
-char text_cry[] = "cry";
-char text_dance[] = "dance";
-char text_di[2] = "di";
-char text_s[] = "s";
-char text_disarm[] = "disarm";
-char text_down[] = "down";
-char text_draw[] = "draw";
-char text_drink[] = "drink";
-char text_drop[] = "drop";
-char text_east[] = "east";
-char text_eat[] = "eat";
-char text_enchant[] = "enchant";
-char text_entry[] = "entry";
-char text_event[] = "event";
-char text_exchange[] = "exchange";
-char text_exp[] = "exp";
-char text_experience[] = "experience";
-char text_fart[] = "fart";
-char text_find[] = "find";
-char text_follow[] = "follow";
-char text_frown[] = "frown";
-char text_fuss[] = "fuss";
-char text_g[] = "g";
-char text_gamble[] = "gamble";
-char text_gasp[] = "gasp";
-char text_get[] = "get";
-char text_giggle[] = "giggle";
-char text_gold[] = "gold";
-char text_gos[] = "gos";
-char text_gossip[] = "gossip";
-char text_grin[] = "grin";
-char text_groan[] = "groan";
-char text_grovel[] = "grovel";
-char text_growl[] = "growl";
-char text_grunt[] = "grunt";
-char text_heavens[] = "heavens";
-char text_help[] = "help";
-char text_hide[] = "hide";
-char text_hiss[] = "hiss";
-char text_hits[] = "hits";
-char text_hum[] = "hum";
-char text_i[] = "i";
-char text_id[] = "id";
-char text_inv[] = "inv";
-char text_inventory[] = "inventory";
-char text_jump[] = "jump";
-char text_kill[] = "kill";
-char text_laugh[] = "laugh";
-char text_lie[] = "lie";
-char text_list[] = "list";
-char text_look[] = "look";
-char text_make[] = "make";
-char text_nod[] = "nod";
-char text_north[] = "north";
-char text_place[] = "place";
-char text_pray[] = "pray";
-char text_project[] = "project";
-char text_prompt[] = "prompt";
-char text_puke[] = "puke";
-char text_purchase[] = "purchase";
-char text_push[] = "push";
-char text_put[] = "put";
-char text_raise[] = "raise";
-char text_ready[] = "ready";
-char text_redeyes[] = "redeyes";
-char text_regenerate[] = "regenerate";
-char text_remove[] = "remove";
-char text_require[] = "require";
-char text_rest[] = "rest";
-char text_rub[] = "rub";
-char text_say[] = "say";
-char text_sell[] = "sell";
-char text_search[] = "search";
-char text_shove[] = "shove";
-char text_shrug[] = "shrug";
-char text_sigh[] = "sigh";
-char text_sing[] = "sing";
-char text_sit[] = "sit";
-char text_smile[] = "smile";
-char text_smirk[] = "smirk";
-char text_smoke[] = "smoke";
-char text_sneer[] = "sneer";
-char text_sneeze[] = "sneeze";
-char text_snicker[] = "snicker";
-char text_snore[] = "snore";
-char text_south[] = "south";
-char text_spit[] = "spit";
-char text_stat[] = "stat";
-char text_statistics[] = "statistics";
-char text_stats[] = "stats";
-char text_stomp[] = "stomp";
-char text_summon[] = "summon";
-char text_tak[] = "tak";
-char text_take[] = "take";
-char text_taste[] = "taste";
-char text_teleport[] = "teleport";
-char text_title[] = "title";
-char text_toss[] = "toss";
-char text_trade[] = "trade";
-char text_u[] = "u";
-char text_unhide[] = "unhide";
-char text_use[] = "use";
-char text_utilize[] = "utilize";
-char text_wear[] = "wear";
-char text_west[] = "west";
-char text_where[] = "where";
-char text_whimper[] = "whimper";
-char text_whistle[] = "whistle";
-char text_who[] = "who";
-char text_write[] = "write";
-char text_yawn[] = "yawn";
-char text_zigzag[] = "zigzag";
-char text_wld2_mcv[] = "WLD2.MCV";
-char text_wld2pyrs_dat[] = "WLD2PYRS.DAT";
-char text_wld2rms_dat[] = "WLD2RMS.DAT";
-char text_wld2mnst_dat[] = "WLD2MNST.DAT";
-char text_wld2item_dat[] = "WLD2ITEM.DAT";
-char text_wld2_md[7] = "WLD2.MD";
-char text_f[] = "F";
-char text_3_00[] = "3.00";
-char text_s_2[] = "%s.";
-char text_wilderlands_mud_call_for_activation_code[] = "WilderLands MUD - Call for Activation code";
-char text_call_us_to_order_at_414_273_4580[] = "Call us to order at (414) 273-4580";
-char text_wilderlands_mud_unlimited[] = "WilderLands MUD - Unlimited";
-char text_call_414_486_2417_for_support[] = "Call [414] 486-2417 for Support";
-char text_wilderlands_mud_16_user[] = "WilderLands MUD - 16 User";
-char text_wilderlands_mud_4_user[] = "WilderLands MUD - 4 User";
-char text_wilderlands_mud_30_day_trial[] = "WilderLands MUD 30-Day Trial";
-char text_no_limitations[] = "No limitations";
-char text_module_hack_attempt[] = "Module HACK ATTEMPT";
-char text_wilderlands_mud_hack_attempt[] = "WilderLands MUD HACK ATTEMPT";
-char text_exit[] = "exit";
-char text_x[] = "x";
-char text_his[] = "his";
-char text_her[] = "her";
-char text_empty_2[] = "?";
-char text_peasant[] = "Peasant";
-char text_no_god[] = "no god";
-char text_1[] = "1";
-char text_alcabeth[] = "Alcabeth";
-char text_2[] = "2";
-char text_floral_heights[] = "Floral Heights";
-char text_3[] = "3";
-char text_hillcrest[] = "Hillcrest";
-char text_4[] = "4";
-char text_darkmount[] = "Darkmount";
-char text_5[] = "5";
-char text_eventine[] = "Eventine";
-char text_empty_3[8] = "        ";
-char text_empty_4[] = " ";
-char text_a_2[] = "A";
-char text_b_2[] = "B";
-char text_c[] = "C";
-char text_d_2[] = "D";
-char text_e_2[] = "E";
-char text_g_2[] = "G";
-char text_h[] = "H";
-char text_i_2[] = "I";
-char text_j[] = "J";
-char text_k_2[] = "K";
-char text_l_2[] = "L";
-char text_m[] = "M";
-char text_n_2[] = "N";
-char text_o[] = "O";
-char text_p[] = "P";
-char text_q[] = "Q";
-char text_r_2[] = "R";
-char text_s_3[] = "S";
-char text_items[] = "items";
-char text_s_4[2] = "%s";
-char text_s_5[] = "%s";
-char text_wilderlands_report[] = "WilderLands Report";
-char text_action_file_missing_s_s[] = "Action file missing: %s - %s";
-char text_path_s_s[] = "Path: %s - %s";
-char text_monsters[] = "monsters";
-char text_edit[] = "edit";
-char text_add[] = "add";
-char text_6[] = "6";
-char text_monster_editor[] = "Monster Editor";
-char text_couple_of_fists[] = "couple of fists";
-char text_no_armor[] = "no armor";
-char text_near_death[] = "near death";
-char text_severely_wounded[] = "severely wounded";
-char text_moderately_wounded[] = "moderately wounded";
-char text_hurt[] = "hurt";
-char text_healthy[] = "healthy";
-char text_empty_5[] = "\r\n";
-char text_empty_6[] = "\r";
-char text_wilderlands_report_bad_monster[] = "WilderLands Report - Bad Monster #";
-char text_wilderlands_report_bad_monster_room_s[] = "WilderLands Report: Bad monster - Room %s";
-char text_room_entry_file_missing_s_s[] = "Room entry file missing: %s - %s";
-char text_empty_7[] = ", ";
-char text_hands[] = "Hands";
-char text_read[] = "read";
-char text_sign[] = "sign";
-char text_event_file_missing_s_s[] = "Event file missing: %s - %s";
-char text_clear[] = "clear";
-char text_empty_8[] = "*";
-char text_empty_9[] = "..";
-char text_file_name_is_a_reserved_dos_device_name[] = "File name is a reserved DOS device name.";
-char text_s_6[] = "%s*.*";
-char text_upload_directory_is_full[] = "Upload directory is full.";
-char text_file_received[] = "File Received";
-char text_s_recvd_from_s[] = "%s recvd from %s";
-char text_elf[] = "Elf";
-char text_dwarf[] = "Dwarf";
-char text_human[] = "Human";
-char text_halfling[] = "Halfling";
-char text_x_2[] = "X";
-char text_leaving_editor[] = "\rLeaving Editor...\r\r";
-char text_nathrak[] = "nathrak";
-char text_nawatef[] = "nawatef";
-char text_spl[] = ".spl";
-char text_yes[] = "YES";
-char text_no[] = "NO";
-char text_c_2[] = "%c";
-char text_junk_txt[] = "junk.TXT";
-char text_a_3[] = "a+";
-char text_error_unable_to_open_export_file_terminating_program[] = 
+unsigned dice_seed = 3569;  /* random state for dice rolls */
+char text_a[1] = "a";  /* text_a + 0, command key for attack without terminator */
+char text_empty[] = "";  /* text_a + 1, empty string */
+char text_ac[2] = "ac";  /* text_a + 2, command key for unhandled action without terminator */
+char text_t[] = "t";  /* text_a + 4, command key for take */
+char text_actio[5] = "actio";  /* text_a + 6, command key for action without terminator */
+char text_n[] = "n";  /* text_a + 11, command key for north */
+char text_applau[6] = "applau";  /* text_a + 13, command key for applaud without terminator */
+char text_d[] = "d";  /* text_a + 19, command key for down */
+char text_attac[5] = "attac";  /* text_a + 21, command key for attack without terminator */
+char text_k[] = "k";  /* text_a + 26, command key for attack */
+char text_autocombat[] = "autocombat";  /* text_a + 28, command key for autocombat */
+char text_barf[] = "barf";  /* text_a + 39, command key for barf */
+char text_belch[] = "belch";  /* text_a + 44, command key for belch */
+char text_b[1] = "b";  /* text_a + 50, command key for unhandled action without terminator */
+char text_e[] = "e";  /* text_a + 51, command key for east */
+char text_bet[] = "bet";  /* text_a + 53, command key for bet */
+char text_blink[] = "blink";  /* text_a + 57, command key for blink */
+char text_block[] = "block";  /* text_a + 63, command key for block */
+char text_blush[] = "blush";  /* text_a + 69, command key for blush */
+char text_boo[] = "boo";  /* text_a + 75, command key for boo */
+char text_bo[2] = "bo";  /* text_a + 79, command key for bow without terminator */
+char text_w[] = "w";  /* text_a + 81, command key for west */
+char text_burn[] = "burn";  /* text_a + 83, command key for unhandled action */
+char text_burp[] = "burp";  /* text_a + 88, command key for belch */
+char text_bu[2] = "bu";  /* text_a + 93, command key for trade without terminator */
+char text_y[] = "y";  /* text_a + 95, literal */
+char text_cackle[] = "cackle";  /* text_a + 97, command key for cackle */
+char text_ca[2] = "ca";  /* text_a + 104, command key for cast without terminator */
+char text_st[] = "st";  /* text_a + 106, command key for statistics */
+char text_chivalry[] = "chivalry";  /* text_a + 109, command key for chivalry */
+char text_choke[] = "choke";  /* text_a + 118, command key for choke */
+char text_chuckle[] = "chuckle";  /* text_a + 124, command key for chuckle */
+char text_clean[5] = "clean";  /* text_a + 132, command key for clear room without terminator */
+char text_up[] = "up";  /* text_a + 137, command key for up */
+char text_commit[] = "commit";  /* text_a + 140, command key for commit */
+char text_commune[] = "commune";  /* text_a + 147, command key for commune */
+char text_concea[6] = "concea";  /* text_a + 155, command key for block without terminator */
+char text_l[] = "l";  /* text_a + 161, command key for look */
+char text_concentrate[] = "concentrate";  /* text_a + 163, command key for concentrate */
+char text_conjure[] = "conjure";  /* text_a + 175, command key for conjure */
+char text_cough[] = "cough";  /* text_a + 183, command key for cough */
+char text_cowe[4] = "cowe";  /* text_a + 189, command key for cower without terminator */
+char text_r[] = "r";  /* text_a + 193, literal */
+char text_cry[] = "cry";  /* text_a + 195, command key for cry */
+char text_dance[] = "dance";  /* text_a + 199, command key for dance */
+char text_di[2] = "di";  /* text_a + 205, command key for disarm without terminator */
+char text_s[] = "s";  /* text_a + 207, command key for south */
+char text_disarm[] = "disarm";  /* text_a + 209, command key for disarm */
+char text_down[] = "down";  /* text_a + 216, command key for down */
+char text_draw[] = "draw";  /* text_a + 221, command key for unhandled action */
+char text_drink[] = "drink";  /* text_a + 226, command key for concentrate */
+char text_drop[] = "drop";  /* text_a + 232, command key for drop */
+char text_east[] = "east";  /* text_a + 237, command key for east */
+char text_eat[] = "eat";  /* text_a + 242, command key for concentrate */
+char text_enchant[] = "enchant";  /* text_a + 246, command key for unhandled action */
+char text_entry[] = "entry";  /* text_a + 254, command key for entry */
+char text_event[] = "event";  /* text_a + 260, command key for event */
+char text_exchange[] = "exchange";  /* text_a + 266, command key for trade */
+char text_exp[] = "exp";  /* text_a + 275, command key for experience */
+char text_experience[] = "experience";  /* text_a + 279, command key for experience */
+char text_fart[] = "fart";  /* text_a + 290, command key for fart */
+char text_find[] = "find";  /* text_a + 295, command key for unhandled action */
+char text_follow[] = "follow";  /* text_a + 300, command key for follow */
+char text_frown[] = "frown";  /* text_a + 307, command key for frown */
+char text_fuss[] = "fuss";  /* text_a + 313, command key for fuss */
+char text_g[] = "g";  /* text_a + 318, command key for take */
+char text_gamble[] = "gamble";  /* text_a + 320, command key for bet */
+char text_gasp[] = "gasp";  /* text_a + 327, command key for gasp */
+char text_get[] = "get";  /* text_a + 332, command key for take */
+char text_giggle[] = "giggle";  /* text_a + 336, command key for giggle */
+char text_gold[] = "gold";  /* text_a + 343, command key for gold */
+char text_gos[] = "gos";  /* text_a + 348, command key for gossip */
+char text_gossip[] = "gossip";  /* text_a + 352, command key for gossip */
+char text_grin[] = "grin";  /* text_a + 359, command key for grin */
+char text_groan[] = "groan";  /* text_a + 364, command key for groan */
+char text_grovel[] = "grovel";  /* text_a + 370, command key for grovel */
+char text_growl[] = "growl";  /* text_a + 377, command key for growl */
+char text_grunt[] = "grunt";  /* text_a + 383, command key for grunt */
+char text_heavens[] = "heavens";  /* text_a + 389, command key for heavens */
+char text_help[] = "help";  /* text_a + 397, command key for help */
+char text_hide[] = "hide";  /* text_a + 402, command key for hide */
+char text_hiss[] = "hiss";  /* text_a + 407, command key for hiss */
+char text_hits[] = "hits";  /* text_a + 412, command key for hits */
+char text_hum[] = "hum";  /* text_a + 417, command key for hum */
+char text_i[] = "i";  /* text_a + 421, command key for inventory */
+char text_id[] = "id";  /* text_a + 423, command key for id */
+char text_inv[] = "inv";  /* text_a + 426, command key for inventory */
+char text_inventory[] = "inventory";  /* text_a + 430, command key for inventory */
+char text_jump[] = "jump";  /* text_a + 440, command key for jump */
+char text_kill[] = "kill";  /* text_a + 445, command key for attack */
+char text_laugh[] = "laugh";  /* text_a + 450, command key for laugh */
+char text_lie[] = "lie";  /* text_a + 456, command key for lie */
+char text_list[] = "list";  /* text_a + 460, command key for list */
+char text_look[] = "look";  /* text_a + 465, command key for look */
+char text_make[] = "make";  /* text_a + 470, command key for make */
+char text_nod[] = "nod";  /* text_a + 475, command key for nod */
+char text_north[] = "north";  /* text_a + 479, command key for north */
+char text_place[] = "place";  /* text_a + 485, command key for unhandled action */
+char text_pray[] = "pray";  /* text_a + 491, command key for commune */
+char text_project[] = "project";  /* text_a + 496, command key for unhandled action */
+char text_prompt[] = "prompt";  /* text_a + 504, command key for prompt */
+char text_puke[] = "puke";  /* text_a + 511, command key for barf */
+char text_purchase[] = "purchase";  /* text_a + 516, command key for trade */
+char text_push[] = "push";  /* text_a + 525, command key for unhandled action */
+char text_put[] = "put";  /* text_a + 530, command key for unhandled action */
+char text_raise[] = "raise";  /* text_a + 534, command key for unhandled action */
+char text_ready[] = "ready";  /* text_a + 540, command key for ready */
+char text_redeyes[] = "redeyes";  /* text_a + 546, command key for redeyes */
+char text_regenerate[] = "regenerate";  /* text_a + 554, command key for regenerate */
+char text_remove[] = "remove";  /* text_a + 565, command key for remove */
+char text_require[] = "require";  /* text_a + 572, command key for require */
+char text_rest[] = "rest";  /* text_a + 580, command key for rest */
+char text_rub[] = "rub";  /* text_a + 585, command key for concentrate */
+char text_say[] = "say";  /* text_a + 589, command key for say */
+char text_sell[] = "sell";  /* text_a + 593, command key for trade */
+char text_search[] = "search";  /* text_a + 598, command key for search */
+char text_shove[] = "shove";  /* text_a + 605, command key for unhandled action */
+char text_shrug[] = "shrug";  /* text_a + 611, command key for shrug */
+char text_sigh[] = "sigh";  /* text_a + 617, command key for sigh */
+char text_sing[] = "sing";  /* text_a + 622, command key for sing */
+char text_sit[] = "sit";  /* text_a + 627, command key for sit */
+char text_smile[] = "smile";  /* text_a + 631, command key for smile */
+char text_smirk[] = "smirk";  /* text_a + 637, command key for smirk */
+char text_smoke[] = "smoke";  /* text_a + 643, command key for smoke */
+char text_sneer[] = "sneer";  /* text_a + 649, command key for sneer */
+char text_sneeze[] = "sneeze";  /* text_a + 655, command key for sneeze */
+char text_snicker[] = "snicker";  /* text_a + 662, command key for snicker */
+char text_snore[] = "snore";  /* text_a + 670, command key for snore */
+char text_south[] = "south";  /* text_a + 676, command key for south */
+char text_spit[] = "spit";  /* text_a + 682, command key for spit */
+char text_stat[] = "stat";  /* text_a + 687, command key for statistics */
+char text_statistics[] = "statistics";  /* text_a + 692, command key for statistics */
+char text_stats[] = "stats";  /* text_a + 703, command key for statistics */
+char text_stomp[] = "stomp";  /* text_a + 709, command key for stomp */
+char text_summon[] = "summon";  /* text_a + 715, command key for summon */
+char text_tak[] = "tak";  /* text_a + 722, command key for take */
+char text_take[] = "take";  /* text_a + 726, command key for take */
+char text_taste[] = "taste";  /* text_a + 731, command key for unhandled action */
+char text_teleport[] = "teleport";  /* text_a + 737, command key for teleport */
+char text_title[] = "title";  /* text_a + 746, command key for title */
+char text_toss[] = "toss";  /* text_a + 752, command key for toss */
+char text_trade[] = "trade";  /* text_a + 757, command key for trade */
+char text_u[] = "u";  /* text_a + 763, command key for up */
+char text_unhide[] = "unhide";  /* text_a + 765, command key for unhide */
+char text_use[] = "use";  /* text_a + 772, command key for concentrate */
+char text_utilize[] = "utilize";  /* text_a + 776, command key for unhandled action */
+char text_wear[] = "wear";  /* text_a + 784, command key for wear */
+char text_west[] = "west";  /* text_a + 789, command key for west */
+char text_where[] = "where";  /* text_a + 794, command key for where */
+char text_whimper[] = "whimper";  /* text_a + 800, command key for fuss */
+char text_whistle[] = "whistle";  /* text_a + 808, command key for whistle */
+char text_who[] = "who";  /* text_a + 816, command key for who */
+char text_write[] = "write";  /* text_a + 820, command key for unhandled action */
+char text_yawn[] = "yawn";  /* text_a + 826, command key for yawn */
+char text_zigzag[] = "zigzag";  /* text_a + 831, command key for unhandled action */
+char text_wld2_mcv[] = "WLD2.MCV";  /* text_a + 838, literal */
+char text_wld2pyrs_dat[] = "WLD2PYRS.DAT";  /* text_a + 847, literal */
+char text_wld2rms_dat[] = "WLD2RMS.DAT";  /* text_a + 860, literal */
+char text_wld2mnst_dat[] = "WLD2MNST.DAT";  /* text_a + 872, literal */
+char text_wld2item_dat[] = "WLD2ITEM.DAT";  /* text_a + 885, literal */
+char text_wld2_md[7] = "WLD2.MD";  /* text_a + 898, literal without terminator */
+char text_f[] = "F";  /* text_a + 905, literal */
+char text_3_00[] = "3.00";  /* text_a + 907, literal */
+char text_s_2[] = "%s.";  /* text_a + 912, format string */
+char text_wilderlands_mud_call_for_activation_code[] = "WilderLands MUD - Call for Activation code";  /* text_a + 916, literal */
+char text_call_us_to_order_at_414_273_4580[] = "Call us to order at (414) 273-4580";  /* text_a + 959, literal */
+char text_wilderlands_mud_unlimited[] = "WilderLands MUD - Unlimited";  /* text_a + 994, literal */
+char text_call_414_486_2417_for_support[] = "Call [414] 486-2417 for Support";  /* text_a + 1022, literal */
+char text_wilderlands_mud_16_user[] = "WilderLands MUD - 16 User";  /* text_a + 1054, literal */
+char text_wilderlands_mud_4_user[] = "WilderLands MUD - 4 User";  /* text_a + 1080, literal */
+char text_wilderlands_mud_30_day_trial[] = "WilderLands MUD 30-Day Trial";  /* text_a + 1105, literal */
+char text_no_limitations[] = "No limitations";  /* text_a + 1134, literal */
+char text_module_hack_attempt[] = "Module HACK ATTEMPT";  /* text_a + 1149, literal */
+char text_wilderlands_mud_hack_attempt[] = "WilderLands MUD HACK ATTEMPT";  /* text_a + 1169, literal */
+char text_exit[] = "exit";  /* text_a + 1198, literal */
+char text_x[] = "x";  /* text_a + 1203, literal */
+char text_his[] = "his";  /* text_a + 1205, literal */
+char text_her[] = "her";  /* text_a + 1209, literal */
+char text_empty_2[] = "?";  /* text_a + 1213, literal */
+char text_peasant[] = "Peasant";  /* text_a + 1215, literal */
+char text_no_god[] = "no god";  /* text_a + 1223, literal */
+char text_1[] = "1";  /* text_a + 1230, literal */
+char text_alcabeth[] = "Alcabeth";  /* text_a + 1232, literal */
+char text_2[] = "2";  /* text_a + 1241, literal */
+char text_floral_heights[] = "Floral Heights";  /* text_a + 1243, literal */
+char text_3[] = "3";  /* text_a + 1258, literal */
+char text_hillcrest[] = "Hillcrest";  /* text_a + 1260, literal */
+char text_4[] = "4";  /* text_a + 1270, literal */
+char text_darkmount[] = "Darkmount";  /* text_a + 1272, literal */
+char text_5[] = "5";  /* text_a + 1282, literal */
+char text_eventine[] = "Eventine";  /* text_a + 1284, literal */
+char text_empty_3[8] = "        ";  /* text_a + 1293, literal without terminator */
+char text_empty_4[] = " ";  /* text_a + 1301, literal */
+char text_a_2[] = "A";  /* text_a + 1303, literal */
+char text_b_2[] = "B";  /* text_a + 1305, literal */
+char text_c[] = "C";  /* text_a + 1307, literal */
+char text_d_2[] = "D";  /* text_a + 1309, literal */
+char text_e_2[] = "E";  /* text_a + 1311, literal */
+char text_g_2[] = "G";  /* text_a + 1313, literal */
+char text_h[] = "H";  /* text_a + 1315, literal */
+char text_i_2[] = "I";  /* text_a + 1317, literal */
+char text_j[] = "J";  /* text_a + 1319, literal */
+char text_k_2[] = "K";  /* text_a + 1321, literal */
+char text_l_2[] = "L";  /* text_a + 1323, literal */
+char text_m[] = "M";  /* text_a + 1325, literal */
+char text_n_2[] = "N";  /* text_a + 1327, literal */
+char text_o[] = "O";  /* text_a + 1329, literal */
+char text_p[] = "P";  /* text_a + 1331, literal */
+char text_q[] = "Q";  /* text_a + 1333, literal */
+char text_r_2[] = "R";  /* text_a + 1335, literal */
+char text_s_3[] = "S";  /* text_a + 1337, literal */
+char text_items[] = "items";  /* text_a + 1339, literal */
+char text_s_4[2] = "%s";  /* text_a + 1345, format string without terminator */
+char text_s_5[] = "%s";  /* text_a + 1347, format string */
+char text_wilderlands_report[] = "WilderLands Report";  /* text_a + 1350, literal */
+char text_action_file_missing_s_s[] = "Action file missing: %s - %s";  /* text_a + 1369, format string */
+char text_path_s_s[] = "Path: %s - %s";  /* text_a + 1398, format string */
+char text_monsters[] = "monsters";  /* text_a + 1412, literal */
+char text_edit[] = "edit";  /* text_a + 1421, literal */
+char text_add[] = "add";  /* text_a + 1426, literal */
+char text_6[] = "6";  /* text_a + 1430, literal */
+char text_monster_editor[] = "Monster Editor";  /* text_a + 1432, literal */
+char text_couple_of_fists[] = "couple of fists";  /* text_a + 1447, literal */
+char text_no_armor[] = "no armor";  /* text_a + 1463, literal */
+char text_near_death[] = "near death";  /* text_a + 1472, literal */
+char text_severely_wounded[] = "severely wounded";  /* text_a + 1483, literal */
+char text_moderately_wounded[] = "moderately wounded";  /* text_a + 1500, literal */
+char text_hurt[] = "hurt";  /* text_a + 1519, literal */
+char text_healthy[] = "healthy";  /* text_a + 1524, literal */
+char text_empty_5[] = "\r\n";  /* text_a + 1532, literal */
+char text_empty_6[] = "\r";  /* text_a + 1535, literal */
+char text_wilderlands_report_bad_monster[] = "WilderLands Report - Bad Monster #";  /* text_a + 1537, literal */
+char text_wilderlands_report_bad_monster_room_s[] = "WilderLands Report: Bad monster - Room %s";  /* text_a + 1572, format string */
+char text_room_entry_file_missing_s_s[] = "Room entry file missing: %s - %s";  /* text_a + 1614, format string */
+char text_empty_7[] = ", ";  /* text_a + 1647, literal */
+char text_hands[] = "Hands";  /* text_a + 1650, literal */
+char text_read[] = "read";  /* text_a + 1656, literal */
+char text_sign[] = "sign";  /* text_a + 1661, literal */
+char text_event_file_missing_s_s[] = "Event file missing: %s - %s";  /* text_a + 1666, format string */
+char text_clear[] = "clear";  /* text_a + 1694, literal */
+char text_empty_8[] = "*";  /* text_a + 1700, literal */
+char text_empty_9[] = "..";  /* text_a + 1702, literal */
+char text_file_name_is_a_reserved_dos_device_name[] = "File name is a reserved DOS device name.";  /* text_a + 1705, literal */
+char text_s_6[] = "%s*.*";  /* text_a + 1746, format string */
+char text_upload_directory_is_full[] = "Upload directory is full.";  /* text_a + 1752, literal */
+char text_file_received[] = "File Received";  /* text_a + 1778, literal */
+char text_s_recvd_from_s[] = "%s recvd from %s";  /* text_a + 1792, format string */
+char text_elf[] = "Elf";  /* text_a + 1809, literal */
+char text_dwarf[] = "Dwarf";  /* text_a + 1813, literal */
+char text_human[] = "Human";  /* text_a + 1819, literal */
+char text_halfling[] = "Halfling";  /* text_a + 1825, literal */
+char text_x_2[] = "X";  /* text_a + 1834, literal */
+char text_leaving_editor[] = "\rLeaving Editor...\r\r";  /* text_a + 1836, literal */
+char text_nathrak[] = "nathrak";  /* text_a + 1857, literal */
+char text_nawatef[] = "nawatef";  /* text_a + 1865, literal */
+char text_spl[] = ".spl";  /* text_a + 1873, literal */
+char text_yes[] = "YES";  /* text_a + 1878, literal */
+char text_no[] = "NO";  /* text_a + 1882, literal */
+char text_c_2[] = "%c";  /* text_a + 1885, format string */
+char text_junk_txt[] = "junk.TXT";  /* text_a + 1888, literal */
+char text_a_3[] = "a+";  /* text_a + 1897, literal */
+char text_error_unable_to_open_export_file_terminating_program[] =   /* text_a + 1900, literal */
     "\n"
     "\n"
     "Error! Unable to open export file.\n"
     "\n"
     "Terminating Program.";
-char text_id_s[] = "ID: %s\n";
-char text_fname_s[] = "fname : %s\n";
-char text_fname2_s[] = "fname2: %s\n";
-char text_fname3_s[] = "fname3: %s\n";
-char text_entry_d[] = "entry: %d\n";
-char text_c_txt[] = "c:\\wgserv\\roomdat.txt";
-char text_wilderland_import[] = "WilderLand Import";
-char text_unable_to_open_import_file[] = "Unable to open import file.";
-char text_wilderlands_import[] = "WilderLands Import";
-char text_import_completed_successfully[] = "Import completed successfully.";
-char text_empty_10[] = "->";
-char text_12[] = "12";
-char text_fname_s_2[] = "fname: %s";
-char text_desc[] = "<desc>";
-char text_desc_2[9] = "</desc>";
-char text_short_sword[11] = "Short-sword";
-char text_empty_11[] = "";
-char text_you_are_looking_at_a_short_sword_it_has_a_two_and_a_half_fo[] = 
+char text_id_s[] = "ID: %s\n";  /* text_a + 1959, format string */
+char text_fname_s[] = "fname : %s\n";  /* text_a + 1967, format string */
+char text_fname2_s[] = "fname2: %s\n";  /* text_a + 1979, format string */
+char text_fname3_s[] = "fname3: %s\n";  /* text_a + 1991, format string */
+char text_entry_d[] = "entry: %d\n";  /* text_a + 2003, format string */
+char text_c_txt[] = "c:\\wgserv\\roomdat.txt";  /* text_a + 2014, literal */
+char text_wilderland_import[] = "WilderLand Import";  /* text_a + 2036, literal */
+char text_unable_to_open_import_file[] = "Unable to open import file.";  /* text_a + 2054, literal */
+char text_wilderlands_import[] = "WilderLands Import";  /* text_a + 2082, literal */
+char text_import_completed_successfully[] = "Import completed successfully.";  /* text_a + 2101, literal */
+char text_empty_10[] = "->";  /* text_a + 2132, literal */
+char text_12[] = "12";  /* text_a + 2135, literal */
+char text_fname_s_2[] = "fname: %s";  /* text_a + 2138, format string */
+char text_desc[] = "<desc>";  /* text_a + 2148, literal */
+char text_desc_2[9] = "</desc>";  /* text_a + 2155, literal */
+char text_short_sword[11] = "Short-sword";  /* text_a + 2164, literal without terminator */
+char text_empty_11[] = "";  /* text_a + 2175, empty string */
+char text_you_are_looking_at_a_short_sword_it_has_a_two_and_a_half_fo[] =   /* text_a + 2176, literal */
     "You are looking at a short-sword. It has a two and a half foot long stee"
     "l blade, with a handle only large enough for one hand.";
-char text_battle_axe[] = "Battle-axe";
-char text_you_are_looking_at_a_battle_axe_it_has_a_four_foot_long_woo[] = 
+char text_battle_axe[] = "Battle-axe";  /* text_a + 2303, literal */
+char text_you_are_looking_at_a_battle_axe_it_has_a_four_foot_long_woo[] =   /* text_a + 2314, literal */
     "You are looking at a battle-axe. It has a four foot long wooden handle w"
     "hich is mounted by a huge steel head. Two edges of the axe head have bee"
     "n honed to a deadly edge.";
-char text_dagger[] = "Dagger";
-char text_you_are_looking_at_a_dagger_it_has_a_small_pointed_steel_bl[] = 
+char text_dagger[] = "Dagger";  /* text_a + 2484, literal */
+char text_you_are_looking_at_a_dagger_it_has_a_small_pointed_steel_bl[] =   /* text_a + 2491, literal */
     "You are looking at a dagger. It has a small pointed steel blade with a b"
     "lack padded handle. The blade is approximately six inches long and could"
     " be easily concealed.";
-char text_hand_axe[] = "Hand-axe";
-char text_you_are_looking_at_a_hand_axe_it_has_a_four_foot_long_woode[] = 
+char text_hand_axe[] = "Hand-axe";  /* text_a + 2657, literal */
+char text_you_are_looking_at_a_hand_axe_it_has_a_four_foot_long_woode[] =   /* text_a + 2666, literal */
     "You are looking at a hand-axe. It has a four foot long wooden handle, wh"
     "ich is mounted by a steel head which has been honed to a deadly point.";
-char text_mace[] = "Mace";
-char text_you_are_looking_at_a_mace_it_has_a_two_foot_long_wooden_han[] = 
+char text_mace[] = "Mace";  /* text_a + 2809, literal */
+char text_you_are_looking_at_a_mace_it_has_a_two_foot_long_wooden_han[] =   /* text_a + 2814, literal */
     "You are looking at a mace. It has a two foot long wooden handle, with a "
     "head made up of many thick pointed steel plates.";
-char text_sword[] = "Sword";
-char text_you_are_looking_at_a_sword_it_has_a_three_and_a_half_foot_l[] = 
+char text_sword[] = "Sword";  /* text_a + 2935, literal */
+char text_you_are_looking_at_a_sword_it_has_a_three_and_a_half_foot_l[] =   /* text_a + 2941, literal */
     "You are looking at a sword. It has a three and a half foot long steel bl"
     "ade, with a cloth handle large enough for one hand.";
-char text_war_hammer[] = "War-hammer";
-char text_you_are_looking_at_a_war_hammer_it_has_a_two_foot_long_wood[] = 
+char text_war_hammer[] = "War-hammer";  /* text_a + 3065, literal */
+char text_you_are_looking_at_a_war_hammer_it_has_a_two_foot_long_wood[] =   /* text_a + 3076, literal */
     "You are looking at a war-hammer. It has a two foot long wooden handle mo"
     "unted by a massive steel head.";
-char text_leather_mail[] = "Leather-mail";
-char text_you_are_looking_at_a_set_of_leather_mail_it_is_made_out_of_[] = 
+char text_leather_mail[] = "Leather-mail";  /* text_a + 3179, literal */
+char text_you_are_looking_at_a_set_of_leather_mail_it_is_made_out_of_[] =   /* text_a + 3192, literal */
     "You are looking at a set of leather-mail. It is made out of thick pieces"
     " of leather which have been sewed together. It is a very flexible armor,"
     " and does not create much noise when it is worn.";
-char text_chain_mail[] = "Chain-mail";
-char text_you_are_looking_at_a_set_of_chain_mail_it_is_made_out_of_in[] = 
+char text_chain_mail[] = "Chain-mail";  /* text_a + 3385, literal */
+char text_you_are_looking_at_a_set_of_chain_mail_it_is_made_out_of_in[] =   /* text_a + 3396, literal */
     "You are looking at a set of chain-mail. It is made out of interwoven rin"
     "gs of steel. It appears to be a very flexible, yet strong armor.";
-char text_plate_mail[] = "Plate-mail";
-char text_you_are_looking_at_a_beautifly_handcrafted_set_of_plate_mai[] = 
+char text_plate_mail[] = "Plate-mail";  /* text_a + 3533, literal */
+char text_you_are_looking_at_a_beautifly_handcrafted_set_of_plate_mai[] =   /* text_a + 3544, literal */
     "You are looking at a beautifly handcrafted set of plate-mail. It is made"
     " out of plates of steel which are chinked together. It is the best non-m"
     "agical armor one can buy in the land.";
-char text_rat[] = "Rat";
-char text_bite[] = "bite";
-char text_the_rat_is_an_almost_one_foot_long_rodent_with_a_long_thin_[] = 
+char text_rat[] = "Rat";  /* text_a + 3726, literal */
+char text_bite[] = "bite";  /* text_a + 3730, literal */
+char text_the_rat_is_an_almost_one_foot_long_rodent_with_a_long_thin_[] =   /* text_a + 3735, literal */
     "The rat is an almost one foot long rodent, with a long thin tail. It is "
     "covered with a dirty looking coat of grey fur.";
-char text_orc[] = "Orc";
-char text_the_orc_resembles_a_primitive_human_with_greyish_skin_cover[] = 
+char text_orc[] = "Orc";  /* text_a + 3854, literal */
+char text_the_orc_resembles_a_primitive_human_with_greyish_skin_cover[] =   /* text_a + 3858, literal */
     "The orc resembles a primitive human, with greyish skin covered with a co"
     "arse hair. It has large canine teeth and a rather snout of nose, and sta"
     "nds slightly bent over.";
-char text_skeleton[] = "Skeleton";
-char text_the_skeleton_is_that_of_a_human_it_is_covered_with_a_few_to[] = 
+char text_skeleton[] = "Skeleton";  /* text_a + 4026, literal */
+char text_the_skeleton_is_that_of_a_human_it_is_covered_with_a_few_to[] =   /* text_a + 4035, literal */
     "The skeleton is that of a human. It is covered with a few torn and tatte"
     "red clothes. It has no eyes, internal organs, or anthing visible even ho"
     "lding it together. It is armed with a spear.";
-char text_kobold[] = "Kobold";
-char text_the_kobold_is_about_three_feet_in_height_and_has_a_dark_rus[] = 
+char text_kobold[] = "Kobold";  /* text_a + 4224, literal */
+char text_the_kobold_is_about_three_feet_in_height_and_has_a_dark_rus[] =   /* text_a + 4231, literal */
     "The kobold is about three feet in height, and has a dark rusty-brown hid"
     "e. It eyes glow glow like a bright red spark and it has two short horns "
     "atop its head.";
-char text_needleman[] = "Needleman";
-char text_shower_of_needles[] = "shower of needles";
-char text_this_zombie_looking_creature_has_masses_of_sharp_needles_em[] = 
+char text_needleman[] = "Needleman";  /* text_a + 4390, literal */
+char text_shower_of_needles[] = "shower of needles";  /* text_a + 4400, literal */
+char text_this_zombie_looking_creature_has_masses_of_sharp_needles_em[] =   /* text_a + 4418, literal */
     "This zombie looking creature has masses of sharp needles embedded in its"
     " flesh. Although it has a humanoid form, it is obviously an intelligent "
     "form of plant life.";
-char text_the[] = "the";
-char text_a_4[] = "a";
-char text_in[] = "in";
-char text_to[] = "to";
-char text_of[] = "of";
-char text_under[] = "under";
-char text_inside[] = "inside";
-char text_empty_12[] = "?";
-char text_empty_13[] = "?\?";
-char text_cause_light[] = "#cause_light";
-char text_empty_14[1] = "#";
-char text_damage[] = "damage";
-char text_decrease[] = "#decrease";
-char text_parser[] = "#parser";
-char text_empty_15[1] = "#";
-char text_end[] = "end";
-char text_flag[] = "flag";
-char text_flag_2[] = "#flag";
-char text_give_gold[] = "#give_gold";
-char text_give[6] = "#give_";
-char text_item[] = "item";
-char text_go_invisible[] = "#go_invisible";
-char text_item_2[] = "#item";
-char text_empty_16[1] = "#";
-char text_place_item[] = "place_item";
-char text_increase[] = "#increase";
-char text_empty_17[1] = "#";
-char text_monster[] = "monster";
-char text_empty_18[1] = "#";
-char text_place_monster[] = "place_monster";
-char text_num[] = "num";
-char text_num_2[] = "#num";
-char text_remove_monster[] = "#remove_monster";
-char text_see_invisible[] = "#see_invisible";
-char text_shield[] = "#shield";
-char text_take_gold[] = "#take_gold";
-char text_take_item[] = "#take_item";
-char text_teleport_2[] = "#teleport";
-char text_theft_protection[] = "#theft_protection";
-char text_empty_19[1] = "#";
-char text_if[] = "if";
-char text_not[] = "not";
-char text_action[] = "action";
-char text_alignment[] = "alignment";
-char text_blind[] = "blind";
-char text_class[] = "class";
-char text_day[] = "day";
-char text_has_gold[] = "has_gold";
-char text_has_item[] = "has_item";
-char text_exist[] = "exist";
-char text_inv_item[] = "inv_item";
-char text_follows_god[] = "follows_god";
-char text_playerid[] = "playerid";
-char text_race[] = "race";
-char text_wilderlands_report_2[] = "WilderLands Report";
-char text_second_operand_bad_in_compare[] = "Second Operand bad in compare";
-char text_bad_operand_in_compare[] = "Bad operand in compare";
-char text_then[] = "then";
-char text_wilderlands_script_err[22] = "WilderLands Script Err";
-char text_or[] = "or";
-char text_if_without_endif_eof[] = "If without ENDIF (EOF)";
-char text_lawful[] = "lawful";
-char text_lawful_neutral[] = "lawful-neutral";
-char text_chaotic_neutral[] = "chaotic-neutral";
-char text_chaotic[] = "chaotic";
-char text_invalid_parameter_sent_to_alignment_check[] = "Invalid parameter sent to ALIGNMENT check";
-char text_flag1[] = "flag1";
-char text_flag2[] = "flag2";
-char text_flag3[] = "flag3";
-char text_flag4[] = "flag4";
-char text_flag5[] = "flag5";
-char text_flag6[] = "flag6";
-char text_flag7[] = "flag7";
-char text_flag8[] = "flag8";
-char text_flag9[] = "flag9";
-char text_flag10[] = "flag10";
-char text_flag11[] = "flag11";
-char text_flag12[] = "flag12";
-char text_flag13[] = "flag13";
-char text_flag14[] = "flag14";
-char text_flag15[] = "flag15";
-char text_flag16[] = "flag16";
-char text_flag17[] = "flag17";
-char text_flag18[] = "flag18";
-char text_flag19[] = "flag19";
-char text_flag20[] = "flag20";
-char text_flag21[] = "flag21";
-char text_flag22[] = "flag22";
-char text_empty_20[] = "=";
-char text_true[] = "true";
-char text_false[] = "false";
-char text_wilderland_report[] = "WilderLand Report";
-char text_unable_to_locate_true_false_in_flag_assign[] = "Unable to locate true/false in flag assign";
-char text_legends_script_report[] = "Legends Script Report";
-char text_unable_to_find_assignment_operator[] = "Unable to find assignment operator '='";
-char text_and[] = "and";
-char text_empty_21[] = ">";
-char text_empty_22[] = "<";
-char text_empty_23[] = "<=";
-char text_empty_24[] = ">=";
-char text_empty_25[] = "<>";
-char text_num1[] = "num1";
-char text_num2[] = "num2";
-char text_num3[] = "num3";
-char text_num4[] = "num4";
-char text_num5[] = "num5";
-char text_num6[] = "num6";
-char text_num7[] = "num7";
-char text_num8[] = "num8";
-char text_num9[] = "num9";
-char text_num_monsters[] = "num_monsters";
-char text_strength[] = "strength";
-char text_dexterity[] = "dexterity";
-char text_charisma[] = "charisma";
-char text_constitution[] = "constitution";
-char text_intelligence[] = "intelligence";
-char text_wisdom[] = "wisdom";
-char text_hits_2[] = "hits";
-char text_level[] = "level";
-char text_max_hits[] = "max_hits";
-char text_human_2[] = "Human";
-char text_elf_2[] = "Elf";
-char text_dwarf_2[] = "Dwarf";
-char text_halfling_2[] = "Halfling";
-char text_num1_2[] = "#num1";
-char text_num2_2[] = "#num2";
-char text_num3_2[] = "#num3";
-char text_num4_2[] = "#num4";
-char text_num5_2[] = "#num5";
-char text_num6_2[] = "#num6";
-char text_num7_2[] = "#num7";
-char text_num8_2[] = "#num8";
-char text_num9_2[] = "#num9";
-char text_roll[] = "roll";
-char text_second_operand_invalid_in_assign[] = "Second Operand invalid in assign";
-char text_no_god_2[] = "no god";
-char text_d_3[] = "D";
-char text_f_2[] = "F";
-char text_g_3[] = "G";
-char text_o_2[] = "O";
-char text_s_7[] = "S";
-char text_current_hpts[] = "current_hpts";
-char text_hit_max[] = "hit_max";
-char text_legends_report[] = "Legends Report";
-char text_invalid_number_of_parameters_in_increase_call[] = "Invalid number of parameters in #INCREASE call";
-char text_invalid_number_of_parameters_in_decrease_call[] = "Invalid number of parameters in #DECREASE call";
-char text_clear_2[] = "clear";
-char text_invalid_room_id_in_teleport_command[] = "Invalid room-id in teleport command.";
-char text_wilderlands_report_bad_monster_2[] = "WilderLands Report - Bad Monster #";
-char text_wilderlands_report_bad_monster_room_s_2[] = "WilderLands Report: Bad monster - Room %s";
-char text_join[] = "join";
-char text_ranger[] = "Ranger";
-char text_thief[] = "Thief";
-char text_magician[] = "Magician";
-char text_warrior[] = "Warrior";
-char text_cleric[] = "Cleric";
-char text_druid[] = "Druid";
-char text_train[] = "train";
-char text_me[] = "me";
-char text_deposit[] = "deposit";
-char text_balance[] = "balance";
-char text_withdraw[] = "withdraw";
-char text_catalog[] = "catalog";
-char text_read_2[] = "read";
-char text_ref1[] = "ref1";
-char text_ref2[] = "ref2";
-char text_ref3[] = "ref3";
-char text_ref4[] = "ref4";
-char text_play[] = "play";
-char text_slots[] = "slots";
-char text_r_3[] = "R";
-char text_empty_26[] = "..............................";
-char text_ld[] = "%ld";
-char text_mnhits_d_cmnac_d_cmndam_d_cmnattk_s_cmnalig_d_cmnexp_d_cmng[] = 
+char text_the[] = "the";  /* text_a + 4582, literal */
+char text_a_4[] = "a";  /* text_a + 4586, literal */
+char text_in[] = "in";  /* text_a + 4588, literal */
+char text_to[] = "to";  /* text_a + 4591, literal */
+char text_of[] = "of";  /* text_a + 4594, literal */
+char text_under[] = "under";  /* text_a + 4597, literal */
+char text_inside[] = "inside";  /* text_a + 4603, literal */
+char text_empty_12[] = "?";  /* text_a + 4610, literal */
+char text_empty_13[] = "?\?";  /* text_a + 4612, literal */
+char text_cause_light[] = "#cause_light";  /* text_a + 4615, literal */
+char text_empty_14[1] = "#";  /* text_a + 4628, literal without terminator */
+char text_damage[] = "damage";  /* text_a + 4629, literal */
+char text_decrease[] = "#decrease";  /* text_a + 4636, literal */
+char text_parser[] = "#parser";  /* text_a + 4646, literal */
+char text_empty_15[1] = "#";  /* text_a + 4654, literal without terminator */
+char text_end[] = "end";  /* text_a + 4655, literal */
+char text_flag[] = "flag";  /* text_a + 4659, literal */
+char text_flag_2[] = "#flag";  /* text_a + 4664, literal */
+char text_give_gold[] = "#give_gold";  /* text_a + 4670, literal */
+char text_give[6] = "#give_";  /* text_a + 4681, literal without terminator */
+char text_item[] = "item";  /* text_a + 4687, literal */
+char text_go_invisible[] = "#go_invisible";  /* text_a + 4692, literal */
+char text_item_2[] = "#item";  /* text_a + 4706, literal */
+char text_empty_16[1] = "#";  /* text_a + 4712, literal without terminator */
+char text_place_item[] = "place_item";  /* text_a + 4713, literal */
+char text_increase[] = "#increase";  /* text_a + 4724, literal */
+char text_empty_17[1] = "#";  /* text_a + 4734, literal without terminator */
+char text_monster[] = "monster";  /* text_a + 4735, literal */
+char text_empty_18[1] = "#";  /* text_a + 4743, literal without terminator */
+char text_place_monster[] = "place_monster";  /* text_a + 4744, literal */
+char text_num[] = "num";  /* text_a + 4758, literal */
+char text_num_2[] = "#num";  /* text_a + 4762, literal */
+char text_remove_monster[] = "#remove_monster";  /* text_a + 4767, literal */
+char text_see_invisible[] = "#see_invisible";  /* text_a + 4783, literal */
+char text_shield[] = "#shield";  /* text_a + 4798, literal */
+char text_take_gold[] = "#take_gold";  /* text_a + 4806, literal */
+char text_take_item[] = "#take_item";  /* text_a + 4817, literal */
+char text_teleport_2[] = "#teleport";  /* text_a + 4828, literal */
+char text_theft_protection[] = "#theft_protection";  /* text_a + 4838, literal */
+char text_empty_19[1] = "#";  /* text_a + 4856, literal without terminator */
+char text_if[] = "if";  /* text_a + 4857, literal */
+char text_not[] = "not";  /* text_a + 4860, literal */
+char text_action[] = "action";  /* text_a + 4864, literal */
+char text_alignment[] = "alignment";  /* text_a + 4871, literal */
+char text_blind[] = "blind";  /* text_a + 4881, literal */
+char text_class[] = "class";  /* text_a + 4887, literal */
+char text_day[] = "day";  /* text_a + 4893, literal */
+char text_has_gold[] = "has_gold";  /* text_a + 4897, literal */
+char text_has_item[] = "has_item";  /* text_a + 4906, literal */
+char text_exist[] = "exist";  /* text_a + 4915, literal */
+char text_inv_item[] = "inv_item";  /* text_a + 4921, literal */
+char text_follows_god[] = "follows_god";  /* text_a + 4930, literal */
+char text_playerid[] = "playerid";  /* text_a + 4942, literal */
+char text_race[] = "race";  /* text_a + 4951, literal */
+char text_wilderlands_report_2[] = "WilderLands Report";  /* text_a + 4956, literal */
+char text_second_operand_bad_in_compare[] = "Second Operand bad in compare";  /* text_a + 4975, literal */
+char text_bad_operand_in_compare[] = "Bad operand in compare";  /* text_a + 5005, literal */
+char text_then[] = "then";  /* text_a + 5028, literal */
+char text_wilderlands_script_err[22] = "WilderLands Script Err";  /* text_a + 5033, literal without terminator */
+char text_or[] = "or";  /* text_a + 5055, literal */
+char text_if_without_endif_eof[] = "If without ENDIF (EOF)";  /* text_a + 5058, literal */
+char text_lawful[] = "lawful";  /* text_a + 5081, literal */
+char text_lawful_neutral[] = "lawful-neutral";  /* text_a + 5088, literal */
+char text_chaotic_neutral[] = "chaotic-neutral";  /* text_a + 5103, literal */
+char text_chaotic[] = "chaotic";  /* text_a + 5119, literal */
+char text_invalid_parameter_sent_to_alignment_check[] = "Invalid parameter sent to ALIGNMENT check";  /* text_a + 5127, literal */
+char text_flag1[] = "flag1";  /* text_a + 5169, literal */
+char text_flag2[] = "flag2";  /* text_a + 5175, literal */
+char text_flag3[] = "flag3";  /* text_a + 5181, literal */
+char text_flag4[] = "flag4";  /* text_a + 5187, literal */
+char text_flag5[] = "flag5";  /* text_a + 5193, literal */
+char text_flag6[] = "flag6";  /* text_a + 5199, literal */
+char text_flag7[] = "flag7";  /* text_a + 5205, literal */
+char text_flag8[] = "flag8";  /* text_a + 5211, literal */
+char text_flag9[] = "flag9";  /* text_a + 5217, literal */
+char text_flag10[] = "flag10";  /* text_a + 5223, literal */
+char text_flag11[] = "flag11";  /* text_a + 5230, literal */
+char text_flag12[] = "flag12";  /* text_a + 5237, literal */
+char text_flag13[] = "flag13";  /* text_a + 5244, literal */
+char text_flag14[] = "flag14";  /* text_a + 5251, literal */
+char text_flag15[] = "flag15";  /* text_a + 5258, literal */
+char text_flag16[] = "flag16";  /* text_a + 5265, literal */
+char text_flag17[] = "flag17";  /* text_a + 5272, literal */
+char text_flag18[] = "flag18";  /* text_a + 5279, literal */
+char text_flag19[] = "flag19";  /* text_a + 5286, literal */
+char text_flag20[] = "flag20";  /* text_a + 5293, literal */
+char text_flag21[] = "flag21";  /* text_a + 5300, literal */
+char text_flag22[] = "flag22";  /* text_a + 5307, literal */
+char text_empty_20[] = "=";  /* text_a + 5314, literal */
+char text_true[] = "true";  /* text_a + 5316, literal */
+char text_false[] = "false";  /* text_a + 5321, literal */
+char text_wilderland_report[] = "WilderLand Report";  /* text_a + 5327, literal */
+char text_unable_to_locate_true_false_in_flag_assign[] = "Unable to locate true/false in flag assign";  /* text_a + 5345, literal */
+char text_legends_script_report[] = "Legends Script Report";  /* text_a + 5388, literal */
+char text_unable_to_find_assignment_operator[] = "Unable to find assignment operator '='";  /* text_a + 5410, literal */
+char text_and[] = "and";  /* text_a + 5449, literal */
+char text_empty_21[] = ">";  /* text_a + 5453, literal */
+char text_empty_22[] = "<";  /* text_a + 5455, literal */
+char text_empty_23[] = "<=";  /* text_a + 5457, literal */
+char text_empty_24[] = ">=";  /* text_a + 5460, literal */
+char text_empty_25[] = "<>";  /* text_a + 5463, literal */
+char text_num1[] = "num1";  /* text_a + 5466, literal */
+char text_num2[] = "num2";  /* text_a + 5471, literal */
+char text_num3[] = "num3";  /* text_a + 5476, literal */
+char text_num4[] = "num4";  /* text_a + 5481, literal */
+char text_num5[] = "num5";  /* text_a + 5486, literal */
+char text_num6[] = "num6";  /* text_a + 5491, literal */
+char text_num7[] = "num7";  /* text_a + 5496, literal */
+char text_num8[] = "num8";  /* text_a + 5501, literal */
+char text_num9[] = "num9";  /* text_a + 5506, literal */
+char text_num_monsters[] = "num_monsters";  /* text_a + 5511, literal */
+char text_strength[] = "strength";  /* text_a + 5524, literal */
+char text_dexterity[] = "dexterity";  /* text_a + 5533, literal */
+char text_charisma[] = "charisma";  /* text_a + 5543, literal */
+char text_constitution[] = "constitution";  /* text_a + 5552, literal */
+char text_intelligence[] = "intelligence";  /* text_a + 5565, literal */
+char text_wisdom[] = "wisdom";  /* text_a + 5578, literal */
+char text_hits_2[] = "hits";  /* text_a + 5585, literal */
+char text_level[] = "level";  /* text_a + 5590, literal */
+char text_max_hits[] = "max_hits";  /* text_a + 5596, literal */
+char text_human_2[] = "Human";  /* text_a + 5605, literal */
+char text_elf_2[] = "Elf";  /* text_a + 5611, literal */
+char text_dwarf_2[] = "Dwarf";  /* text_a + 5615, literal */
+char text_halfling_2[] = "Halfling";  /* text_a + 5621, literal */
+char text_num1_2[] = "#num1";  /* text_a + 5630, literal */
+char text_num2_2[] = "#num2";  /* text_a + 5636, literal */
+char text_num3_2[] = "#num3";  /* text_a + 5642, literal */
+char text_num4_2[] = "#num4";  /* text_a + 5648, literal */
+char text_num5_2[] = "#num5";  /* text_a + 5654, literal */
+char text_num6_2[] = "#num6";  /* text_a + 5660, literal */
+char text_num7_2[] = "#num7";  /* text_a + 5666, literal */
+char text_num8_2[] = "#num8";  /* text_a + 5672, literal */
+char text_num9_2[] = "#num9";  /* text_a + 5678, literal */
+char text_roll[] = "roll";  /* text_a + 5684, literal */
+char text_second_operand_invalid_in_assign[] = "Second Operand invalid in assign";  /* text_a + 5689, literal */
+char text_no_god_2[] = "no god";  /* text_a + 5722, literal */
+char text_d_3[] = "D";  /* text_a + 5729, literal */
+char text_f_2[] = "F";  /* text_a + 5731, literal */
+char text_g_3[] = "G";  /* text_a + 5733, literal */
+char text_o_2[] = "O";  /* text_a + 5735, literal */
+char text_s_7[] = "S";  /* text_a + 5737, literal */
+char text_current_hpts[] = "current_hpts";  /* text_a + 5739, literal */
+char text_hit_max[] = "hit_max";  /* text_a + 5752, literal */
+char text_legends_report[] = "Legends Report";  /* text_a + 5760, literal */
+char text_invalid_number_of_parameters_in_increase_call[] = "Invalid number of parameters in #INCREASE call";  /* text_a + 5775, literal */
+char text_invalid_number_of_parameters_in_decrease_call[] = "Invalid number of parameters in #DECREASE call";  /* text_a + 5822, literal */
+char text_clear_2[] = "clear";  /* text_a + 5869, literal */
+char text_invalid_room_id_in_teleport_command[] = "Invalid room-id in teleport command.";  /* text_a + 5875, literal */
+char text_wilderlands_report_bad_monster_2[] = "WilderLands Report - Bad Monster #";  /* text_a + 5912, literal */
+char text_wilderlands_report_bad_monster_room_s_2[] = "WilderLands Report: Bad monster - Room %s";  /* text_a + 5947, format string */
+char text_join[] = "join";  /* text_a + 5989, literal */
+char text_ranger[] = "Ranger";  /* text_a + 5994, literal */
+char text_thief[] = "Thief";  /* text_a + 6001, literal */
+char text_magician[] = "Magician";  /* text_a + 6007, literal */
+char text_warrior[] = "Warrior";  /* text_a + 6016, literal */
+char text_cleric[] = "Cleric";  /* text_a + 6024, literal */
+char text_druid[] = "Druid";  /* text_a + 6031, literal */
+char text_train[] = "train";  /* text_a + 6037, literal */
+char text_me[] = "me";  /* text_a + 6043, literal */
+char text_deposit[] = "deposit";  /* text_a + 6046, literal */
+char text_balance[] = "balance";  /* text_a + 6054, literal */
+char text_withdraw[] = "withdraw";  /* text_a + 6062, literal */
+char text_catalog[] = "catalog";  /* text_a + 6071, literal */
+char text_read_2[] = "read";  /* text_a + 6079, literal */
+char text_ref1[] = "ref1";  /* text_a + 6084, literal */
+char text_ref2[] = "ref2";  /* text_a + 6089, literal */
+char text_ref3[] = "ref3";  /* text_a + 6094, literal */
+char text_ref4[] = "ref4";  /* text_a + 6099, literal */
+char text_play[] = "play";  /* text_a + 6104, literal */
+char text_slots[] = "slots";  /* text_a + 6109, literal */
+char text_r_3[] = "R";  /* text_a + 6115, literal */
+char text_empty_26[] = "..............................";  /* text_a + 6117, literal */
+char text_ld[] = "%ld";  /* text_a + 6148, format string */
+char text_mnhits_d_cmnac_d_cmndam_d_cmnattk_s_cmnalig_d_cmnexp_d_cmng[] =   /* text_a + 6152, format string */
     "MNHITS=%d%cMNAC=%d%cMNDAM=%d%cMNATTK=%s%cMNALIG=%d%cMNEXP=%d%cMNGOLD=%d%"
     "cMITEM1=%d%cMITEM2=%d%cMITEM3=%d%cMITEM4=%d%cMITEM5=%d%cMITEM6=%d%c";
-char text_mnhits_min_1_max_30000_mnac_min_30_max_10_mndam_min_1_max_5[] = 
+char text_mnhits_min_1_max_30000_mnac_min_30_max_10_mndam_min_1_max_5[] =   /* text_a + 6292, literal */
     "MNHITS(MIN=1 MAX=30000)MNAC(MIN=-30 MAX=10)MNDAM(MIN=1 MAX=500)MNATTK MN"
     "ALIG(MIN=1 MAX=3)MNEXP(MIN=1 MAX=30000)MNGOLD(MIN=0 MAX=30000)MITEM1(MIN"
     "=1 MAX=500)MITEM2(MIN=1 MAX=500)MITEM3(MIN=1 MAX=500)MITEM4(MIN=1 MAX=50"
     "0)MITEM5(MIN=1 MAX=500)MITEM6(MIN=1 MAX=500)DONE(ALT=SAVE ALT=QUIT MULTI"
     "CHOICE)";
-char text_suicide[7] = "suicide";
-char text_empty_27[] = "";
-char text_ld_2[] = "%ld";
-char text_empty_28[] = " ";
-char text_g_4[] = "G";
-char text_o_3[] = "O";
-char text_hands_2[] = "Hands";
-char text_clothes[] = "Clothes";
-char text_lawful_2[] = "Lawful";
-char text_lawful_3[7] = "Lawful-";
-char text_neutral[] = "Neutral";
-char text_chaotic_neutral_2[] = "Chaotic-Neutral";
-char text_chaotic_2[] = "Chaotic";
-char text_no_god_3[] = "no god";
-char text_pizadren[] = "pizadren";
-char text_pizadren_2[] = "Pizadren";
-char text_niveus[] = "niveus";
-char text_niveus_2[] = "Niveus";
-char text_sylvorn[] = "sylvorn";
-char text_sylvorn_2[] = "Sylvorn";
-char text_tharnicshen[] = "tharnicshen";
-char text_tharnicshen_2[] = "Tharnicshen";
-char text_d_4[] = "D";
-char text_f_3[] = "F";
-char text_elf_3[] = "Elf";
-char text_dwarf_3[] = "Dwarf";
-char text_human_3[] = "Human";
-char text_halflin[7] = "Halflin";
-char text_g_5[] = "g";
-char text_attack[] = "attack";
-char text_bank[] = "bank";
-char text_casin[5] = "casin";
-char text_o_4[] = "o";
-char text_classes[] = "classes";
-char text_cleric_2[] = "cleric";
-char text_commands[] = "commands";
-char text_death[] = "death";
-char text_druid_2[] = "druid";
-char text_gameop[] = "gameop";
-char text_gods[] = "gods";
-char text_history[] = "history";
-char text_info[] = "info";
-char text_join_2[] = "join";
-char text_library[] = "library";
-char text_list_2[] = "list";
-char text_magician_2[] = "magician";
-char text_player[] = "player";
-char text_ranger_2[] = "ranger";
-char text_shops[] = "shops";
-char text_spells[] = "spells";
-char text_teleport_3[] = "teleport";
-char text_thief_2[] = "thief";
-char text_training[] = "training";
-char text_warrior_2[] = "warrior";
-char text_weapons[] = "weapons";
-char text_a_shadowy_presence[] = "A shadowy presence";
-char text_its[] = "its";
-char text_from[] = "from";
-char text_none[] = "<None>";
-char text_on[] = "on";
-char text_off[6] = "off";
+char text_suicide[7] = "suicide";  /* text_a + 6588, literal without terminator */
+char text_empty_27[] = "";  /* text_a + 6595, empty string */
+char text_ld_2[] = "%ld";  /* text_a + 6596, format string */
+char text_empty_28[] = " ";  /* text_a + 6600, literal */
+char text_g_4[] = "G";  /* text_a + 6602, literal */
+char text_o_3[] = "O";  /* text_a + 6604, literal */
+char text_hands_2[] = "Hands";  /* text_a + 6606, literal */
+char text_clothes[] = "Clothes";  /* text_a + 6612, literal */
+char text_lawful_2[] = "Lawful";  /* text_a + 6620, literal */
+char text_lawful_3[7] = "Lawful-";  /* text_a + 6627, literal without terminator */
+char text_neutral[] = "Neutral";  /* text_a + 6634, literal */
+char text_chaotic_neutral_2[] = "Chaotic-Neutral";  /* text_a + 6642, literal */
+char text_chaotic_2[] = "Chaotic";  /* text_a + 6658, literal */
+char text_no_god_3[] = "no god";  /* text_a + 6666, literal */
+char text_pizadren[] = "pizadren";  /* text_a + 6673, literal */
+char text_pizadren_2[] = "Pizadren";  /* text_a + 6682, literal */
+char text_niveus[] = "niveus";  /* text_a + 6691, literal */
+char text_niveus_2[] = "Niveus";  /* text_a + 6698, literal */
+char text_sylvorn[] = "sylvorn";  /* text_a + 6705, literal */
+char text_sylvorn_2[] = "Sylvorn";  /* text_a + 6713, literal */
+char text_tharnicshen[] = "tharnicshen";  /* text_a + 6721, literal */
+char text_tharnicshen_2[] = "Tharnicshen";  /* text_a + 6733, literal */
+char text_d_4[] = "D";  /* text_a + 6745, literal */
+char text_f_3[] = "F";  /* text_a + 6747, literal */
+char text_elf_3[] = "Elf";  /* text_a + 6749, literal */
+char text_dwarf_3[] = "Dwarf";  /* text_a + 6753, literal */
+char text_human_3[] = "Human";  /* text_a + 6759, literal */
+char text_halflin[7] = "Halflin";  /* text_a + 6765, literal without terminator */
+char text_g_5[] = "g";  /* text_a + 6772, literal */
+char text_attack[] = "attack";  /* text_a + 6774, literal */
+char text_bank[] = "bank";  /* text_a + 6781, literal */
+char text_casin[5] = "casin";  /* text_a + 6786, literal without terminator */
+char text_o_4[] = "o";  /* text_a + 6791, literal */
+char text_classes[] = "classes";  /* text_a + 6793, literal */
+char text_cleric_2[] = "cleric";  /* text_a + 6801, literal */
+char text_commands[] = "commands";  /* text_a + 6808, literal */
+char text_death[] = "death";  /* text_a + 6817, literal */
+char text_druid_2[] = "druid";  /* text_a + 6823, literal */
+char text_gameop[] = "gameop";  /* text_a + 6829, literal */
+char text_gods[] = "gods";  /* text_a + 6836, literal */
+char text_history[] = "history";  /* text_a + 6841, literal */
+char text_info[] = "info";  /* text_a + 6849, literal */
+char text_join_2[] = "join";  /* text_a + 6854, literal */
+char text_library[] = "library";  /* text_a + 6859, literal */
+char text_list_2[] = "list";  /* text_a + 6867, literal */
+char text_magician_2[] = "magician";  /* text_a + 6872, literal */
+char text_player[] = "player";  /* text_a + 6881, literal */
+char text_ranger_2[] = "ranger";  /* text_a + 6888, literal */
+char text_shops[] = "shops";  /* text_a + 6895, literal */
+char text_spells[] = "spells";  /* text_a + 6901, literal */
+char text_teleport_3[] = "teleport";  /* text_a + 6908, literal */
+char text_thief_2[] = "thief";  /* text_a + 6917, literal */
+char text_training[] = "training";  /* text_a + 6923, literal */
+char text_warrior_2[] = "warrior";  /* text_a + 6932, literal */
+char text_weapons[] = "weapons";  /* text_a + 6940, literal */
+char text_a_shadowy_presence[] = "A shadowy presence";  /* text_a + 6948, literal */
+char text_its[] = "its";  /* text_a + 6967, literal */
+char text_from[] = "from";  /* text_a + 6971, literal */
+char text_none[] = "<None>";  /* text_a + 6976, literal */
+char text_on[] = "on";  /* text_a + 6983, literal */
+char text_off[6] = "off";  /* text_a + 6986, literal */
 
 /* Uninitialised module data. */
-char race_text[9];
-char ranger_permission_text[4];
-char thief_permission_text[4];
-char mage_permission_text[4];
-char warrior_permission_text[4];
-char cleric_permission_text[4];
-char druid_permission_text[7];
-void *player_file;
-void *room_file;
-void *monster_file;
-void *item_file;
-int combat_damage_applied;
-int starting_room[3];
-void *message_catalog;
-void *script_file;
-int login_notice_enabled;
-int module_state;
-int script_nesting;
-int script_condition_depth;
-int script_output_pending;
-int saved_command_line[63];
-int script_execution_enabled;
-int script_directory[10];
-int combat_script_guard;
-int script_target_user;
-int script_target_monster;
-struct wld_player *players;
-struct wld_player *current_player;
-struct wld_player *target_player;
-char *scanned_player;
-struct wld_player *affected_player;
-struct wld_room *rooms;
-struct wld_room *current_room;
-struct wld_room *target_room;
-struct wld_room *scanned_room;
-struct wld_room *affected_room;
-char *monster_records;
-struct storage_part01_view *current_monster_record[2];
-struct wld_item_record *item_records;
-struct wld_item_record *current_item_record[2];
-void *export_file;
-char export_room_storage[1172];
-char *exported_room;
-char export_format_marker[5];
-char world_import_directory[20];
-char item_script_directory[43];
-int editor_limit;
-int minimum_editor_access;
-int allow_single_player;
-int script_context;
-char score_table[572];
-struct wld_monster monster_catalog[500];
-long script_registers[10];
-char online_player_marker[12];
-struct wld_item item_catalog[500];
+char race_text[9];  /* race text text */
+char ranger_permission_text[4];  /* ranger permission text text */
+char thief_permission_text[4];  /* thief permission text text */
+char mage_permission_text[4];  /* mage permission text text */
+char warrior_permission_text[4];  /* warrior permission text text */
+char cleric_permission_text[4];  /* cleric permission text text */
+char druid_permission_text[7];  /* druid permission text text */
+void *player_file;  /* open player file */
+void *room_file;  /* open room file */
+void *monster_file;  /* open monster file */
+void *item_file;  /* open item file */
+int combat_damage_applied;  /* damage already inflicted */
+int starting_room[3];  /* starting room table */
+void *message_catalog;  /* open game message file */
+void *script_file;  /* open script file */
+int login_notice_enabled;  /* show the logon notice */
+int module_state;  /* state assigned by the host */
+int script_nesting;  /* depth of nested script calls */
+int script_condition_depth;  /* nesting level of conditional blocks */
+int script_output_pending;  /* buffered script output awaits delivery */
+int saved_command_line[63];  /* saved command line table */
+int script_execution_enabled;  /* permit script instructions to run */
+int script_directory[10];  /* script directory table */
+int combat_script_guard;  /* prevent recursive combat scripts */
+int script_target_user;  /* channel selected by the script */
+int script_target_monster;  /* monster selected by the script */
+struct wld_player *players;  /* player records by slot */
+struct wld_player *current_player;  /* current player pointer */
+struct wld_player *target_player;  /* target player pointer */
+char *scanned_player;  /* scanned player pointer */
+struct wld_player *affected_player;  /* affected player pointer */
+struct wld_room *rooms;  /* room buffers by terminal */
+struct wld_room *current_room;  /* current room pointer */
+struct wld_room *target_room;  /* target room pointer */
+struct wld_room *scanned_room;  /* scanned room pointer */
+struct wld_room *affected_room;  /* affected room pointer */
+char *monster_records;  /* monster buffers by terminal */
+struct storage_part01_view *current_monster_record[2];  /* current monster record pointer */
+struct wld_item_record *item_records;  /* item buffers by terminal */
+struct wld_item_record *current_item_record[2];  /* current item record pointer */
+void *export_file;  /* open export file */
+char export_room_storage[1172];  /* export room storage text */
+char *exported_room;  /* room being written */
+char export_format_marker[5];  /* export format marker text */
+char world_import_directory[20];  /* world import directory text */
+char item_script_directory[43];  /* item script directory text */
+int editor_limit;  /* upper bound for editor input */
+int minimum_editor_access;  /* lowest access level allowed to edit */
+int allow_single_player;  /* permit solo play */
+int script_context;  /* active script environment */
+char score_table[572];  /* score table text */
+struct wld_monster monster_catalog[500];  /* monster catalog table */
+long script_registers[10];  /* numeric registers for script expressions */
+char online_player_marker[12];  /* online player marker text */
+struct wld_item item_catalog[500];  /* item catalog table */
 

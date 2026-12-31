@@ -3,78 +3,78 @@
  * in address order.  Domain-prefixed aliases preserve each recovered ABI view of a
  * canonical symbol; see merge.py. */
 #include "WLDREC.H"
-extern char text_class[];
-extern char text_clear_2[];
-extern char text_join[];
-extern char text_ranger[];
-extern char text_thief[];
-extern char text_magician[];
-extern char text_warrior[];
-extern char text_cleric[];
-extern char text_druid[];
-extern char text_train[];
-extern char text_me[];
-extern char text_deposit[];
-extern char text_balance[];
-extern char text_withdraw[];
-extern char text_catalog[];
-extern char text_read_2[];
-extern char text_ref1[];
-extern char text_ref2[];
-extern char text_ref3[];
-extern char text_ref4[];
-extern char text_play[];
-extern char text_slots[];
-extern char text_r_3[];
-extern char text_empty_26[];
-extern char text_ld[];
-extern char text_mnhits_d_cmnac_d_cmndam_d_cmnattk_s_cmnalig_d_cmnexp_d_cmng[];
-extern char text_mnhits_min_1_max_30000_mnac_min_30_max_10_mndam_min_1_max_5[];
-extern char text_suicide[];
-extern char text_empty_27[];
-extern char text_ld_2[];
-extern char text_empty_28[];
-extern char text_g_4[];
-extern char text_o_3[];
-extern char text_hands_2[];
-extern char text_clothes[];
-extern char text_lawful_2[];
-extern char text_lawful_3[];
-extern char text_neutral[];
-extern char text_chaotic_neutral_2[];
-extern char text_chaotic_2[];
-extern char text_d_4[];
-extern char text_f_3[];
-extern char text_elf_3[];
-extern char text_dwarf_3[];
-extern char text_human_3[];
-extern char text_halflin[];
-extern char text_g_5[];
-extern char text_o_4[];
-extern char text_a_shadowy_presence[];
-extern char text_its[];
-extern char text_from[];
-extern char text_none[];
-extern char text_on[];
-extern char text_off[];
-extern char player_file[];
-extern char room_file[];
-extern char combat_damage_applied[];
-extern char message_catalog[];
-extern char module_state[];
-extern char players[];
-extern char current_player[];
-extern char target_player[];
-extern char scanned_player[];
-extern char rooms[];
-extern char current_room[];
-extern char target_room[];
-extern char scanned_room[];
-extern char current_monster_record[];
-extern char score_table[];
-extern char monster_catalog[];
-extern char online_player_marker[];
-extern char item_catalog[];
+extern char text_class[];  /* text_a + 4887, literal */
+extern char text_clear_2[];  /* text_a + 5869, literal */
+extern char text_join[];  /* text_a + 5989, literal */
+extern char text_ranger[];  /* text_a + 5994, literal */
+extern char text_thief[];  /* text_a + 6001, literal */
+extern char text_magician[];  /* text_a + 6007, literal */
+extern char text_warrior[];  /* text_a + 6016, literal */
+extern char text_cleric[];  /* text_a + 6024, literal */
+extern char text_druid[];  /* text_a + 6031, literal */
+extern char text_train[];  /* text_a + 6037, literal */
+extern char text_me[];  /* text_a + 6043, literal */
+extern char text_deposit[];  /* text_a + 6046, literal */
+extern char text_balance[];  /* text_a + 6054, literal */
+extern char text_withdraw[];  /* text_a + 6062, literal */
+extern char text_catalog[];  /* text_a + 6071, literal */
+extern char text_read_2[];  /* text_a + 6079, literal */
+extern char text_ref1[];  /* text_a + 6084, literal */
+extern char text_ref2[];  /* text_a + 6089, literal */
+extern char text_ref3[];  /* text_a + 6094, literal */
+extern char text_ref4[];  /* text_a + 6099, literal */
+extern char text_play[];  /* text_a + 6104, literal */
+extern char text_slots[];  /* text_a + 6109, literal */
+extern char text_r_3[];  /* text_a + 6115, literal */
+extern char text_empty_26[];  /* text_a + 6117, literal */
+extern char text_ld[];  /* text_a + 6148, format string */
+extern char text_mnhits_d_cmnac_d_cmndam_d_cmnattk_s_cmnalig_d_cmnexp_d_cmng[];  /* text_a + 6152, format string */
+extern char text_mnhits_min_1_max_30000_mnac_min_30_max_10_mndam_min_1_max_5[];  /* text_a + 6292, literal */
+extern char text_suicide[];  /* text_a + 6588, literal without terminator */
+extern char text_empty_27[];  /* text_a + 6595, empty string */
+extern char text_ld_2[];  /* text_a + 6596, format string */
+extern char text_empty_28[];  /* text_a + 6600, literal */
+extern char text_g_4[];  /* text_a + 6602, literal */
+extern char text_o_3[];  /* text_a + 6604, literal */
+extern char text_hands_2[];  /* text_a + 6606, literal */
+extern char text_clothes[];  /* text_a + 6612, literal */
+extern char text_lawful_2[];  /* text_a + 6620, literal */
+extern char text_lawful_3[];  /* text_a + 6627, literal without terminator */
+extern char text_neutral[];  /* text_a + 6634, literal */
+extern char text_chaotic_neutral_2[];  /* text_a + 6642, literal */
+extern char text_chaotic_2[];  /* text_a + 6658, literal */
+extern char text_d_4[];  /* text_a + 6745, literal */
+extern char text_f_3[];  /* text_a + 6747, literal */
+extern char text_elf_3[];  /* text_a + 6749, literal */
+extern char text_dwarf_3[];  /* text_a + 6753, literal */
+extern char text_human_3[];  /* text_a + 6759, literal */
+extern char text_halflin[];  /* text_a + 6765, literal without terminator */
+extern char text_g_5[];  /* text_a + 6772, literal */
+extern char text_o_4[];  /* text_a + 6791, literal */
+extern char text_a_shadowy_presence[];  /* text_a + 6948, literal */
+extern char text_its[];  /* text_a + 6967, literal */
+extern char text_from[];  /* text_a + 6971, literal */
+extern char text_none[];  /* text_a + 6976, literal */
+extern char text_on[];  /* text_a + 6983, literal */
+extern char text_off[];  /* text_a + 6986, literal */
+extern char player_file[];  /* open player file */
+extern char room_file[];  /* open room file */
+extern char combat_damage_applied[];  /* damage already inflicted */
+extern char message_catalog[];  /* open game message file */
+extern char module_state[];  /* state assigned by the host */
+extern char players[];  /* player records by slot */
+extern char current_player[];  /* current player pointer */
+extern char target_player[];  /* target player pointer */
+extern char scanned_player[];  /* scanned player pointer */
+extern char rooms[];  /* room buffers by terminal */
+extern char current_room[];  /* current room pointer */
+extern char target_room[];  /* target room pointer */
+extern char scanned_room[];  /* scanned room pointer */
+extern char current_monster_record[];  /* current monster record pointer */
+extern char score_table[];  /* score table text */
+extern char monster_catalog[];  /* monster catalog text */
+extern char online_player_marker[];  /* online player marker text */
+extern char item_catalog[];  /* item catalog text */
 extern void roll_dice();
 extern void advance_dice_seed();
 extern void broadcast_room_message();
@@ -102,17 +102,17 @@ extern void expand_script_monster_tokens();
 extern void find_visible_room_player();
 extern void find_room_player();
 extern void insert_score_entry();
-extern __import char fsdscb[];
-extern __import char input[];
-extern __import char margc[];
-extern __import char margv[];
-extern __import char nterms[];
-extern __import char othusn[];
-extern __import char usaptr[];
-extern __import char usrnum[];
-extern __import char usrptr[];
-extern __import char vdaptr[];
-extern __import char vdatmp[];
+extern __import char fsdscb[];  /* full-screen editor control block */
+extern __import char input[];  /* host input buffer */
+extern __import char margc[];  /* number of input words */
+extern __import char margv[];  /* input word pointers */
+extern __import char nterms[];  /* number of terminal slots */
+extern __import char othusn[];  /* other terminal number */
+extern __import char usaptr[];  /* current account record */
+extern __import char usrnum[];  /* current terminal number */
+extern __import char usrptr[];  /* current user session */
+extern __import char vdaptr[];  /* per-channel module data */
+extern __import char vdatmp[];  /* temporary channel storage */
 extern void atol();
 extern void clrprf();
 extern void condex();
@@ -161,10 +161,10 @@ typedef char social_assert_pointer32[sizeof(void *)==4 ? 1 : -1];
 #pragma pack(push,1)
 typedef struct wld_player social_player_record;
 #pragma pack(pop)
-extern social_player_record *social_current_player;
+extern social_player_record *social_current_player;  /* sender of the social command */
 typedef social_player_record *social_target_player_t_2;
 #define social_target_player (*(social_target_player_t_2 *)&target_player)
-extern social_U32 social_dice_seed;
+extern social_U32 social_dice_seed;  /* random state for social rolls */
 /* WG32 prfmsg: call shape recovered from push immediate / caller cleanup.
    Full variadic SDK contract remains to be recovered before general use. */
 void __cdecl social_prfmsg_2(int social_message, ...);
@@ -360,7 +360,7 @@ typedef commands_player_record *commands_current_player_t;
 #define commands_current_player (*(commands_current_player_t *)&current_player)
 typedef commands_player_record *commands_target_player_t;
 #define commands_target_player (*(commands_target_player_t *)&target_player)
-extern commands_U32 commands_dice_seed;
+extern commands_U32 commands_dice_seed;  /* random state for commands rolls */
 /* WG32 prfmsg: call shape recovered from push immediate / caller cleanup.
    Full variadic SDK contract remains to be recovered before general use. */
 void __cdecl commands_prfmsg_2(int commands_message, ...);
@@ -458,8 +458,8 @@ typedef struct wld_player emotes_player_record;
 #pragma pack(pop)
 typedef emotes_player_record *emotes_current_player_t;
 #define emotes_current_player (*(emotes_current_player_t *)&current_player)
-extern emotes_player_record *emotes_target_player;
-extern emotes_U32 emotes_dice_seed;
+extern emotes_player_record *emotes_target_player;  /* recipient of the gesture */
+extern emotes_U32 emotes_dice_seed;  /* random state for emotes rolls */
 typedef /* WG32 prfmsg: call shape recovered from push immediate / caller cleanup.
    Full variadic SDK contract remains to be recovered before general use. */
 void __cdecl emotes_prfmsg_t(int emotes_message, ...);
@@ -493,7 +493,7 @@ typedef magic_player_record *magic_current_player_t;
 #define magic_current_player (*(magic_current_player_t *)&current_player)
 typedef magic_player_record *magic_target_player_t;
 #define magic_target_player (*(magic_target_player_t *)&target_player)
-extern magic_U32 magic_dice_seed;
+extern magic_U32 magic_dice_seed;  /* random state for magic rolls */
 /* WG32 prfmsg: call shape recovered from push immediate / caller cleanup.
    Full variadic SDK contract remains to be recovered before general use. */
 void __cdecl magic_prfmsg_2(int magic_message, ...);
@@ -805,7 +805,7 @@ int command_heavens(void)
  */
 int command_say(void)
 {
- char text[256];char *name;
+ char text[256];char *name;  /* message text */
  social_memset(text,0,256);name=((char *)social_current_player_2)+30;social_rstrin();
  if(social_strlen(social_input)>4)social_strcpy(text,social_input+4);
  if(*social_margc==1) {social_prfmsg(97);social_outprf(*social_usrnum);return 0;}
@@ -819,7 +819,7 @@ int command_say(void)
  */
 int command_search(void)
 {
- long found=0,bonus=0;
+ long found=0,bonus=0;  /* match indicator */
  if(social_current_player_2->race==1)bonus=1;
  if((*(int *)((social_current_room)+(180)))==-2) { int roll=social_roll_dice(6,1); if(roll-bonus<2) {social_prfmsg(377);found++;} }
  if((*(int *)((social_current_room)+(184)))==-2) { int roll=social_roll_dice(6,1); if(roll-bonus<2) {social_prfmsg(378);found++;} }
@@ -837,7 +837,7 @@ int command_search(void)
  */
 int command_statistics(void)
 {
- char equipped[32],selected[32];
+ char equipped[32],selected[32];  /* equipped text */
  if(social_current_player_2->weapon<0)social_strcpy(equipped,social_text_hands_2);
  else social_strcpy(equipped,social_item_catalog[social_current_player_2->items[social_current_player_2->weapon]].name);
  if(social_current_player_2->armor<0)social_strcpy(selected,social_text_clothes);
@@ -864,7 +864,7 @@ int command_statistics(void)
  */
 int command_toss(void)
 {
- int i,index;
+ int i,index;  /* loop and record indices */
  if(social_current_player_2->item_count<1) {social_prfmsg(120);social_outprf(*social_usrnum);}
  else if(*social_margc>1) {
   index=social_find_inventory_item(social_margv[1]);
@@ -888,7 +888,7 @@ int command_toss(void)
  */
 int command_follow(void)
 {
- char *base=commands_text_suicide;
+ char *base=commands_text_suicide;  /* base under consideration */
  if(commands_sameas((char *)commands_current_player+362,base+78)) {
   if(commands_sameas(commands_margv[1],base+85)) commands_strcpy((char *)commands_current_player+362,base+94);
   else if(commands_sameas(commands_margv[1],base+103)) commands_strcpy((char *)commands_current_player+362,base+110);
@@ -909,10 +909,10 @@ int command_follow(void)
  */
 int command_rest(void)
 {
- int damage,defense;
- char attack[16];
- register int roll,i;
- register commands_room **room;
+ int damage,defense;  /* damage sustained */
+ char attack[16];  /* attack text */
+ register int roll,i;  /* dice result */
+ register commands_room **room;  /* room identifier or record */
  (void)i;
  room=&commands_current_room;
  if((*(int *)((char *)(commands_current_player)+(408)))>0) {
@@ -922,7 +922,7 @@ int command_rest(void)
  if(commands_sameas((char *)*room+0xb0,commands_text_d_4) ||
     commands_sameas((char *)*room+0xb0,commands_text_f_3) ||
     commands_sameas((char *)*room+176,commands_text_g_4)) {
-  const int combat_chance=commands_roll_dice(2,1);
+  const int combat_chance=commands_roll_dice(2,1);  /* combat die roll */
   if((*room)->monster_count>0 && combat_chance==1) {
    roll=commands_roll_dice(3,1);
    i=0;
@@ -963,7 +963,7 @@ int command_rest(void)
     commands_broadcast_room_message(commands_current_player); (*commands_usrptr)[7]=5; return 0;
    }
   } else {
-   const int spawn_chance=commands_roll_dice(10,1);
+   const int spawn_chance=commands_roll_dice(10,1);  /* encounter die roll */
    if(spawn_chance<4) {
     (*room)->monsters[(*room)->monster_count]=roll;
     (*room)->health[(*room)->monster_count]=commands_monster_catalog[roll].hits;
@@ -996,8 +996,8 @@ int command_rest(void)
 int command_who(void)
 {
  register int i;
- register commands_player_record **player;
- register char *text;
+ register commands_player_record **player;  /* player record being processed */
+ register char *text;  /* message text */
  (void)i;
  player=&commands_target_player;
  text=commands_online_player_marker;
@@ -1777,7 +1777,7 @@ int command_unhide(void)
  */
 int command_take(void)
 {
- char name[32]; int i,j; int n,v; magic_player_view *d;
+ char name[32]; int i,j; int n,v; magic_player_view *d;  /* display name */
  if (((magic_player_view *)magic_current_player)->item_count>=6) {
   magic_prfmsg(136); magic_outprf(*magic_usrnum);
  } else if (*magic_margc==2) {
@@ -1928,7 +1928,7 @@ int command_id(void)
  */
 int command_gossip(void)
 {
- char buf[256]; char *name;
+ char buf[256]; char *name;  /* working buffer */
  magic_memset(buf,0,256);
  name=((magic_player_view *)magic_current_player)->name;
  magic_rstrin();
@@ -1974,7 +1974,7 @@ int command_autocombat(void)
  */
 int resolve_monster_attack(magic_player_view *magic_p,magic_U8 *volatile m,int i,int user)
 {
- int damage,threshold; char weapon[32],attack[16]; register int roll;
+ int damage,threshold; char weapon[32],attack[16]; register int roll;  /* damage sustained */
  magic_combat_damage_applied=0;
  if (magic_p->weapon==-1) { roll=2; magic_strcpy(weapon,(char *)magic_text_hands_2); }
  else { roll=(*(magic_I32 *)((magic_U8 *)(((char *)magic_item_catalog+(magic_p->items[magic_p->weapon])*88))+(36))); magic_strcpy(weapon,((char *)magic_item_catalog+(magic_p->items[magic_p->weapon])*88)); }

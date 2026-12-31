@@ -3,122 +3,122 @@
  * in address order.  Domain-prefixed aliases preserve each recovered ABI view of a
  * canonical symbol; see merge.py. */
 #include "WLDREC.H"
-extern char item_catalog_count[];
-extern char monster_catalog_count[];
-extern char text_short_sword[];
-extern char text_empty_11[];
-extern char text_damage[];
-extern char text_empty_15[];
-extern char text_end[];
-extern char text_item[];
-extern char text_place_item[];
-extern char text_monster[];
-extern char text_place_monster[];
-extern char text_empty_19[];
-extern char text_if[];
-extern char text_class[];
-extern char text_wilderlands_report_2[];
-extern char text_then[];
-extern char text_or[];
-extern char text_and[];
-extern char text_strength[];
-extern char text_dexterity[];
-extern char text_charisma[];
-extern char text_constitution[];
-extern char text_intelligence[];
-extern char text_wisdom[];
-extern char text_level[];
-extern char text_human_2[];
-extern char text_elf_2[];
-extern char text_dwarf_2[];
-extern char text_halfling_2[];
-extern char text_no_god_2[];
-extern char text_d_3[];
-extern char text_f_2[];
-extern char text_g_3[];
-extern char text_o_2[];
-extern char text_s_7[];
-extern char text_current_hpts[];
-extern char text_hit_max[];
-extern char text_legends_report[];
-extern char text_invalid_number_of_parameters_in_increase_call[];
-extern char text_invalid_number_of_parameters_in_decrease_call[];
-extern char text_clear_2[];
-extern char text_invalid_room_id_in_teleport_command[];
-extern char text_wilderlands_report_bad_monster_2[];
-extern char text_wilderlands_report_bad_monster_room_s_2[];
-extern char text_join[];
-extern char text_ranger[];
-extern char text_thief[];
-extern char text_magician[];
-extern char text_warrior[];
-extern char text_cleric[];
-extern char text_druid[];
-extern char text_train[];
-extern char text_me[];
-extern char text_deposit[];
-extern char text_balance[];
-extern char text_withdraw[];
-extern char text_catalog[];
-extern char text_read_2[];
-extern char text_ref1[];
-extern char text_ref2[];
-extern char text_ref3[];
-extern char text_ref4[];
-extern char text_play[];
-extern char text_slots[];
-extern char text_r_3[];
-extern char text_empty_26[];
-extern char text_ld[];
-extern char text_mnhits_d_cmnac_d_cmndam_d_cmnattk_s_cmnalig_d_cmnexp_d_cmng[];
-extern char text_mnhits_min_1_max_30000_mnac_min_30_max_10_mndam_min_1_max_5[];
-extern char text_suicide[];
-extern char text_empty_27[];
-extern char text_ld_2[];
-extern char text_empty_28[];
-extern char text_g_4[];
-extern char text_o_3[];
-extern char text_hands_2[];
-extern char text_clothes[];
-extern char text_lawful_2[];
-extern char text_lawful_3[];
-extern char text_neutral[];
-extern char text_chaotic_neutral_2[];
-extern char text_chaotic_2[];
-extern char player_file[];
-extern char room_file[];
-extern char monster_file[];
-extern char item_file[];
-extern char starting_room[];
-extern char message_catalog[];
-extern char script_file[];
-extern char module_state[];
-extern char script_nesting[];
-extern char script_condition_depth[];
-extern char script_output_pending[];
-extern char saved_command_line[];
-extern char script_execution_enabled[];
-extern char combat_script_guard[];
-extern char script_target_user[];
-extern char script_target_monster[];
-extern char players[];
-extern char current_player[];
-extern char target_player[];
-extern char scanned_player[];
-extern char affected_player[];
-extern char rooms[];
-extern char current_room[];
-extern char target_room[];
-extern char scanned_room[];
-extern char monster_records[];
-extern char current_monster_record[];
-extern char item_records[];
-extern char current_item_record[];
-extern char script_context[];
-extern char score_table[];
-extern char monster_catalog[];
-extern char script_registers[];
-extern char item_catalog[];
+extern char item_catalog_count[];  /* number of entries in the item catalog */
+extern char monster_catalog_count[];  /* number of entries in the monster catalog */
+extern char text_short_sword[];  /* text_a + 2164, literal without terminator */
+extern char text_empty_11[];  /* text_a + 2175, empty string */
+extern char text_damage[];  /* text_a + 4629, literal */
+extern char text_empty_15[];  /* text_a + 4654, literal without terminator */
+extern char text_end[];  /* text_a + 4655, literal */
+extern char text_item[];  /* text_a + 4687, literal */
+extern char text_place_item[];  /* text_a + 4713, literal */
+extern char text_monster[];  /* text_a + 4735, literal */
+extern char text_place_monster[];  /* text_a + 4744, literal */
+extern char text_empty_19[];  /* text_a + 4856, literal without terminator */
+extern char text_if[];  /* text_a + 4857, literal */
+extern char text_class[];  /* text_a + 4887, literal */
+extern char text_wilderlands_report_2[];  /* text_a + 4956, literal */
+extern char text_then[];  /* text_a + 5028, literal */
+extern char text_or[];  /* text_a + 5055, literal */
+extern char text_and[];  /* text_a + 5449, literal */
+extern char text_strength[];  /* text_a + 5524, literal */
+extern char text_dexterity[];  /* text_a + 5533, literal */
+extern char text_charisma[];  /* text_a + 5543, literal */
+extern char text_constitution[];  /* text_a + 5552, literal */
+extern char text_intelligence[];  /* text_a + 5565, literal */
+extern char text_wisdom[];  /* text_a + 5578, literal */
+extern char text_level[];  /* text_a + 5590, literal */
+extern char text_human_2[];  /* text_a + 5605, literal */
+extern char text_elf_2[];  /* text_a + 5611, literal */
+extern char text_dwarf_2[];  /* text_a + 5615, literal */
+extern char text_halfling_2[];  /* text_a + 5621, literal */
+extern char text_no_god_2[];  /* text_a + 5722, literal */
+extern char text_d_3[];  /* text_a + 5729, literal */
+extern char text_f_2[];  /* text_a + 5731, literal */
+extern char text_g_3[];  /* text_a + 5733, literal */
+extern char text_o_2[];  /* text_a + 5735, literal */
+extern char text_s_7[];  /* text_a + 5737, literal */
+extern char text_current_hpts[];  /* text_a + 5739, literal */
+extern char text_hit_max[];  /* text_a + 5752, literal */
+extern char text_legends_report[];  /* text_a + 5760, literal */
+extern char text_invalid_number_of_parameters_in_increase_call[];  /* text_a + 5775, literal */
+extern char text_invalid_number_of_parameters_in_decrease_call[];  /* text_a + 5822, literal */
+extern char text_clear_2[];  /* text_a + 5869, literal */
+extern char text_invalid_room_id_in_teleport_command[];  /* text_a + 5875, literal */
+extern char text_wilderlands_report_bad_monster_2[];  /* text_a + 5912, literal */
+extern char text_wilderlands_report_bad_monster_room_s_2[];  /* text_a + 5947, format string */
+extern char text_join[];  /* text_a + 5989, literal */
+extern char text_ranger[];  /* text_a + 5994, literal */
+extern char text_thief[];  /* text_a + 6001, literal */
+extern char text_magician[];  /* text_a + 6007, literal */
+extern char text_warrior[];  /* text_a + 6016, literal */
+extern char text_cleric[];  /* text_a + 6024, literal */
+extern char text_druid[];  /* text_a + 6031, literal */
+extern char text_train[];  /* text_a + 6037, literal */
+extern char text_me[];  /* text_a + 6043, literal */
+extern char text_deposit[];  /* text_a + 6046, literal */
+extern char text_balance[];  /* text_a + 6054, literal */
+extern char text_withdraw[];  /* text_a + 6062, literal */
+extern char text_catalog[];  /* text_a + 6071, literal */
+extern char text_read_2[];  /* text_a + 6079, literal */
+extern char text_ref1[];  /* text_a + 6084, literal */
+extern char text_ref2[];  /* text_a + 6089, literal */
+extern char text_ref3[];  /* text_a + 6094, literal */
+extern char text_ref4[];  /* text_a + 6099, literal */
+extern char text_play[];  /* text_a + 6104, literal */
+extern char text_slots[];  /* text_a + 6109, literal */
+extern char text_r_3[];  /* text_a + 6115, literal */
+extern char text_empty_26[];  /* text_a + 6117, literal */
+extern char text_ld[];  /* text_a + 6148, format string */
+extern char text_mnhits_d_cmnac_d_cmndam_d_cmnattk_s_cmnalig_d_cmnexp_d_cmng[];  /* text_a + 6152, format string */
+extern char text_mnhits_min_1_max_30000_mnac_min_30_max_10_mndam_min_1_max_5[];  /* text_a + 6292, literal */
+extern char text_suicide[];  /* text_a + 6588, literal without terminator */
+extern char text_empty_27[];  /* text_a + 6595, empty string */
+extern char text_ld_2[];  /* text_a + 6596, format string */
+extern char text_empty_28[];  /* text_a + 6600, literal */
+extern char text_g_4[];  /* text_a + 6602, literal */
+extern char text_o_3[];  /* text_a + 6604, literal */
+extern char text_hands_2[];  /* text_a + 6606, literal */
+extern char text_clothes[];  /* text_a + 6612, literal */
+extern char text_lawful_2[];  /* text_a + 6620, literal */
+extern char text_lawful_3[];  /* text_a + 6627, literal without terminator */
+extern char text_neutral[];  /* text_a + 6634, literal */
+extern char text_chaotic_neutral_2[];  /* text_a + 6642, literal */
+extern char text_chaotic_2[];  /* text_a + 6658, literal */
+extern char player_file[];  /* open player file */
+extern char room_file[];  /* open room file */
+extern char monster_file[];  /* open monster file */
+extern char item_file[];  /* open item file */
+extern char starting_room[];  /* starting room text */
+extern char message_catalog[];  /* open game message file */
+extern char script_file[];  /* open script file */
+extern char module_state[];  /* state assigned by the host */
+extern char script_nesting[];  /* depth of nested script calls */
+extern char script_condition_depth[];  /* nesting level of conditional blocks */
+extern char script_output_pending[];  /* buffered script output awaits delivery */
+extern char saved_command_line[];  /* saved command line text */
+extern char script_execution_enabled[];  /* permit script instructions to run */
+extern char combat_script_guard[];  /* prevent recursive combat scripts */
+extern char script_target_user[];  /* channel selected by the script */
+extern char script_target_monster[];  /* monster selected by the script */
+extern char players[];  /* player records by slot */
+extern char current_player[];  /* current player pointer */
+extern char target_player[];  /* target player pointer */
+extern char scanned_player[];  /* scanned player pointer */
+extern char affected_player[];  /* affected player pointer */
+extern char rooms[];  /* room buffers by terminal */
+extern char current_room[];  /* current room pointer */
+extern char target_room[];  /* target room pointer */
+extern char scanned_room[];  /* scanned room pointer */
+extern char monster_records[];  /* monster buffers by terminal */
+extern char current_monster_record[];  /* current monster record pointer */
+extern char item_records[];  /* item buffers by terminal */
+extern char current_item_record[];  /* current item record pointer */
+extern char script_context[];  /* active script environment */
+extern char score_table[];  /* score table text */
+extern char monster_catalog[];  /* monster catalog text */
+extern char script_registers[];  /* numeric registers for script expressions */
+extern char item_catalog[];  /* item catalog text */
 extern void roll_dice();
 extern void describe_room_to_player();
 extern void broadcast_room_message();
@@ -136,18 +136,18 @@ extern void check_elapsed_interval();
 extern void room_has_monster();
 extern void player_has_item();
 extern void describe_player_race();
-extern __import char fsdscb[];
-extern __import char input[];
-extern __import char margc[];
-extern __import char margn[];
-extern __import char margv[];
-extern __import char nterms[];
-extern __import char othusn[];
-extern __import char usaptr[];
-extern __import char usrnum[];
-extern __import char usrptr[];
-extern __import char vdaptr[];
-extern __import char vdatmp[];
+extern __import char fsdscb[];  /* full-screen editor control block */
+extern __import char input[];  /* host input buffer */
+extern __import char margc[];  /* number of input words */
+extern __import char margn[];  /* host input argument state */
+extern __import char margv[];  /* input word pointers */
+extern __import char nterms[];  /* number of terminal slots */
+extern __import char othusn[];  /* other terminal number */
+extern __import char usaptr[];  /* current account record */
+extern __import char usrnum[];  /* current terminal number */
+extern __import char usrptr[];  /* current user session */
+extern __import char vdaptr[];  /* per-channel module data */
+extern __import char vdatmp[];  /* temporary channel storage */
 extern void atol();
 extern void clrprf();
 extern void condex();
@@ -201,10 +201,10 @@ typedef char script_assert_pointer32[sizeof(void *)==4 ? 1 : -1];
 #pragma pack(push,1)
 typedef struct wld_player script_player_record;
 #pragma pack(pop)
-extern script_player_record *script_current_player;
+extern script_player_record *script_current_player;  /* player running the script */
 typedef script_player_record *script_target_player_t_2;
 #define script_target_player_2 (*(script_target_player_t_2 *)&target_player)
-extern script_U32 script_dice_seed;
+extern script_U32 script_dice_seed;  /* random state for script rolls */
 /* WG32 prfmsg: call shape recovered from push immediate / caller cleanup.
    Full variadic SDK contract remains to be recovered before general use. */
 void __cdecl script_prfmsg(int script_message, ...);
@@ -387,7 +387,7 @@ typedef effects_player_record *effects_current_player_t;
 #define effects_current_player (*(effects_current_player_t *)&current_player)
 typedef effects_player_record *effects_target_player_t;
 #define effects_target_player (*(effects_target_player_t *)&target_player)
-extern effects_U32 effects_dice_seed;
+extern effects_U32 effects_dice_seed;  /* random state for effects rolls */
 typedef /* WG32 prfmsg: call shape recovered from push immediate / caller cleanup.
    Full variadic SDK contract remains to be recovered before general use. */
 void __cdecl effects_prfmsg_t(int effects_message, ...);
@@ -551,7 +551,7 @@ typedef actions_player_record *actions_current_player_t;
 #define actions_current_player (*(actions_current_player_t *)&current_player)
 typedef actions_player_record *actions_target_player_t;
 #define actions_target_player (*(actions_target_player_t *)&target_player)
-extern actions_U32 actions_dice_seed;
+extern actions_U32 actions_dice_seed;  /* random state for actions rolls */
 /* WG32 prfmsg: call shape recovered from push immediate / caller cleanup.
    Full variadic SDK contract remains to be recovered before general use. */
 void __cdecl actions_prfmsg(int actions_message, ...);
@@ -711,10 +711,10 @@ typedef char social_assert_pointer32[sizeof(void *)==4 ? 1 : -1];
 #pragma pack(push,1)
 typedef struct wld_player social_player_record;
 #pragma pack(pop)
-extern social_player_record *social_current_player;
+extern social_player_record *social_current_player;  /* sender of the social command */
 typedef social_player_record *social_target_player_t_2;
 #define social_target_player (*(social_target_player_t_2 *)&target_player)
-extern social_U32 social_dice_seed;
+extern social_U32 social_dice_seed;  /* random state for social rolls */
 /* WG32 prfmsg: call shape recovered from push immediate / caller cleanup.
    Full variadic SDK contract remains to be recovered before general use. */
 void __cdecl social_prfmsg_2(int social_message, ...);
@@ -1311,7 +1311,7 @@ void load_item_catalog(void)
  */
 void load_monster_catalog(void)
 {
- char first[32]; char second[32];
+ char first[32]; char second[32];  /* first text operand */
  script_dfaSetBlk(script_monster_file);
  script_current_monster_record=script_monster_records;
  script_dfaSetBlk(script_monster_file);
@@ -1411,8 +1411,8 @@ void expand_script_monster_tokens(void)
 void execute_script_line(char *line,int context)
 {
  int n;
- int expected,result,left,op,is_and,overall;
- int is_or,right;
+ int expected,result,left,op,is_and,overall;  /* expected result */
+ int is_or,right;  /* or flag */
  script_strcpy(script_input,line);
  script_parsin();
  if(*script_margc>0) {
@@ -1511,7 +1511,7 @@ void execute_script_line(char *line,int context)
  */
 void script_remove_monster(int n)
 {
- int found=-1; int value; int i;
+ int found=-1; int value; int i;  /* match indicator */
  value=script_atol(script_margv[n]);
  for(i=0;i<(*(int *)((char *)(script_target_room)+(120)));i++) {
   if(value==((int *)(script_target_room+72))[i]) {found=i;break;}
@@ -1525,8 +1525,8 @@ void script_remove_monster(int n)
 int script_test_alignment(int argument)
 {
  int n=argument;
- script_player_view **player=&script_target_player;
- char *text=script_text_short_sword;
+ script_player_view **player=&script_target_player;  /* player record being processed */
+ char *text=script_text_short_sword;  /* message text */
  /* Self assignments preserve BC5 register ranking without emitting code. */
  n=n;
  n=n;
@@ -1564,7 +1564,7 @@ int script_test_alignment(int argument)
  */
 void script_update_flag(int n)
 {
- int flag; int value;
+ int flag; int value;  /* condition indicator */
  if(script_sameto(script_text_short_sword+3005,script_margv[0])) flag=1;
  else if(script_sameto(script_text_short_sword+3011,script_margv[0])) flag=2;
  else if(script_sameto(script_text_short_sword+3017,script_margv[0])) flag=3;
@@ -1686,7 +1686,7 @@ int script_player_is_invisible(void)
  */
 int compare_script_values(int a, int b, int op)
 {
-    int result = 0;
+    int result = 0;  /* operation status */
     if (op == 1) { if (a > b) result = 1; }
     else if (op == 2) { if (a < b) result = 1; }
     else if (op == 3) { if (a == b) result = 1; }
@@ -1701,7 +1701,7 @@ int compare_script_values(int a, int b, int op)
  */
 int parse_script_comparison(int n)
 {
- int result=0;
+ int result=0;  /* operation status */
  if(script_sameto(script_text_short_sword+3289,script_margv[n])) result=1;
  else if(script_sameto(script_text_short_sword+3291,script_margv[n])) result=2;
  else if(script_sameto(script_text_short_sword+3150,script_margv[n])) result=3;
@@ -1716,7 +1716,7 @@ int parse_script_comparison(int n)
  */
 int evaluate_script_value(int n)
 {
- int value;
+ int value;  /* working value */
  if(script_sameto(script_text_short_sword+3302,script_margv[n])) return script_script_register_1;
  if(script_sameto(script_text_short_sword+3307,script_margv[n])) return script_script_register_2;
  if(script_sameto(script_text_short_sword+3312,script_margv[n])) return script_script_register_3;
@@ -1836,8 +1836,8 @@ int evaluate_script_value(int n)
  */
 int get_daylight_phase(void)
 {
-    char buffer[10];
-    int hour = 0;
+    char buffer[10];  /* working storage */
+    int hour = 0;  /* hour of day */
     script_memset(buffer, 0, 10);
     script_strncpy(buffer, script_nctime(script_now()), 2);
     script_itoa(hour, buffer, 10);
@@ -1851,7 +1851,7 @@ int get_daylight_phase(void)
  */
 int script_matches_player_name(int n)
 {
-    char buffer[32];
+    char buffer[32];  /* working storage */
     script_memset(buffer, 0, 31);
     script_strncpy(buffer, script_margv[n], script_strlen(script_margv[n])-1);
     if (script_sameas(buffer, (char *)script_target_player_2 + 30)) return 1;
@@ -1863,8 +1863,8 @@ int script_matches_player_name(int n)
  */
 int script_matches_player_race(int n)
 {
-    char first[12];
-    char second[12];
+    char first[12];  /* first text operand */
+    char second[12];  /* second text operand */
     script_strcpy(first, script_margv[n]);
     if (*(int *)((char *)script_target_player_2 + 328) == 0)
         script_strcpy(second, script_text_human_2);
@@ -1882,7 +1882,7 @@ int script_matches_player_race(int n)
  */
 int script_matches_player_class(int n, char *record)
 {
-    char buffer[20];
+    char buffer[20];  /* working storage */
     script_strcpy(buffer, script_margv[n]);
     if (script_sameto(record + 347, buffer)) return 1;
     return 0;
@@ -1892,7 +1892,7 @@ int script_matches_player_class(int n, char *record)
  * Parameters: int n.
  */
 void script_assign_register(int n) {
- int dest,from,value;
+ int dest,from,value;  /* destination */
  if(effects_sameto(effects_text_short_sword+0xce6,effects_margv[0]) || effects_sameto(effects_text_short_sword+0xd8a,effects_margv[0])) dest=1;
  else if(effects_sameto(effects_text_short_sword+0xceb,effects_margv[0]) || effects_sameto(effects_text_short_sword+0xd90,effects_margv[0])) dest=2;
  else if(effects_sameto(effects_text_short_sword+0xcf0,effects_margv[0]) || effects_sameto(effects_text_short_sword+0xd96,effects_margv[0])) dest=3;
@@ -1943,7 +1943,7 @@ int script_player_has_god(void) { if(effects_sameto((char *)effects_target_playe
  * Writes the selected database record.
  */
 void script_add_room_item(int n) {
- long item;
+ long item;  /* selected item */
  if((*(long *)(effects_target_room+(124)))<6) {
   item=effects_atol(effects_margv[n]);
   (*(long *)(effects_target_room+(128+(*(long *)(effects_target_room+(124)))*4)))=item;
@@ -1959,7 +1959,7 @@ void script_add_room_item(int n) {
  * Parameters: int item,volatile int slot.
  */
 void synchronize_script_item(int item,volatile int slot) {
- char name[12],user[32]; int i; register effects_U8 ***handle=&effects_usrptr;
+ char name[12],user[32]; int i; register effects_U8 ***handle=&effects_usrptr;  /* display name */
  effects_strcpy(name,(char *)effects_target_player+90);
  effects_strcpy(user,(char *)effects_target_player);
  for(i=0;i<*effects_nterms;i++) {
@@ -1979,7 +1979,7 @@ void synchronize_script_item(int item,volatile int slot) {
  * Writes the selected database record.
  */
 void script_add_room_monster(int n) {
- long item;
+ long item;  /* selected item */
  if((*(long *)(effects_target_room+(120)))<6) {
   item=effects_atol(effects_margv[n]);
   (*(long *)(effects_target_room+(72+(*(long *)(effects_target_room+(120)))*4)))=item;
@@ -1996,7 +1996,7 @@ void script_add_room_monster(int n) {
  * Queues game messages, flushes terminal output.
  */
 void script_damage_player(int user,int n) {
- long damage; int dead;
+ long damage; int dead;  /* damage sustained */
  damage=effects_atol(effects_margv[n]); (*(long *)((effects_U8 *)effects_target_player+(100)))-=damage;
  effects_prfmsg(402,damage); effects_outprf(user);
  if((*(long *)((effects_U8 *)effects_target_player+(100)))<1) dead=1; else dead=0;
@@ -2044,7 +2044,7 @@ void dispatch_script_action(int n) {
  * Uses the current session context.
  */
 void read_script_command(void) {
- char text[124];
+ char text[124];  /* message text */
  if(effects_fgets(text,120,effects_script_file)) {
   effects_strcpy(effects_input,text); effects_parsin();
   if(*effects_margc>0) {
@@ -2059,7 +2059,7 @@ void read_script_command(void) {
  * Uses the current session context.
  */
 void print_script_message(void) {
- char *text;
+ char *text;  /* message text */
  effects_rstrin(); text=effects_skpwht(effects_input);
  if(effects_strlen(text)>1) effects_strcpy(text,text+2);
  effects_prf(text,(char *)effects_target_player+30); effects_script_output_pending=1;
@@ -2111,8 +2111,8 @@ void adjust_target_wisdom(int n) { if(effects_player07->wisdom<18) effects_playe
  * Queues game messages, flushes terminal output, writes the selected database record.
  */
 void adjust_target_health(int n) {
- int dead,damage,threshold,newhp,allow;
- char name[12],user[32],weapon[16];
+ int dead,damage,threshold,newhp,allow;  /* death flag */
+ char name[12],user[32],weapon[16];  /* display name */
  register int i; int who;
  dead=0;
  if(effects_combat_script_guard==0) allow=1; else allow=0;
@@ -2277,7 +2277,7 @@ void script_cure_blindness(void) { if(actions_player08->blind>0) actions_player0
  * Parameters: int n,int sign.
  */
 void script_adjust_statistic(int n,int sign) {
- long value;
+ long value;  /* working value */
  if(*actions_margc==3) {
  value=actions_atol(actions_margv[n+1]);
  if(sign==1) value=0-value;
@@ -2316,7 +2316,7 @@ void script_take_gold(int n) {
  * Parameters: int n.
  */
 void script_give_item(int n) {
- long value;
+ long value;  /* working value */
  if(actions_player08->item_count<6) {
  value=actions_atol(actions_margv[n]);
  actions_player08->items[actions_player08->item_count]=value;
@@ -2330,7 +2330,7 @@ void script_give_item(int n) {
  */
 void script_take_item(int n) {
  actions_player_view * volatile *pplayer = &actions_player08;
- int slot,i;
+ int slot,i;  /* index within the table */
  slot=find_target_inventory_item(actions_margv[n]);
  if(slot!=-1) {
  if(actions_sameto(actions_margv[n],actions_item_catalog+(*pplayer)->items[(*pplayer)->armor]*88)) (*pplayer)->armor=-1;
@@ -2371,8 +2371,8 @@ int script_target_has_item(int n) {
  * Uses the current session context.
  */
 int script_extract_quoted_text(void) {
- char text[120];
- int len,count,i,start,end,size;
+ char text[120];  /* message text */
+ int len,count,i,start,end,size;  /* length in bytes */
  actions_rstrin();
  len=actions_strlen(actions_input);
  count=0;
@@ -2435,7 +2435,7 @@ void copy_text_slice(char *source,char *dest,int start,int len) {
  * Writes the selected database record.
  */
 void script_move_player(int n) {
- char name[32];
+ char name[32];  /* display name */
  actions_strcpy(name,actions_margv[n]);
  name[actions_strlen(name)-1]=0;
  actions_dfaSetBlk(actions_room_file);
@@ -2469,8 +2469,8 @@ void script_move_player(int n) {
  * Flushes terminal output.
  */
 void broadcast_script_message(void) {
- char name[12],player[32];
- char *text;
+ char name[12],player[32];  /* display name */
+ char *text;  /* message text */
  int i;
  if(actions_script_output_pending>0) {
  actions_outprf(*(int *)actions_othusn);
@@ -2544,7 +2544,7 @@ int handle_druid_training(void) {
  */
 short handle_class_training(int social_which)
 {
- social_player_view **player=&social_current_player_2;int eligible=0;
+ social_player_view **player=&social_current_player_2;int eligible=0;  /* player record being processed */
  if(social_sameas(social_margv[0],social_text_join) && social_sameas(social_margv[1],social_text_class)) {
   if((*player)->level>1) {social_prfmsg(455);social_outprf(*social_usrnum);return 0;}
   if(social_which==1) {
@@ -2628,7 +2628,7 @@ short handle_class_training(int social_which)
  */
 short handle_bank_transaction(void)
 {
- char ***args=&social_margv;social_player_view **player=&social_current_player_2;
+ char ***args=&social_margv;social_player_view **player=&social_current_player_2;  /* variable argument list */
  if(*social_margc>1 && social_sameas((*args)[0],social_text_deposit)) {
   if(social_atol((*args)[1])>(*player)->gold || social_atol((*args)[1])<1) {
    social_prfmsg(460);social_outprf(*social_usrnum);return 0;
@@ -2726,7 +2726,7 @@ short find_room_player(char *name)
  */
 short handle_dice_game(void)
 {
- long a,b,c,amount,win;
+ long a,b,c,amount,win;  /* rolls, wager and winnings */
  social_expand_script_player_tokens();social_expand_script_monster_tokens();
  if(*social_margc==2 && social_sameas(social_margv[0],social_text_play) && social_sameas(social_margv[1],social_text_slots)) {
   if(social_player_can_afford(5)) {
@@ -2811,9 +2811,9 @@ void load_score_table(void)
  */
 void insert_score_entry(char *name,unsigned long value,char *other)
 {
- int i,found;unsigned long oldvalue;
+ int i,found;unsigned long oldvalue;  /* lookup position and match flag */
  social_score_entry *p=(social_score_entry *)social_score_table;
- char oldname[32],newname[32],oldother[16],newother[16];
+ char oldname[32],newname[32],oldother[16],newother[16];  /* previous name */
  found=-1;
  for(i=0;i<10;i++)if(value>=(unsigned long)p[9-i].value)found=9-i;
  if(found!=-1) {
