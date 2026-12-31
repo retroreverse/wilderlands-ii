@@ -24,8 +24,7 @@ import tools
 
 HERE = tools.HERE
 BC = tools.BC
-FAKETIME_LIB = Path.home().joinpath('agent/dedos/research/elwynor-rebuilds/'
-                    'ezedmpst/classic/EZEDMPST/libfaketime.so.1')
+FAKETIME_LIB = Path(os.environ.get('FAKETIME_LIB', 'libfaketime.so.1'))
 PREFIX = HERE / 'faketime-prefix'
 # The Worldgroup 3.0 SDK's export list for WGSERVER.EXE; read for its order only.
 SDK_DEF = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research/wg3-x64/lib/wg30/wgserver.def'
