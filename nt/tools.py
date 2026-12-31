@@ -4,11 +4,11 @@ import os
 import subprocess
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path.home().joinpath('agent/dedos')
+ROOT = Path(os.environ.get('RETRO_WORKSPACE', '.'))
 SRC = ROOT / 'src'
-BC = Path.home().joinpath('agent/dedos/research/wg-astring/toolchain/BC5')
+BC = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research/wg-astring/toolchain/BC5'
 TARGET = Path(os.environ.get('WLD2_NT_DLL', str(
-    Path.home().joinpath('agent/dedos') / 'rmbbs/oracle/byo-modules/wilderlands2/nt/WLD2/WLD2.DLL')))
+    Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'rmbbs/oracle/byo-modules/wilderlands2/nt/WLD2/WLD2.DLL')))
 TARGET_SHA = '8a17bcecb897786b741028c66471ac2f017cb3438453a73c69406b0c061c88c8'
 HEADLESS = dict(os.environ, DISPLAY='', SDL_VIDEODRIVER='dummy',
                 SDL_AUDIODRIVER='dummy', WINEDEBUG='-all',

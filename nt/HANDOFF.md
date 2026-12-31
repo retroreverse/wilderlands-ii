@@ -79,7 +79,7 @@ Verified no Python-script references before deleting `probe/W2B_V1.C`,
 
 ## Exact verification commands
 
-From `/home/retroreverse/agent/dedos/reconstructions/wilderlands2-decomp`:
+From `<repo-path>`:
 
 ```sh
 # Optional clean: remove only reproducible outputs.
@@ -92,7 +92,7 @@ for name in ('W2A.C', 'W2B.C', 'W2C.C', 'WDATA.C', 'WDATA.H',
     (root / name).unlink(missing_ok=True)
 PY
 python3 build/whole-dll/build.py
-cmp -s /home/retroreverse/agent/dedos/rmbbs/oracle/byo-modules/wilderlands2/nt/WLD2/WLD2.DLL build/whole-dll/wld2.DLL
+cmp -s <workspace-path> build/whole-dll/wld2.DLL
 python3 build/whole-dll/fdiff.py --all
 python3 build/whole-dll/audit.py --identity
 sha256sum build/whole-dll/wld2.DLL

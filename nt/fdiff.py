@@ -1,6 +1,7 @@
 """Show where a function of a merged unit departs from the target (disassembly)."""
+import os
 import json, sys
-sys.path.insert(0, '/home/retroreverse/agent/dedos/reconstructions/cybertank-nt-decomp/build/whole-dll/vendor')
+sys.path.insert(0, os.path.join(os.environ.get('RETRO_WORKSPACE', '.'), 'reconstructions/cybertank-nt-decomp/build/whole-dll/vendor'))
 import capstone, pefile
 from omf import read_obj
 import tools, merge
