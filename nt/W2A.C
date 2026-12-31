@@ -4,6 +4,7 @@
  * canonical symbol; see merge.py. */
 #include "WLDREC.H"
 #include "WDATA.H"
+#include "WLD2MSG.H"
 extern void create_default_items();
 extern void create_default_monsters();
 extern void load_item_catalog();
@@ -1550,16 +1551,16 @@ void __cdecl initialize_wilderlands(void)
     core_module_state = core_register_module(core_module_descriptor);
     core_create_default_monsters(); core_create_default_items(); core_load_monster_catalog(); core_load_item_catalog(); initialize_room_record();
     core_strcpy(core_export_format_marker, strings + 907);
-    core_editor_limit = core_lngopt(8, 0, 0x7fffffff);
-    core_minimum_editor_access = core_numopt(7, 0, 32767);
-    core_strcpy(core_world_import_directory, core_stgopt(1));
-    core_strcpy(core_script_directory_2, core_stgopt(5));
-    core_strcpy(core_item_script_directory, core_stgopt(6));
-    core_strcpy(core_starting_room_2, core_stgopt(10));
-    core_login_notice_enabled = core_ynopt(9);
+    core_editor_limit = core_lngopt(UPLBMAX, 0, 0x7fffffff);
+    core_minimum_editor_access = core_numopt(UPLFMAX, 0, 32767);
+    core_strcpy(core_world_import_directory, core_stgopt(ACTCODE));
+    core_strcpy(core_script_directory_2, core_stgopt(EVENTDIR));
+    core_strcpy(core_item_script_directory, core_stgopt(SPELLDIR));
+    core_strcpy(core_starting_room_2, core_stgopt(STARTRM));
+    core_login_notice_enabled = core_ynopt(WLDTAG);
     core_mkdir(core_spr(strings + 912, core_script_directory_2));
     core_dclvda(13);
-    core_allow_single_player_2 = core_offset_room_coordinates(core_stgopt(1), 163, 609);
+    core_allow_single_player_2 = core_offset_room_coordinates(core_stgopt(ACTCODE), 163, 609);
     switch (core_allow_single_player_2) {
     case 0: core_shocst(strings + 916, strings + 959); break;
     case 1: core_shocst(strings + 994, strings + 1022); break;
