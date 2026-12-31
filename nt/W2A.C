@@ -1531,7 +1531,6 @@ int import_world_text(void);
 /*
  * Initialize wilderlands.
  * Uses the current session context.
- * Original address: 0x0040115C.
  */
 void __cdecl initialize_wilderlands(void)
 {
@@ -1578,7 +1577,6 @@ void __cdecl initialize_wilderlands(void)
 /*
  * Process session input.
  * Uses the current session context.
- * Original address: 0x00401487.
  */
 short process_session_input(void)
 {
@@ -3764,7 +3762,6 @@ short process_session_input(void)
  * Process game menu.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004061D3.
  */
 short __cdecl process_game_menu(void)
 {
@@ -3808,7 +3805,6 @@ short __cdecl process_game_menu(void)
  * Process builder menu.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004064BE.
  */
 short __cdecl process_builder_menu(void)
 {
@@ -3836,7 +3832,6 @@ short __cdecl process_builder_menu(void)
 /*
  * Close wilderlands.
  * Uses the current session context.
- * Original address: 0x00406662.
  */
 void __cdecl close_wilderlands(void)
 {
@@ -3850,7 +3845,6 @@ void __cdecl close_wilderlands(void)
 /*
  * Delete player record.
  * Parameters: void *record.
- * Original address: 0x0040669F.
  */
 void __cdecl delete_player_record(void *record)
 {
@@ -3860,7 +3854,6 @@ void __cdecl delete_player_record(void *record)
 /*
  * Roll dice.
  * Parameters: int sides, int count.
- * Original address: 0x004066CD.
  */
 int __cdecl roll_dice(int sides, int count)
 {
@@ -3876,7 +3869,6 @@ int __cdecl roll_dice(int sides, int count)
 /*
  * Advance dice seed.
  * Uses the current session context.
- * Original address: 0x0040670E.
  */
 core_U32 __cdecl advance_dice_seed(void)
 {
@@ -3886,7 +3878,6 @@ core_U32 __cdecl advance_dice_seed(void)
 /*
  * Initialize room record.
  * Uses the current session context.
- * Original address: 0x0040672D.
  */
 void __cdecl initialize_room_record(void)
 {
@@ -3922,7 +3913,6 @@ void __cdecl initialize_room_record(void)
  * Command look.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004068AA.
  */
 int __cdecl command_look(void)
 {
@@ -3989,7 +3979,6 @@ int __cdecl command_look(void)
  * Describe room to player.
  * Parameters: core_builder_player_view *player, char *record.
  * Queues game messages.
- * Original address: 0x00406CBA.
  */
 void __cdecl describe_room_to_player(core_builder_player_view *player, char *record)
 {
@@ -4009,7 +3998,6 @@ void __cdecl describe_room_to_player(core_builder_player_view *player, char *rec
 /*
  * Find command entry.
  * Parameters: char *key, core_command_entry *table, int count.
- * Original address: 0x00406D50.
  */
 core_command_entry * __cdecl find_command_entry(char *key, core_command_entry *table, int count)
 {
@@ -4036,7 +4024,6 @@ core_command_entry * __cdecl find_command_entry(char *key, core_command_entry *t
  * Dispatch game command.
  * Uses the current session context.
  * Queues game messages.
- * Original address: 0x00406DC7.
  */
 void __cdecl dispatch_game_command(void)
 {
@@ -4081,7 +4068,6 @@ void __cdecl dispatch_game_command(void)
  * Command north.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040713D.
  */
 int __cdecl command_north(void)
 {
@@ -4127,7 +4113,6 @@ int __cdecl command_north(void)
  * Command south.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040730D.
  */
 int __cdecl command_south(void)
 {
@@ -4173,7 +4158,6 @@ int __cdecl command_south(void)
  * Command east.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004074DD.
  */
 int __cdecl command_east(void)
 {
@@ -4219,7 +4203,6 @@ int __cdecl command_east(void)
  * Command west.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004076AD.
  */
 int __cdecl command_west(void)
 {
@@ -4265,7 +4248,6 @@ int __cdecl command_west(void)
  * Command down.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040787D.
  */
 int __cdecl command_down(void)
 {
@@ -4311,7 +4293,6 @@ int __cdecl command_down(void)
  * Command up.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00407A4D.
  */
 int __cdecl command_up(void)
 {
@@ -4358,7 +4339,6 @@ int __cdecl command_up(void)
  * Load room for player.
  * Parameters: char *key, core_record *p, core_record *r.
  * Queues game messages, flushes terminal output, writes the selected database record.
- * Original address: 0x00407C1D.
  */
 void __cdecl load_room_for_player(char *key, core_record *p, core_record *r)
 {
@@ -4432,7 +4412,6 @@ void __cdecl load_room_for_player(char *key, core_record *p, core_record *r)
  * List players in room.
  * Parameters: void *record.
  * Queues game messages.
- * Original address: 0x00407F5D.
  */
 void __cdecl list_players_in_room(void *record)
 {
@@ -4482,7 +4461,6 @@ void __cdecl list_players_in_room(void *record)
  * List monster catalog.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00408192.
  */
 short __cdecl list_monster_catalog(void)
 {
@@ -4509,7 +4487,6 @@ short __cdecl list_monster_catalog(void)
  * List item catalog.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00408259.
  */
 short __cdecl list_item_catalog(void)
 {
@@ -4536,7 +4513,6 @@ short __cdecl list_item_catalog(void)
  * Command conjure.
  * Uses the current session context.
  * Queues game messages, flushes terminal output, writes the selected database record.
- * Original address: 0x0040830D.
  */
 short __cdecl command_conjure(void)
 {
@@ -4575,7 +4551,6 @@ short __cdecl command_conjure(void)
  * Command summon.
  * Uses the current session context.
  * Queues game messages, flushes terminal output, writes the selected database record.
- * Original address: 0x00408462.
  */
 short command_summon(void) {
  int item;
@@ -4601,7 +4576,6 @@ short command_summon(void) {
  * List room monsters.
  * Parameters: inventory_record *p.
  * Queues game messages.
- * Original address: 0x004085B1.
  */
 void list_room_monsters(inventory_record *p) {
  if (p->room.monster_count == 1) { inventory_print_message(81, inventory_monster_catalog[p->room.monsters[0]].text); return; }
@@ -4615,7 +4589,6 @@ void list_room_monsters(inventory_record *p) {
  * List room items.
  * Parameters: inventory_record *p.
  * Queues game messages.
- * Original address: 0x004086BB.
  */
 void list_room_items(inventory_record *p) {
  if (p->room.item_count == 1) { inventory_print_message(87, inventory_item_catalog[p->room.items[0]].text); return; }
@@ -4629,7 +4602,6 @@ void list_room_items(inventory_record *p) {
  * Command clear room.
  * Uses the current session context.
  * Queues game messages, flushes terminal output, writes the selected database record.
- * Original address: 0x00408804.
  */
 short command_clear_room(void) {
  inventory_current_room->room.monster_count=0;
@@ -4648,7 +4620,6 @@ short command_clear_room(void) {
  * Broadcast room message.
  * Parameters: inventory_record *player.
  * Flushes terminal output.
- * Original address: 0x00408887.
  */
 void broadcast_room_message(inventory_record *player) {
  register char *** session=&inventory_usrptr;
@@ -4669,7 +4640,6 @@ void broadcast_room_message(inventory_record *player) {
 /*
  * Synchronize added room monster.
  * Parameters: int item,int value,int index.
- * Original address: 0x0040898C.
  */
 void synchronize_added_room_monster(int item,int value,int index) {
  register char *** session=&inventory_usrptr;
@@ -4689,7 +4659,6 @@ void synchronize_added_room_monster(int item,int value,int index) {
 /*
  * Synchronize added room item.
  * Parameters: int item,volatile int index,inventory_record *player.
- * Original address: 0x00408AAE.
  */
 void synchronize_added_room_item(int item,volatile int index,inventory_record *player) {
  register char *** session=&inventory_usrptr;
@@ -4710,7 +4679,6 @@ void synchronize_added_room_item(int item,volatile int index,inventory_record *p
  * Remove room monster.
  * Parameters: int index,inventory_record *player,inventory_record *room.
  * Writes the selected database record.
- * Original address: 0x00408BD1.
  */
 void remove_room_monster(int index,inventory_record *player,inventory_record *room) {
  int i;
@@ -4728,7 +4696,6 @@ void remove_room_monster(int index,inventory_record *player,inventory_record *ro
 /*
  * Synchronize removed room monster.
  * Parameters: volatile int index,inventory_record *player,inventory_record *room.
- * Original address: 0x00408C8B.
  */
 void synchronize_removed_room_monster(volatile int index,inventory_record *player,inventory_record *room) {
  register int i;
@@ -4750,7 +4717,6 @@ void synchronize_removed_room_monster(volatile int index,inventory_record *playe
  * Remove room item.
  * Parameters: int index.
  * Writes the selected database record.
- * Original address: 0x00408DB8.
  */
 void remove_room_item(int index) {
  int i;
@@ -4768,7 +4734,6 @@ void remove_room_item(int index) {
 /*
  * Synchronize removed room item.
  * Parameters: volatile int index.
- * Original address: 0x00408E3F.
  */
 void synchronize_removed_room_item(volatile int index) {
  register int i;
@@ -4790,7 +4755,6 @@ void synchronize_removed_room_item(volatile int index) {
  * Damage room monster.
  * Parameters: int amount,int index,inventory_record *player,inventory_record *room.
  * Writes the selected database record.
- * Original address: 0x00408F6E.
  */
 void damage_room_monster(int amount,int index,inventory_record *player,inventory_record *room) {
  int remaining=room->room.health[index]-amount;
@@ -4804,7 +4768,6 @@ void damage_room_monster(int amount,int index,inventory_record *player,inventory
 /*
  * Synchronize monster health.
  * Parameters: volatile int value,volatile int index,inventory_record *player.
- * Original address: 0x00408FCE.
  */
 void synchronize_monster_health(volatile int value,volatile int index,inventory_record *player) {
  register char *** session=&inventory_usrptr;
@@ -4825,7 +4788,6 @@ void synchronize_monster_health(volatile int value,volatile int index,inventory_
 /*
  * Find room item.
  * Parameters: char *name.
- * Original address: 0x004090CC.
  */
 short find_room_item(char *name) {
  int i;
@@ -4836,7 +4798,6 @@ short find_room_item(char *name) {
 /*
  * Find room monster.
  * Parameters: char *name.
- * Original address: 0x0040911E.
  */
 short find_room_monster(char *name) {
  int i;
@@ -4847,7 +4808,6 @@ short find_room_monster(char *name) {
 /*
  * Find inventory item.
  * Parameters: char *name.
- * Original address: 0x0040916D.
  */
 short find_inventory_item(char *name) {
  int i;
@@ -4859,7 +4819,6 @@ short find_inventory_item(char *name) {
  * Command ready.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004091C5.
  */
 short command_ready(void) {
  int index;
@@ -4878,7 +4837,6 @@ short command_ready(void) {
 /*
  * Take room item.
  * Parameters: int index.
- * Original address: 0x004092CB.
  */
 void take_room_item(int index) {
  ((inventory_player_view *)inventory_current_player)->items[((inventory_player_view *)inventory_current_player)->item_count]=inventory_current_room->room.items[index];
@@ -4888,7 +4846,6 @@ void take_room_item(int index) {
 /*
  * Grant inventory item.
  * Parameters: int item.
- * Original address: 0x0040932D.
  */
 void grant_inventory_item(int item) {
  ((inventory_player_view *)inventory_current_player)->items[((inventory_player_view *)inventory_current_player)->item_count]=item;
@@ -4899,7 +4856,6 @@ void grant_inventory_item(int item) {
  * Command inventory.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040937D.
  */
 short command_inventory(void) {
  if(((inventory_player_view *)inventory_current_player)->item_count==0) inventory_print_message(137);
@@ -4916,7 +4872,6 @@ short command_inventory(void) {
  * Command drop.
  * Uses the current session context.
  * Queues game messages, flushes terminal output, writes the selected database record.
- * Original address: 0x00409555.
  */
 short command_drop(void) {
  int index,i;
@@ -4950,7 +4905,6 @@ short command_drop(void) {
  * Command disarm.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00409742.
  */
 short command_disarm(void) {
  ((inventory_player_view *)inventory_current_player)->weapon=-1;
@@ -4962,7 +4916,6 @@ short command_disarm(void) {
  * Command attack.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040976D.
  */
 short command_attack(void) {
  int dice,defense;
@@ -5051,7 +5004,6 @@ short command_attack(void) {
 /*
  * Damage player record.
  * Parameters: int amount,inventory_record *p.
- * Original address: 0x00409EB1.
  */
 short damage_player_record(int amount,inventory_record *p) {
  p->player.hits-=amount;
@@ -5061,7 +5013,6 @@ short damage_player_record(int amount,inventory_record *p) {
 /*
  * Strength attack bonus.
  * Parameters: int n.
- * Original address: 0x00409ECD.
  */
 short __cdecl strength_attack_bonus(int n)
 {
@@ -5076,7 +5027,6 @@ short __cdecl strength_attack_bonus(int n)
 /*
  * Dexterity attack bonus.
  * Parameters: int n.
- * Original address: 0x00409F18.
  */
 short __cdecl dexterity_attack_bonus(int n)
 {
@@ -5092,7 +5042,6 @@ short __cdecl dexterity_attack_bonus(int n)
  * Drop monster treasure.
  * Parameters: int combat_which,combat_U8 *name.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00409F63.
  */
 void __cdecl drop_monster_treasure(int combat_which,combat_U8 *name)
 {
@@ -5137,7 +5086,6 @@ void __cdecl drop_monster_treasure(int combat_which,combat_U8 *name)
 /*
  * Announce player death.
  * Uses the current session context.
- * Original address: 0x0040A406.
  */
 short __cdecl announce_player_death(void)
 {
@@ -5162,7 +5110,6 @@ short __cdecl announce_player_death(void)
  * Award player gold.
  * Parameters: int n, combat_U8 *p.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040A4FA.
  */
 void __cdecl award_player_gold(int n, combat_U8 *p)
 {
@@ -5173,7 +5120,6 @@ void __cdecl award_player_gold(int n, combat_U8 *p)
  * Command wear.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040A535.
  */
 int __cdecl command_wear(void)
 {
@@ -5194,7 +5140,6 @@ int __cdecl command_wear(void)
  * Command remove.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040A682.
  */
 int __cdecl command_remove(void)
 {
@@ -5209,7 +5154,6 @@ int __cdecl command_remove(void)
 /*
  * Calculate attack threshold.
  * Parameters: int kind,int n.
- * Original address: 0x0040A6EA.
  */
 short __cdecl calculate_attack_threshold(int kind,int n)
 {
@@ -5245,7 +5189,6 @@ short __cdecl calculate_attack_threshold(int kind,int n)
 /*
  * Heal player.
  * Parameters: int n.
- * Original address: 0x0040A838.
  */
 void __cdecl heal_player(int n)
 {
@@ -5256,7 +5199,6 @@ void __cdecl heal_player(int n)
  * Handle weapon shop.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040A877.
  */
 short __cdecl handle_weapon_shop(void)
 {
@@ -5305,7 +5247,6 @@ short __cdecl handle_weapon_shop(void)
  * Handle armor shop.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040AB41.
  */
 short __cdecl handle_armor_shop(void)
 {
@@ -5352,7 +5293,6 @@ short __cdecl handle_armor_shop(void)
 /*
  * Player can afford.
  * Parameters: int n.
- * Original address: 0x0040AE0B.
  */
 short __cdecl player_can_afford(int n)
 {
@@ -5363,7 +5303,6 @@ short __cdecl player_can_afford(int n)
  * Command make.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040AE28.
  */
 short __cdecl command_make(void)
 {
@@ -5378,7 +5317,6 @@ short __cdecl command_make(void)
  * Save departing player.
  * Uses the current session context.
  * Queues game messages, writes the selected database record.
- * Original address: 0x0040AE8D.
  */
 void __cdecl save_departing_player(void)
 {
@@ -5399,7 +5337,6 @@ void __cdecl save_departing_player(void)
  * Advance world tick.
  * Uses the current session context.
  * Queues game messages, flushes terminal output, writes the selected database record.
- * Original address: 0x0040AF3C.
  */
 void __cdecl advance_world_tick(void)
 {
@@ -5546,7 +5483,6 @@ void __cdecl advance_world_tick(void)
  * Broadcast room combat.
  * Parameters: volatile int a,volatile int b,combat_U8 *place.
  * Flushes terminal output.
- * Original address: 0x0040BA95.
  */
 void __cdecl broadcast_room_combat(volatile int a,volatile int b,combat_U8 *place)
 {
@@ -5567,7 +5503,6 @@ void __cdecl broadcast_room_combat(volatile int a,volatile int b,combat_U8 *plac
  * Command block.
  * Uses the current session context.
  * Queues game messages, flushes terminal output, writes the selected database record.
- * Original address: 0x0040BB3D.
  */
 int __cdecl command_block(void)
 {
@@ -5651,7 +5586,6 @@ int __cdecl command_block(void)
  * Command title.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040C13B.
  */
 int __cdecl command_title(void)
 {
@@ -5665,7 +5599,6 @@ int __cdecl command_title(void)
  * Describe room exits.
  * Parameters: combat_U8 *p.
  * Queues game messages.
- * Original address: 0x0040C1A9.
  */
 void __cdecl describe_room_exits(combat_U8 *p)
 {
@@ -5684,7 +5617,6 @@ void __cdecl describe_room_exits(combat_U8 *p)
  * Command concentrate.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040C2E2.
  */
 int __cdecl command_concentrate(void)
 {
@@ -5757,13 +5689,11 @@ int __cdecl command_concentrate(void)
 /*
  * Increase maximum hits.
  * Parameters: int n.
- * Original address: 0x0040C981.
  */
 void __cdecl increase_maximum_hits(int n) { combat_current_player->max_hits+=n; }
 /*
  * Adjust strength.
  * Parameters: int n.
- * Original address: 0x0040C994.
  */
 void __cdecl adjust_strength(int n)
 {
@@ -5773,7 +5703,6 @@ void __cdecl adjust_strength(int n)
 /*
  * Adjust dexterity.
  * Parameters: int n.
- * Original address: 0x0040C9DB.
  */
 void __cdecl adjust_dexterity(int n)
 {
@@ -5783,7 +5712,6 @@ void __cdecl adjust_dexterity(int n)
 /*
  * Adjust charisma.
  * Parameters: int n.
- * Original address: 0x0040CA22.
  */
 void __cdecl adjust_charisma(int n)
 {
@@ -5793,68 +5721,58 @@ void __cdecl adjust_charisma(int n)
 /*
  * Adjust constitution.
  * Parameters: int n.
- * Original address: 0x0040CA69.
  */
 void adjust_constitution(int n) { if(character_player->constitution+n<18) character_player->constitution+=n; else character_player->constitution=18; if(character_player->constitution<1) character_player->constitution=1; }
 /*
  * Adjust intelligence.
  * Parameters: int n.
- * Original address: 0x0040CAB0.
  */
 void adjust_intelligence(int n) { if(character_player->intelligence+n<18) character_player->intelligence+=n; else character_player->intelligence=18; if(character_player->intelligence<1) character_player->intelligence=1; }
 /*
  * Adjust wisdom.
  * Parameters: int n.
  * (sic) Tests the old wisdom before adding; the result can exceed 18.
- * Original address: 0x0040CAF7.
  */
 void adjust_wisdom(int n) { if(character_player->wisdom<18) character_player->wisdom+=n; if(character_player->wisdom<1) character_player->wisdom=1; }
 /*
  * Adjust health.
  * Parameters: int n.
- * Original address: 0x0040CB37.
  */
 void adjust_health(int n) { if(character_player->hits+n<character_player->max_hits) character_player->hits+=n; else character_player->hits=character_player->max_hits; if(character_player->hits<1) character_player->hits=1; }
 /*
  * Apply invisibility.
  * Parameters: int n.
  * Queues game messages.
- * Original address: 0x0040CB7C.
  */
 void apply_invisibility(int n) { character_player->invisible=n; character_prfmsg(349); }
 /*
  * Apply see invisible.
  * Parameters: int n.
  * Queues game messages.
- * Original address: 0x0040CB9A.
  */
 void apply_see_invisible(int n) { character_player->sees_invisible=n; character_prfmsg(353); }
 /*
  * Apply blindness.
  * Parameters: int n.
  * Queues game messages.
- * Original address: 0x0040CBB8.
  */
 void apply_blindness(int n) { character_prfmsg(361); character_player->blind=n; }
 /*
  * Apply light.
  * Parameters: int n.
  * Queues game messages.
- * Original address: 0x0040CBD6.
  */
 void apply_light(int n) { character_prfmsg(594); character_player->light=n; }
 /*
  * Cure blindness.
  * Uses the current session context.
  * Queues game messages.
- * Original address: 0x0040CBF4.
  */
 void cure_blindness(void) { if(character_player->blind>0) { character_player->blind=0; character_prfmsg(362); } }
 /*
  * Invoke item effect.
  * Parameters: int n.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040CC1C.
  */
 void invoke_item_effect(int n) {
  character_dfaSetBlk(character_item_file);
@@ -5870,7 +5788,6 @@ void invoke_item_effect(int n) {
  * Enter wilderlands.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040CCEE.
  */
 int enter_wilderlands(void) {
  character_current_player=(character_player_record *)(character_players+424**character_usrnum);
@@ -5881,7 +5798,6 @@ int enter_wilderlands(void) {
 /*
  * Check elapsed interval.
  * Parameters: character_U16 t,int interval.
- * Original address: 0x0040CD44.
  */
 /* Local views and explicit assignments retain the observed BC5 register allocation. */
 short check_elapsed_interval(character_U16 t,int interval) {
@@ -5904,7 +5820,6 @@ short check_elapsed_interval(character_U16 t,int interval) {
  * Command regenerate.
  * Uses the current session context.
  * Queues game messages, flushes terminal output, writes the selected database record.
- * Original address: 0x0040CE66.
  */
 int command_regenerate(void) {
  int valid=1;
@@ -5926,19 +5841,16 @@ int command_regenerate(void) {
 /*
  * Room has monster.
  * Parameters: int n,character_U8 *p.
- * Original address: 0x0040D04D.
  */
 short room_has_monster(int n,character_U8 *p) { int i; for(i=0;i<*(int *)(p+120);i++) if(n==*(int *)(p+72+i*4))return 1; return 0; }
 /*
  * Player has item.
  * Parameters: int n,character_U8 *p.
- * Original address: 0x0040D070.
  */
 short player_has_item(int n,character_U8 *p) { int i; for(i=0;i<*(int *)(p+240);i++) if(n==*(int *)(p+144+i*4))return 1; return 0; }
 /*
  * Check elapsed interval volatile.
  * Parameters: character_U16 t,int interval.
- * Original address: 0x0040D099.
  */
 short check_elapsed_interval_volatile(character_U16 t,int interval) {
  volatile struct { char minutes[8],hours[100],text[12]; } buf; int character_now,then; int elapsed;
@@ -5960,7 +5872,6 @@ short check_elapsed_interval_volatile(character_U16 t,int interval) {
  * Command event.
  * Uses the current session context.
  * Queues game messages, flushes terminal output, writes the selected database record.
- * Original address: 0x0040D1BF.
  */
 int command_event(void) {
  int valid=1;
@@ -5982,7 +5893,6 @@ int command_event(void) {
  * Prepare room edit.
  * Parameters: char *name,int n.
  * Queues game messages.
- * Original address: 0x0040D362.
  */
 void prepare_room_edit(char *name,int n) {
  if(character_sameas(name,character_text_a+1700))name=character_text_a+1;
@@ -5993,7 +5903,6 @@ void prepare_room_edit(char *name,int n) {
  * Process room editor event.
  * Parameters: int event.
  * Queues game messages.
- * Original address: 0x0040D3FC.
  */
 int process_room_editor_event(int event) {
  character_setmbk(character_message_catalog);
@@ -6022,7 +5931,6 @@ int process_room_editor_event(int event) {
 /*
  * Describe player race.
  * Uses the current session context.
- * Original address: 0x0040D5D5.
  */
 char *describe_player_race(void) {
  if(character_player->race==0)character_strcpy(character_race_text,character_text_a+1809);
@@ -6035,7 +5943,6 @@ char *describe_player_race(void) {
  * Command require.
  * Uses the current session context.
  * Queues game messages, flushes terminal output, writes the selected database record.
- * Original address: 0x0040D655.
  */
 int command_require(void) {
  int value,changed=0;
@@ -6093,7 +6000,6 @@ int command_require(void) {
  * Command teleport.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040DBB8.
  */
 int command_teleport(void) {
  if(*character_margc==2) {
@@ -6114,7 +6020,6 @@ int command_teleport(void) {
  * Edit room description.
  * Uses the current session context.
  * Flushes terminal output.
- * Original address: 0x0040DCD3.
  */
 int edit_room_description(void) {
  character_setmbk(character_message_catalog);
@@ -6127,7 +6032,6 @@ int edit_room_description(void) {
  * Finish room description edit.
  * Parameters: short status.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040DD54.
  */
 short finish_room_description_edit(short status)
 {
@@ -6148,7 +6052,6 @@ short finish_room_description_edit(short status)
  * Command cast.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040DDCC.
  */
 int command_cast(void)
 {
@@ -6224,7 +6127,6 @@ int command_cast(void)
 /*
  * Player can use item.
  * Parameters: int n.
- * Original address: 0x0040E181.
  */
 short player_can_use_item(int n)
 {
@@ -6239,7 +6141,6 @@ short player_can_use_item(int n)
 /*
  * Describe ranger permission.
  * Uses the current session context.
- * Original address: 0x0040E25F.
  */
 char *describe_ranger_permission(void)
 {
@@ -6252,7 +6153,6 @@ char *describe_ranger_permission(void)
 /*
  * Describe thief permission.
  * Uses the current session context.
- * Original address: 0x0040E296.
  */
 char *describe_thief_permission(void)
 {
@@ -6265,7 +6165,6 @@ char *describe_thief_permission(void)
 /*
  * Describe mage permission.
  * Uses the current session context.
- * Original address: 0x0040E2CD.
  */
 char *describe_mage_permission(void)
 {
@@ -6278,7 +6177,6 @@ char *describe_mage_permission(void)
 /*
  * Describe warrior permission.
  * Uses the current session context.
- * Original address: 0x0040E304.
  */
 char *describe_warrior_permission(void)
 {
@@ -6291,7 +6189,6 @@ char *describe_warrior_permission(void)
 /*
  * Describe cleric permission.
  * Uses the current session context.
- * Original address: 0x0040E33B.
  */
 char *describe_cleric_permission(void)
 {
@@ -6304,7 +6201,6 @@ char *describe_cleric_permission(void)
 /*
  * Describe druid permission.
  * Uses the current session context.
- * Original address: 0x0040E372.
  */
 char *describe_druid_permission(void)
 {
@@ -6318,7 +6214,6 @@ char *describe_druid_permission(void)
  * Edit monster description.
  * Parameters: int editor_which.
  * Flushes terminal output.
- * Original address: 0x0040E3A9.
  */
 int edit_monster_description(int editor_which)
 {
@@ -6342,7 +6237,6 @@ int edit_monster_description(int editor_which)
  * Finish monster description edit.
  * Parameters: short status.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040E459.
  */
 short finish_monster_description_edit(short status)
 {
@@ -6363,7 +6257,6 @@ short finish_monster_description_edit(short status)
  * Finish monster text edit.
  * Parameters: short status.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040E4CF.
  */
 short finish_monster_text_edit(short status)
 {
@@ -6384,7 +6277,6 @@ short finish_monster_text_edit(short status)
  * Edit item description.
  * Uses the current session context.
  * Flushes terminal output.
- * Original address: 0x0040E545.
  */
 int edit_item_description(void)
 {
@@ -6403,7 +6295,6 @@ int edit_item_description(void)
  * Finish item description edit.
  * Parameters: short status.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0040E5C3.
  */
 short finish_item_description_edit(short status)
 {
@@ -6425,7 +6316,6 @@ short finish_item_description_edit(short status)
  * Print health prompt.
  * Parameters: int n.
  * Queues game messages.
- * Original address: 0x0040E644.
  */
 void print_health_prompt(int n)
 {
@@ -6435,7 +6325,6 @@ void print_health_prompt(int n)
 /*
  * Check session capacity.
  * Uses the current session context.
- * Original address: 0x0040E679.
  */
 int check_session_capacity(void)
 {
@@ -6461,7 +6350,6 @@ int check_session_capacity(void)
  * Notify player departure.
  * Uses the current session context.
  * Flushes terminal output.
- * Original address: 0x0040E70B.
  */
 void notify_player_departure(void)
 {
@@ -6484,7 +6372,6 @@ void notify_player_departure(void)
 /*
  * Capitalize name.
  * Parameters: editor_U8 *text.
- * Original address: 0x0040E7CA.
  */
 void capitalize_name(editor_U8 *text)
 {
@@ -6503,7 +6390,6 @@ void capitalize_name(editor_U8 *text)
 /*
  * Name needs capitalization.
  * Parameters: editor_U8 *text.
- * Original address: 0x0040E836.
  */
 int name_needs_capitalization(editor_U8 *text)
 {
@@ -6519,7 +6405,6 @@ int name_needs_capitalization(editor_U8 *text)
 /*
  * Offset room coordinates.
  * Parameters: char *key,int dx,int dy.
- * Original address: 0x0040E8A9.
  */
 int offset_room_coordinates(char *key,int dx,int dy)
 {
@@ -6581,7 +6466,6 @@ int offset_room_coordinates(char *key,int dx,int dy)
 /*
  * Export rooms.
  * Uses the current session context.
- * Original address: 0x0040EB6A.
  */
 int export_rooms(void)
 {
@@ -6609,7 +6493,6 @@ int export_rooms(void)
 /*
  * Write exported room.
  * Uses the current session context.
- * Original address: 0x0040EC4D.
  */
 void write_exported_room(void)
 {
@@ -6623,7 +6506,6 @@ void write_exported_room(void)
  * Import world text.
  * Uses the current session context.
  * Writes the selected database record.
- * Original address: 0x0040ECE3.
  */
 int import_world_text(void)
 {

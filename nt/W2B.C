@@ -976,7 +976,6 @@ void remove_score_entry(char *name);
 /*
  * Create default items.
  * Uses the current session context.
- * Original address: 0x0040F878.
  */
 void create_default_items(void)
 {
@@ -1186,7 +1185,6 @@ void create_default_items(void)
 /*
  * Create default monsters.
  * Uses the current session context.
- * Original address: 0x00410013.
  */
 void create_default_monsters(void)
 {
@@ -1291,7 +1289,6 @@ void create_default_monsters(void)
 /*
  * Load item catalog.
  * Uses the current session context.
- * Original address: 0x00410424.
  */
 void load_item_catalog(void)
 {
@@ -1311,7 +1308,6 @@ void load_item_catalog(void)
 /*
  * Load monster catalog.
  * Uses the current session context.
- * Original address: 0x004104B8.
  */
 void load_monster_catalog(void)
 {
@@ -1334,7 +1330,6 @@ void load_monster_catalog(void)
 /*
  * Cache item record.
  * Uses the current session context.
- * Original address: 0x0041056C.
  */
 void cache_item_record(void)
 {
@@ -1358,7 +1353,6 @@ void cache_item_record(void)
 /*
  * Cache monster record.
  * Uses the current session context.
- * Original address: 0x00410666.
  */
 void cache_monster_record(void)
 {
@@ -1381,7 +1375,6 @@ void cache_monster_record(void)
 /*
  * Expand script player tokens.
  * Uses the current session context.
- * Original address: 0x00410798.
  */
 void expand_script_player_tokens(void)
 {
@@ -1398,7 +1391,6 @@ void expand_script_player_tokens(void)
 /*
  * Expand script monster tokens.
  * Uses the current session context.
- * Original address: 0x00410879.
  */
 void expand_script_monster_tokens(void)
 {
@@ -1415,7 +1407,6 @@ void expand_script_monster_tokens(void)
 /*
  * Execute script line.
  * Parameters: char *line,int context.
- * Original address: 0x004109C3.
  */
 void execute_script_line(char *line,int context)
 {
@@ -1517,7 +1508,6 @@ void execute_script_line(char *line,int context)
 /*
  * Script remove monster.
  * Parameters: int n.
- * Original address: 0x0041148F.
  */
 void script_remove_monster(int n)
 {
@@ -1531,7 +1521,6 @@ void script_remove_monster(int n)
 /*
  * Script test alignment.
  * Parameters: int argument.
- * Original address: 0x004114E1.
  */
 int script_test_alignment(int argument)
 {
@@ -1572,7 +1561,6 @@ int script_test_alignment(int argument)
 /*
  * Script update flag.
  * Parameters: int n.
- * Original address: 0x00411658.
  */
 void script_update_flag(int n)
 {
@@ -1657,7 +1645,6 @@ void script_update_flag(int n)
 /*
  * Script token is and.
  * Parameters: int n.
- * Original address: 0x00411E2C.
  */
 int script_token_is_and(int n)
 {
@@ -1668,7 +1655,6 @@ int script_token_is_and(int n)
 /*
  * Script token is or.
  * Parameters: int n.
- * Original address: 0x00411E66.
  */
 int script_token_is_or(int n)
 {
@@ -1679,7 +1665,6 @@ int script_token_is_or(int n)
 /*
  * Script player is blind.
  * Uses the current session context.
- * Original address: 0x00411EA0.
  */
 int script_player_is_blind(void)
 {
@@ -1689,7 +1674,6 @@ int script_player_is_blind(void)
 /*
  * Script player is invisible.
  * Uses the current session context.
- * Original address: 0x00411EB7.
  */
 int script_player_is_invisible(void)
 {
@@ -1699,7 +1683,6 @@ int script_player_is_invisible(void)
 /*
  * Compare script values.
  * Parameters: int a, int b, int op.
- * Original address: 0x00411ECE.
  */
 int compare_script_values(int a, int b, int op)
 {
@@ -1715,7 +1698,6 @@ int compare_script_values(int a, int b, int op)
 /*
  * Parse script comparison.
  * Parameters: int n.
- * Original address: 0x00411F40.
  */
 int parse_script_comparison(int n)
 {
@@ -1731,7 +1713,6 @@ int parse_script_comparison(int n)
 /*
  * Evaluate script value.
  * Parameters: int n.
- * Original address: 0x0041202D.
  */
 int evaluate_script_value(int n)
 {
@@ -1852,7 +1833,6 @@ int evaluate_script_value(int n)
 /*
  * Get daylight phase.
  * Uses the current session context.
- * Original address: 0x00412826.
  */
 int get_daylight_phase(void)
 {
@@ -1868,7 +1848,6 @@ int get_daylight_phase(void)
 /*
  * Script matches player name.
  * Parameters: int n.
- * Original address: 0x00412885.
  */
 int script_matches_player_name(int n)
 {
@@ -1881,7 +1860,6 @@ int script_matches_player_name(int n)
 /*
  * Script matches player race.
  * Parameters: int n.
- * Original address: 0x004128EE.
  */
 int script_matches_player_race(int n)
 {
@@ -1901,7 +1879,6 @@ int script_matches_player_race(int n)
 /*
  * Script matches player class.
  * Parameters: int n, char *record.
- * Original address: 0x004129A3.
  */
 int script_matches_player_class(int n, char *record)
 {
@@ -1913,7 +1890,6 @@ int script_matches_player_class(int n, char *record)
 /*
  * Script assign register.
  * Parameters: int n.
- * Original address: 0x004129E8.
  */
 void script_assign_register(int n) {
  int dest,from,value;
@@ -1954,20 +1930,17 @@ void script_assign_register(int n) {
 /*
  * Script matches player god.
  * Parameters: int n.
- * Original address: 0x00412E67.
  */
 int script_matches_player_god(int n) { char text[20]; effects_strcpy(text,effects_margv[n]); if(effects_sameto((char *)effects_target_player+362,text)) return 1; return 0; }
 /*
  * Script player has god.
  * Uses the current session context.
- * Original address: 0x00412EAF.
  */
 int script_player_has_god(void) { if(effects_sameto((char *)effects_target_player+362,effects_text_no_god_2)) return 0; return 1; }
 /*
  * Script add room item.
  * Parameters: int n.
  * Writes the selected database record.
- * Original address: 0x00412ED5.
  */
 void script_add_room_item(int n) {
  long item;
@@ -1984,7 +1957,6 @@ void script_add_room_item(int n) {
 /*
  * Synchronize script item.
  * Parameters: int item,volatile int slot.
- * Original address: 0x00412F97.
  */
 void synchronize_script_item(int item,volatile int slot) {
  char name[12],user[32]; int i; register effects_U8 ***handle=&effects_usrptr;
@@ -2005,7 +1977,6 @@ void synchronize_script_item(int item,volatile int slot) {
  * Script add room monster.
  * Parameters: int n.
  * Writes the selected database record.
- * Original address: 0x004130C4.
  */
 void script_add_room_monster(int n) {
  long item;
@@ -2023,7 +1994,6 @@ void script_add_room_monster(int n) {
  * Script damage player.
  * Parameters: int user,int n.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00413189.
  */
 void script_damage_player(int user,int n) {
  long damage; int dead;
@@ -2053,7 +2023,6 @@ void script_damage_player(int user,int n) {
 /*
  * Script room has item.
  * Parameters: int n.
- * Original address: 0x0041334B.
  */
 int script_room_has_item(int n) {
  int i;
@@ -2064,7 +2033,6 @@ int script_room_has_item(int n) {
 /*
  * Dispatch script action.
  * Parameters: int n.
- * Original address: 0x0041337B.
  */
 void dispatch_script_action(int n) {
  if(effects_sameas(effects_margv[1],effects_text_damage)) { script_damage_player(n,2); return; }
@@ -2074,7 +2042,6 @@ void dispatch_script_action(int n) {
 /*
  * Read script command.
  * Uses the current session context.
- * Original address: 0x00413426.
  */
 void read_script_command(void) {
  char text[124];
@@ -2090,7 +2057,6 @@ void read_script_command(void) {
 /*
  * Print script message.
  * Uses the current session context.
- * Original address: 0x0041352E.
  */
 void print_script_message(void) {
  char *text;
@@ -2101,57 +2067,48 @@ void print_script_message(void) {
 /*
  * Increase target maximum hits.
  * Parameters: int n.
- * Original address: 0x0041357A.
  */
 void increase_target_maximum_hits(int n) { effects_target_player->max_hits+=n; }
 /*
  * Increase target level.
  * Parameters: int n.
- * Original address: 0x0041358D.
  */
 void increase_target_level(int n) { effects_target_player->level+=n; }
 /*
  * Adjust target strength.
  * Parameters: int n.
- * Original address: 0x004135A0.
  */
 void adjust_target_strength(int n) { if(n+effects_player07->strength<18) effects_player07->strength+=n; else effects_player07->strength=18; if(effects_player07->strength<1) effects_player07->strength=1; }
 /*
  * Adjust target dexterity.
  * Parameters: int n.
- * Original address: 0x004135E7.
  */
 void adjust_target_dexterity(int n) { if(n+effects_player07->dexterity<18) effects_player07->dexterity+=n; else effects_player07->dexterity=18; if(effects_player07->dexterity<1) effects_player07->dexterity=1; }
 /*
  * Adjust target charisma.
  * Parameters: int n.
- * Original address: 0x0041362E.
  */
 void adjust_target_charisma(int n) { if(n+effects_player07->charisma<18) effects_player07->charisma+=n; else effects_player07->charisma=18; if(effects_player07->charisma<1) effects_player07->charisma=1; }
 /*
  * Adjust target constitution.
  * Parameters: int n.
- * Original address: 0x00413675.
  */
 void adjust_target_constitution(int n) { if(n+effects_player07->constitution<18) effects_player07->constitution+=n; else effects_player07->constitution=18; if(effects_player07->constitution<1) effects_player07->constitution=1; }
 /*
  * Adjust target intelligence.
  * Parameters: int n.
- * Original address: 0x004136BC.
  */
 void adjust_target_intelligence(int n) { if(n+effects_player07->intelligence<18) effects_player07->intelligence+=n; else effects_player07->intelligence=18; if(effects_player07->intelligence<1) effects_player07->intelligence=1; }
 /*
  * Adjust target wisdom.
  * Parameters: int n.
  * (sic) Tests the old wisdom before adding; the result can exceed 18.
- * Original address: 0x00413703.
  */
 void adjust_target_wisdom(int n) { if(effects_player07->wisdom<18) effects_player07->wisdom+=n; if(effects_player07->wisdom<1) effects_player07->wisdom=1; }
 /*
  * Adjust target health.
  * Parameters: int n.
  * Queues game messages, flushes terminal output, writes the selected database record.
- * Original address: 0x00413743.
  */
 void adjust_target_health(int n) {
  int dead,damage,threshold,newhp,allow;
@@ -2266,25 +2223,21 @@ void adjust_target_health(int n) {
 /*
  * Script apply light.
  * Parameters: int n.
- * Original address: 0x0041429A.
  */
 void script_apply_light(int n) { int value; value=effects_atol(effects_margv[n]); value=value/5; (*(long *)((effects_U8 *)effects_target_player+(396)))=value; }
 /*
  * Script apply theft guard.
  * Parameters: int n.
- * Original address: 0x004142C9.
  */
 void script_apply_theft_guard(int n) { int value; value=effects_atol(effects_margv[n]); value=value/5; (*(long *)((effects_U8 *)effects_target_player+(400)))=value; }
 /*
  * Script apply invisibility.
  * Parameters: int n.
- * Original address: 0x004142F8.
  */
 void script_apply_invisibility(int n) { int value; value=effects_atol(effects_margv[n]); value=value/5; (*(long *)((effects_U8 *)effects_target_player+(312)))=value; }
 /*
  * Script apply shield.
  * Parameters: int n.
- * Original address: 0x00414327.
  */
 void script_apply_shield(int n) {
  register int x;
@@ -2295,13 +2248,11 @@ void script_apply_shield(int n) {
 /*
  * Script end invisibility.
  * Uses the current session context.
- * Original address: 0x00414356.
  */
 void script_end_invisibility(void) { if(actions_player08->invisible>0) actions_player08->invisible=1; }
 /*
  * Script apply see invisible.
  * Parameters: int n.
- * Original address: 0x00414375.
  */
 void script_apply_see_invisible(int n) {
  register int x;
@@ -2312,7 +2263,6 @@ void script_apply_see_invisible(int n) {
 /*
  * Script apply blindness.
  * Parameters: int n.
- * Original address: 0x004143A4.
  */
 void script_apply_blindness(int n) {
  actions_player08->blind=n;
@@ -2320,13 +2270,11 @@ void script_apply_blindness(int n) {
 /*
  * Script cure blindness.
  * Uses the current session context.
- * Original address: 0x004143B7.
  */
 void script_cure_blindness(void) { if(actions_player08->blind>0) actions_player08->blind=0; }
 /*
  * Script adjust statistic.
  * Parameters: int n,int sign.
- * Original address: 0x004143D4.
  */
 void script_adjust_statistic(int n,int sign) {
  long value;
@@ -2349,7 +2297,6 @@ else if(actions_sameas(actions_margv[n],actions_text_level)) actions_increase_ta
 /*
  * Target can afford.
  * Parameters: int n.
- * Original address: 0x0041458B.
  */
 int target_can_afford(int n) {
  if(actions_player08->gold>=n) return 1;
@@ -2358,7 +2305,6 @@ int target_can_afford(int n) {
 /*
  * Script take gold.
  * Parameters: int n.
- * Original address: 0x004145A9.
  */
 void script_take_gold(int n) {
  register int x;
@@ -2368,7 +2314,6 @@ void script_take_gold(int n) {
 /*
  * Script give item.
  * Parameters: int n.
- * Original address: 0x004145CB.
  */
 void script_give_item(int n) {
  long value;
@@ -2382,7 +2327,6 @@ void script_give_item(int n) {
 /*
  * Script take item.
  * Parameters: int n.
- * Original address: 0x00414638.
  */
 void script_take_item(int n) {
  actions_player_view * volatile *pplayer = &actions_player08;
@@ -2405,7 +2349,6 @@ i++) {
 /*
  * Find target inventory item.
  * Parameters: char *text.
- * Original address: 0x0041473E.
  */
 int find_target_inventory_item(char *text) {
  int i;
@@ -2418,7 +2361,6 @@ i++) if(actions_sameto(actions_item_catalog+actions_player08->items[i]*88,text))
 /*
  * Script target has item.
  * Parameters: int n.
- * Original address: 0x00414796.
  */
 int script_target_has_item(int n) {
  if(find_target_inventory_item(actions_margv[n])==-1) return 0;
@@ -2427,7 +2369,6 @@ int script_target_has_item(int n) {
 /*
  * Script extract quoted text.
  * Uses the current session context.
- * Original address: 0x004147B8.
  */
 int script_extract_quoted_text(void) {
  char text[120];
@@ -2453,7 +2394,6 @@ int script_extract_quoted_text(void) {
  * Command action.
  * Uses the current session context.
  * Queues game messages, flushes terminal output, writes the selected database record.
- * Original address: 0x00414848.
  */
 int command_action(void) {
  if(*actions_margc==2) {
@@ -2484,7 +2424,6 @@ int command_action(void) {
 /*
  * Copy text slice.
  * Parameters: char *source,char *dest,int start,int len.
- * Original address: 0x00414962.
  */
 void copy_text_slice(char *source,char *dest,int start,int len) {
  actions_strncpy(dest,source+start-1,len);
@@ -2494,7 +2433,6 @@ void copy_text_slice(char *source,char *dest,int start,int len) {
  * Script move player.
  * Parameters: int n.
  * Writes the selected database record.
- * Original address: 0x00414987.
  */
 void script_move_player(int n) {
  char name[32];
@@ -2529,7 +2467,6 @@ void script_move_player(int n) {
  * Broadcast script message.
  * Uses the current session context.
  * Flushes terminal output.
- * Original address: 0x00414B37.
  */
 void broadcast_script_message(void) {
  char name[12],player[32];
@@ -2561,7 +2498,6 @@ i++) {
 /*
  * Handle ranger training.
  * Uses the current session context.
- * Original address: 0x00414C97.
  */
 int handle_ranger_training(void) {
  return actions_handle_class_training(1);
@@ -2569,7 +2505,6 @@ int handle_ranger_training(void) {
 /*
  * Handle thief training.
  * Uses the current session context.
- * Original address: 0x00414CA3.
  */
 int handle_thief_training(void) {
  return actions_handle_class_training(2);
@@ -2577,7 +2512,6 @@ int handle_thief_training(void) {
 /*
  * Handle mage training.
  * Uses the current session context.
- * Original address: 0x00414CAF.
  */
 int handle_mage_training(void) {
  return actions_handle_class_training(3);
@@ -2585,7 +2519,6 @@ int handle_mage_training(void) {
 /*
  * Handle warrior training.
  * Uses the current session context.
- * Original address: 0x00414CBB.
  */
 int handle_warrior_training(void) {
  return actions_handle_class_training(4);
@@ -2593,7 +2526,6 @@ int handle_warrior_training(void) {
 /*
  * Handle cleric training.
  * Uses the current session context.
- * Original address: 0x00414CC7.
  */
 int handle_cleric_training(void) {
  return actions_handle_class_training(5);
@@ -2601,7 +2533,6 @@ int handle_cleric_training(void) {
 /*
  * Handle druid training.
  * Uses the current session context.
- * Original address: 0x00414CD3.
  */
 int handle_druid_training(void) {
  return actions_handle_class_training(6);
@@ -2610,7 +2541,6 @@ int handle_druid_training(void) {
  * Handle class training.
  * Parameters: int social_which.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00414CDF.
  */
 short handle_class_training(int social_which)
 {
@@ -2695,7 +2625,6 @@ short handle_class_training(int social_which)
  * Handle bank transaction.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004154AC.
  */
 short handle_bank_transaction(void)
 {
@@ -2726,7 +2655,6 @@ short handle_bank_transaction(void)
  * Handle tavern transaction.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0041566A.
  */
 short handle_tavern_transaction(void)
 {
@@ -2745,7 +2673,6 @@ short handle_tavern_transaction(void)
 /*
  * Room has online player.
  * Parameters: char *name.
- * Original address: 0x004157CF.
  */
 short room_has_online_player(char *name)
 {
@@ -2761,7 +2688,6 @@ short room_has_online_player(char *name)
 /*
  * Find visible room player.
  * Parameters: char *name.
- * Original address: 0x00415875.
  */
 short find_visible_room_player(char *name)
 {
@@ -2779,7 +2705,6 @@ short find_visible_room_player(char *name)
 /*
  * Find room player.
  * Parameters: char *name.
- * Original address: 0x0041598B.
  */
 short find_room_player(char *name)
 {
@@ -2798,7 +2723,6 @@ short find_room_player(char *name)
  * Handle dice game.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00415A87.
  */
 short handle_dice_game(void)
 {
@@ -2822,7 +2746,6 @@ short handle_dice_game(void)
  * Announce player action.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00415BEF.
  */
 void announce_player_action(void)
 {
@@ -2845,7 +2768,6 @@ void announce_player_action(void)
  * Command entry.
  * Uses the current session context.
  * Queues game messages, flushes terminal output, writes the selected database record.
- * Original address: 0x00415D68.
  */
 int command_entry(void)
 {
@@ -2866,7 +2788,6 @@ int command_entry(void)
 /*
  * Load score table.
  * Uses the current session context.
- * Original address: 0x00415E82.
  */
 void load_score_table(void)
 {
@@ -2887,7 +2808,6 @@ void load_score_table(void)
 /*
  * Insert score entry.
  * Parameters: char *name,unsigned long value,char *other.
- * Original address: 0x00415FA3.
  */
 void insert_score_entry(char *name,unsigned long value,char *other)
 {
@@ -2909,7 +2829,6 @@ void insert_score_entry(char *name,unsigned long value,char *other)
  * Display score table.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004160A4.
  */
 int display_score_table(void)
 {
@@ -2926,7 +2845,6 @@ int display_score_table(void)
 /*
  * Remove score entry.
  * Parameters: char *name.
- * Original address: 0x00416106.
  */
 void remove_score_entry(char *name)
 {

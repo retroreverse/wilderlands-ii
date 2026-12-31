@@ -697,7 +697,6 @@ int command_where(void);
 /*
  * Format monster editor.
  * Parameters: char *out,char *name.
- * Original address: 0x0041618C.
  */
 void format_monster_editor(char *out,char *name)
 {
@@ -712,7 +711,6 @@ void format_monster_editor(char *out,char *name)
  * Finish monster editor.
  * Parameters: short success.
  * Queues game messages.
- * Original address: 0x00416238.
  */
 void finish_monster_editor(short success)
 {
@@ -741,7 +739,6 @@ void finish_monster_editor(short success)
  * Command hits.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004163BC.
  */
 int command_hits(void)
 {
@@ -755,7 +752,6 @@ int command_hits(void)
  * Command commit.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0041641C.
  */
 int command_commit(void)
 {
@@ -775,7 +771,6 @@ int command_commit(void)
  * Command experience.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004164DA.
  */
 int command_experience(void)
 {
@@ -786,7 +781,6 @@ int command_experience(void)
  * Command heavens.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00416511.
  */
 int command_heavens(void)
 {
@@ -808,7 +802,6 @@ int command_heavens(void)
  * Command say.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00416687.
  */
 int command_say(void)
 {
@@ -823,7 +816,6 @@ int command_say(void)
  * Command search.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0041674D.
  */
 int command_search(void)
 {
@@ -842,7 +834,6 @@ int command_search(void)
  * Command statistics.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0041689D.
  */
 int command_statistics(void)
 {
@@ -870,7 +861,6 @@ int command_statistics(void)
  * Command toss.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00416B1C.
  */
 int command_toss(void)
 {
@@ -895,7 +885,6 @@ int command_toss(void)
  * Command follow.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00416CAD.
  */
 int command_follow(void)
 {
@@ -917,7 +906,6 @@ int command_follow(void)
  * Command rest.
  * Uses the current session context.
  * Queues game messages, flushes terminal output, writes the selected database record.
- * Original address: 0x00416E16.
  */
 int command_rest(void)
 {
@@ -1004,7 +992,6 @@ int command_rest(void)
  * Command who.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0041737D.
  */
 int command_who(void)
 {
@@ -1040,7 +1027,6 @@ int command_who(void)
  * Command gold.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004174FD.
  */
 int command_gold(void)
 {
@@ -1054,7 +1040,6 @@ int command_gold(void)
  * Command hum.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417555.
  */
 int command_hum(void)
 {
@@ -1068,7 +1053,6 @@ int command_hum(void)
  * Command grin.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417593.
  */
 int command_grin(void)
 {
@@ -1082,7 +1066,6 @@ int command_grin(void)
  * Command smile.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004175DE.
  */
 int command_smile(void)
 {
@@ -1096,7 +1079,6 @@ int command_smile(void)
  * Command applaud.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0041761C.
  */
 int command_applaud(void)
 {
@@ -1110,7 +1092,6 @@ int command_applaud(void)
  * Command bow.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417667.
  */
 int command_bow(void)
 {
@@ -1124,7 +1105,6 @@ int command_bow(void)
  * Command cry.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004176A5.
  */
 int command_cry(void)
 {
@@ -1138,7 +1118,6 @@ int command_cry(void)
  * Command giggle.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004176E3.
  */
 int command_giggle(void)
 {
@@ -1152,7 +1131,6 @@ int command_giggle(void)
  * Command hiss.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417721.
  */
 int command_hiss(void)
 {
@@ -1166,7 +1144,6 @@ int command_hiss(void)
  * Command belch.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0041775F.
  */
 int command_belch(void)
 {
@@ -1180,7 +1157,6 @@ int command_belch(void)
  * Command jump.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0041779D.
  */
 int command_jump(void)
 {
@@ -1194,7 +1170,6 @@ int command_jump(void)
  * Command laugh.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004177DB.
  */
 int command_laugh(void)
 {
@@ -1208,7 +1183,6 @@ int command_laugh(void)
  * Command shrug.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417819.
  */
 int command_shrug(void)
 {
@@ -1222,7 +1196,6 @@ int command_shrug(void)
  * Command lie.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417864.
  */
 int command_lie(void)
 {
@@ -1236,7 +1209,6 @@ int command_lie(void)
  * Command choke.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004178A2.
  */
 int command_choke(void)
 {
@@ -1250,7 +1222,6 @@ int command_choke(void)
  * Command sit.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004178E0.
  */
 int command_sit(void)
 {
@@ -1264,7 +1235,6 @@ int command_sit(void)
  * Command grovel.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0041791E.
  */
 int command_grovel(void)
 {
@@ -1278,7 +1248,6 @@ int command_grovel(void)
  * Command sneer.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417969.
  */
 int command_sneer(void)
 {
@@ -1292,7 +1261,6 @@ int command_sneer(void)
  * Command cackle.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004179A7.
  */
 int command_cackle(void)
 {
@@ -1306,7 +1274,6 @@ int command_cackle(void)
  * Command blush.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004179E5.
  */
 int command_blush(void)
 {
@@ -1320,7 +1287,6 @@ int command_blush(void)
  * Command gasp.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417A23.
  */
 int __cdecl command_gasp(void)
 {
@@ -1334,7 +1300,6 @@ int __cdecl command_gasp(void)
  * Command cower.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417A61.
  */
 int __cdecl command_cower(void)
 {
@@ -1348,7 +1313,6 @@ int __cdecl command_cower(void)
  * Command smirk.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417A9F.
  */
 int __cdecl command_smirk(void)
 {
@@ -1362,7 +1326,6 @@ int __cdecl command_smirk(void)
  * Command chivalry.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417AEA.
  */
 int __cdecl command_chivalry(void)
 {
@@ -1376,7 +1339,6 @@ int __cdecl command_chivalry(void)
  * Command boo.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417B28.
  */
 int __cdecl command_boo(void)
 {
@@ -1390,7 +1352,6 @@ int __cdecl command_boo(void)
  * Command frown.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417B66.
  */
 int __cdecl command_frown(void)
 {
@@ -1404,7 +1365,6 @@ int __cdecl command_frown(void)
  * Command growl.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417BA4.
  */
 int __cdecl command_growl(void)
 {
@@ -1418,7 +1378,6 @@ int __cdecl command_growl(void)
  * Command grunt.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417BE2.
  */
 int __cdecl command_grunt(void)
 {
@@ -1432,7 +1391,6 @@ int __cdecl command_grunt(void)
  * Command dance.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417C20.
  */
 int __cdecl command_dance(void)
 {
@@ -1446,7 +1404,6 @@ int __cdecl command_dance(void)
  * Command sigh.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417C5E.
  */
 int __cdecl command_sigh(void)
 {
@@ -1460,7 +1417,6 @@ int __cdecl command_sigh(void)
  * Command sing.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417C9C.
  */
 int __cdecl command_sing(void)
 {
@@ -1474,7 +1430,6 @@ int __cdecl command_sing(void)
  * Command sneeze.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417CDA.
  */
 int __cdecl command_sneeze(void)
 {
@@ -1488,7 +1443,6 @@ int __cdecl command_sneeze(void)
  * Command fuss.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417D18.
  */
 int __cdecl command_fuss(void)
 {
@@ -1502,7 +1456,6 @@ int __cdecl command_fuss(void)
  * Command smoke.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417D56.
  */
 int __cdecl command_smoke(void)
 {
@@ -1516,7 +1469,6 @@ int __cdecl command_smoke(void)
  * Command spit.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417DA1.
  */
 int __cdecl command_spit(void)
 {
@@ -1530,7 +1482,6 @@ int __cdecl command_spit(void)
  * Command snicker.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417DDF.
  */
 int __cdecl command_snicker(void)
 {
@@ -1544,7 +1495,6 @@ int __cdecl command_snicker(void)
  * Command groan.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417E2A.
  */
 int __cdecl command_groan(void)
 {
@@ -1558,7 +1508,6 @@ int __cdecl command_groan(void)
  * Command fart.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417E68.
  */
 int __cdecl command_fart(void)
 {
@@ -1572,7 +1521,6 @@ int __cdecl command_fart(void)
  * Command yawn.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417EA6.
  */
 int __cdecl command_yawn(void)
 {
@@ -1586,7 +1534,6 @@ int __cdecl command_yawn(void)
  * Command redeyes.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417EE4.
  */
 int __cdecl command_redeyes(void)
 {
@@ -1600,7 +1547,6 @@ int __cdecl command_redeyes(void)
  * Command nod.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417F22.
  */
 int __cdecl command_nod(void)
 {
@@ -1614,7 +1560,6 @@ int __cdecl command_nod(void)
  * Command bet.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417F60.
  */
 int __cdecl command_bet(void)
 {
@@ -1628,7 +1573,6 @@ int __cdecl command_bet(void)
  * Command trade.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417F9E.
  */
 int __cdecl command_trade(void)
 {
@@ -1642,7 +1586,6 @@ int __cdecl command_trade(void)
  * Command commune.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00417FDC.
  */
 int command_commune(void)
 {
@@ -1656,7 +1599,6 @@ int command_commune(void)
  * Command unhandled action.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0041801A.
  */
 int command_unhandled_action(void)
 {
@@ -1670,7 +1612,6 @@ int command_unhandled_action(void)
  * Command barf.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00418058.
  */
 int command_barf(void)
 {
@@ -1684,7 +1625,6 @@ int command_barf(void)
  * Command stomp.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00418096.
  */
 int command_stomp(void)
 {
@@ -1698,7 +1638,6 @@ int command_stomp(void)
  * Command cough.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004180D4.
  */
 int command_cough(void)
 {
@@ -1712,7 +1651,6 @@ int command_cough(void)
  * Command chuckle.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00418112.
  */
 int command_chuckle(void)
 {
@@ -1726,7 +1664,6 @@ int command_chuckle(void)
  * Command whistle.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0041815D.
  */
 int command_whistle(void)
 {
@@ -1740,7 +1677,6 @@ int command_whistle(void)
  * Command blink.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0041819B.
  */
 int command_blink(void)
 {
@@ -1754,7 +1690,6 @@ int command_blink(void)
  * Command snore.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004181E6.
  */
 int command_snore(void)
 {
@@ -1768,7 +1703,6 @@ int command_snore(void)
  * Command help.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00418224.
  */
 int command_help(void)
 {
@@ -1809,7 +1743,6 @@ int command_help(void)
  * Command hide.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004186B8.
  */
 int command_hide(void)
 {
@@ -1829,7 +1762,6 @@ int command_hide(void)
  * Command unhide.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0041879E.
  */
 int command_unhide(void)
 {
@@ -1842,7 +1774,6 @@ int command_unhide(void)
  * Command take.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004187E5.
  */
 int command_take(void)
 {
@@ -1902,7 +1833,6 @@ int command_take(void)
  * Cast player illusion.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00418CEB.
  */
 int cast_player_illusion(void)
 {
@@ -1920,7 +1850,6 @@ int cast_player_illusion(void)
 /*
  * Find other player item.
  * Parameters: const char *name.
- * Original address: 0x00418DFC.
  */
 short find_other_player_item(const char *name)
 {
@@ -1935,7 +1864,6 @@ short find_other_player_item(const char *name)
  * Command list.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00418E54.
  */
 int command_list(void)
 {
@@ -1950,7 +1878,6 @@ int command_list(void)
  * Charm room monster.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00418EDE.
  */
 void charm_room_monster(void)
 {
@@ -1982,7 +1909,6 @@ void charm_room_monster(void)
  * Command id.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004190E6.
  */
 int command_id(void)
 {
@@ -1999,7 +1925,6 @@ int command_id(void)
  * Command gossip.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x004191B9.
  */
 int command_gossip(void)
 {
@@ -2020,7 +1945,6 @@ int command_gossip(void)
  * Command prompt.
  * Uses the current session context.
  * Queues game messages.
- * Original address: 0x0041927B.
  */
 int command_prompt(void)
 {
@@ -2034,7 +1958,6 @@ int command_prompt(void)
  * Command autocombat.
  * Uses the current session context.
  * Queues game messages.
- * Original address: 0x00419303.
  */
 int command_autocombat(void)
 {
@@ -2048,7 +1971,6 @@ int command_autocombat(void)
  * Resolve monster attack.
  * Parameters: magic_player_view *magic_p,magic_U8 *volatile m,int i,int user.
  * Queues game messages, flushes terminal output.
- * Original address: 0x0041938B.
  */
 int resolve_monster_attack(magic_player_view *magic_p,magic_U8 *volatile m,int i,int user)
 {
@@ -2137,7 +2059,6 @@ int resolve_monster_attack(magic_player_view *magic_p,magic_U8 *volatile m,int i
  * Command where.
  * Uses the current session context.
  * Queues game messages, flushes terminal output.
- * Original address: 0x00419A76.
  */
 int command_where(void)
 {
