@@ -717,23 +717,23 @@ void format_monster_editor(char *out,char *name)
 void finish_monster_editor(short success)
 {
  social_setmbk(social_message_catalog);
- if(!(*social_fsdscb)[0xbc]) social_prfmsg(0x295);
- else if(!success) social_prfmsg(0x296);
+ if(!(*social_fsdscb)[188]) social_prfmsg(661);
+ else if(!success) social_prfmsg(662);
  else {
- (*(int *)((social_current_monster_record)+(0x20)))=social_atol(social_fsdnan(0));
- (*(int *)((social_current_monster_record)+(0x24)))=social_atol(social_fsdnan(1));
- (*(int *)((social_current_monster_record)+(0x28)))=social_atol(social_fsdnan(2));
- social_strcpy(social_current_monster_record+0x2c,social_fsdnan(3));
- (*(int *)((social_current_monster_record)+(0x40)))=social_atol(social_fsdnan(4));
- (*(int *)((social_current_monster_record)+(0x44)))=social_atol(social_fsdnan(5));
- (*(int *)((social_current_monster_record)+(0x48)))=social_atol(social_fsdnan(6));
- (*(int *)((social_current_monster_record)+(0x4c)))=social_atol(social_fsdnan(7));
- (*(int *)((social_current_monster_record)+(0x50)))=social_atol(social_fsdnan(8));
- (*(int *)((social_current_monster_record)+(0x54)))=social_atol(social_fsdnan(9));
- (*(int *)((social_current_monster_record)+(0x58)))=social_atol(social_fsdnan(10));
- (*(int *)((social_current_monster_record)+(0x5c)))=social_atol(social_fsdnan(11));
- (*(int *)((social_current_monster_record)+(0x60)))=social_atol(social_fsdnan(12));
- social_prfmsg(0x297);
+ (*(int *)((social_current_monster_record)+(32)))=social_atol(social_fsdnan(0));
+ (*(int *)((social_current_monster_record)+(36)))=social_atol(social_fsdnan(1));
+ (*(int *)((social_current_monster_record)+(40)))=social_atol(social_fsdnan(2));
+ social_strcpy(social_current_monster_record+44,social_fsdnan(3));
+ (*(int *)((social_current_monster_record)+(64)))=social_atol(social_fsdnan(4));
+ (*(int *)((social_current_monster_record)+(68)))=social_atol(social_fsdnan(5));
+ (*(int *)((social_current_monster_record)+(72)))=social_atol(social_fsdnan(6));
+ (*(int *)((social_current_monster_record)+(76)))=social_atol(social_fsdnan(7));
+ (*(int *)((social_current_monster_record)+(80)))=social_atol(social_fsdnan(8));
+ (*(int *)((social_current_monster_record)+(84)))=social_atol(social_fsdnan(9));
+ (*(int *)((social_current_monster_record)+(88)))=social_atol(social_fsdnan(10));
+ (*(int *)((social_current_monster_record)+(92)))=social_atol(social_fsdnan(11));
+ (*(int *)((social_current_monster_record)+(96)))=social_atol(social_fsdnan(12));
+ social_prfmsg(663);
  }
  (*social_usrptr)[6]=social_module_state;(*social_usrptr)[7]=104;social_condex();
 }
@@ -745,9 +745,9 @@ void finish_monster_editor(short success)
  */
 int command_hits(void)
 {
- social_prfmsg(0x19d,social_current_player_2->hits,social_current_player_2->max_hits);
+ social_prfmsg(413,social_current_player_2->hits,social_current_player_2->max_hits);
  social_outprf(*social_usrnum);
- social_prfmsg(0x1e6,social_current_player_2->name,social_current_player_2->pronoun);
+ social_prfmsg(486,social_current_player_2->name,social_current_player_2->pronoun);
  social_broadcast_room_message(social_current_player_2);
  return 0;
 }
@@ -761,14 +761,14 @@ int command_commit(void)
 {
  if (*social_margc==2) {
   if(social_sameas(social_margv[1],social_text_suicide)) {
-   social_prfmsg(0x1e8); social_prfmsg(0x1e);
+   social_prfmsg(488); social_prfmsg(30);
    social_outprf(*social_usrnum);
    (*social_usrptr)[7]=5;
    social_target_player_2->hits=0;
-   social_prfmsg(0x1e9,social_current_player_2->name);
+   social_prfmsg(489,social_current_player_2->name);
    social_broadcast_room_message(social_current_player_2);
-  } else {social_prfmsg(0x1e7);social_outprf(*social_usrnum);}
- } else {social_prfmsg(0x1e7);social_outprf(*social_usrnum);}
+  } else {social_prfmsg(487);social_outprf(*social_usrnum);}
+ } else {social_prfmsg(487);social_outprf(*social_usrnum);}
  return 0;
 }
 /*
@@ -779,7 +779,7 @@ int command_commit(void)
  */
 int command_experience(void)
 {
- social_prfmsg(0x1a1,social_spr(social_text_ld_2,social_current_player_2->experience));
+ social_prfmsg(417,social_spr(social_text_ld_2,social_current_player_2->experience));
  social_outprf(*social_usrnum); return 0;
 }
 /*
@@ -792,16 +792,16 @@ int command_heavens(void)
 {
  int n=0;char text[10];
  if(social_sameas(social_current_room+0xb0,social_text_empty_28) || social_sameas(social_current_room+0xb0,social_text_g_4) || social_sameas(social_current_room+0xb0,social_text_o_3)) {
-  social_prfmsg(0x1a8);social_memset(text,0,10);social_strncpy(text,social_nctime(social_now()),2);social_itoa(n,text,10);
-  if(n<4)social_prfmsg(0x1aa);
-  else if(n<6)social_prfmsg(0x1ab);
-  else if(n<12)social_prfmsg(0x1ad);
-  else if(n<16)social_prfmsg(0x1ae);
-  else if(n<19)social_prfmsg(0x1af);
-  else if(n<22)social_prfmsg(0x1ac);
-  else social_prfmsg(0x1aa);
-  social_outprf(*social_usrnum);social_prfmsg(0x1a9,((char *)social_current_player_2)+30);social_broadcast_room_message(social_current_player_2);
- } else {social_prfmsg(0x1a7);social_outprf(*social_usrnum);}
+  social_prfmsg(424);social_memset(text,0,10);social_strncpy(text,social_nctime(social_now()),2);social_itoa(n,text,10);
+  if(n<4)social_prfmsg(426);
+  else if(n<6)social_prfmsg(427);
+  else if(n<12)social_prfmsg(429);
+  else if(n<16)social_prfmsg(430);
+  else if(n<19)social_prfmsg(431);
+  else if(n<22)social_prfmsg(428);
+  else social_prfmsg(426);
+  social_outprf(*social_usrnum);social_prfmsg(425,((char *)social_current_player_2)+30);social_broadcast_room_message(social_current_player_2);
+ } else {social_prfmsg(423);social_outprf(*social_usrnum);}
  return 0;
 }
 /*
@@ -815,9 +815,9 @@ int command_say(void)
  char text[256];char *name;
  social_memset(text,0,256);name=((char *)social_current_player_2)+30;social_rstrin();
  if(social_strlen(social_input)>4)social_strcpy(text,social_input+4);
- if(*social_margc==1) {social_prfmsg(0x61);social_outprf(*social_usrnum);return 0;}
- social_prfmsg(0x62);social_outprf(*social_usrnum);social_clrprf();social_prf(social_text_empty_27);
- social_prfmsg(0x60,name,text);social_broadcast_room_message(social_current_player_2);return 0;
+ if(*social_margc==1) {social_prfmsg(97);social_outprf(*social_usrnum);return 0;}
+ social_prfmsg(98);social_outprf(*social_usrnum);social_clrprf();social_prf(social_text_empty_27);
+ social_prfmsg(96,name,text);social_broadcast_room_message(social_current_player_2);return 0;
 }
 /*
  * Command search.
@@ -829,13 +829,13 @@ int command_search(void)
 {
  long found=0,bonus=0;
  if(social_current_player_2->race==1)bonus=1;
- if((*(int *)((social_current_room)+(0xb4)))==-2) { int roll=social_roll_dice(6,1); if(roll-bonus<2) {social_prfmsg(0x179);found++;} }
- if((*(int *)((social_current_room)+(0xb8)))==-2) { int roll=social_roll_dice(6,1); if(roll-bonus<2) {social_prfmsg(0x17a);found++;} }
- if((*(int *)((social_current_room)+(0xbc)))==-2) { int roll=social_roll_dice(6,1); if(roll-bonus<2) {social_prfmsg(0x17b);found++;} }
- if((*(int *)((social_current_room)+(0xc0)))==-2) { int roll=social_roll_dice(6,1); if(roll-bonus<2) {social_prfmsg(0x17c);found++;} }
- if((*(int *)((social_current_room)+(0xc4)))==-2) { int roll=social_roll_dice(6,1); if(roll-bonus<2) {social_prfmsg(0x17d);found++;} }
- if((*(int *)((social_current_room)+(0xc8)))==-2) { int roll=social_roll_dice(6,1); if(roll-bonus<2) {social_prfmsg(0x17e);found++;} }
- if(!found)social_prfmsg(0x178);
+ if((*(int *)((social_current_room)+(180)))==-2) { int roll=social_roll_dice(6,1); if(roll-bonus<2) {social_prfmsg(377);found++;} }
+ if((*(int *)((social_current_room)+(184)))==-2) { int roll=social_roll_dice(6,1); if(roll-bonus<2) {social_prfmsg(378);found++;} }
+ if((*(int *)((social_current_room)+(188)))==-2) { int roll=social_roll_dice(6,1); if(roll-bonus<2) {social_prfmsg(379);found++;} }
+ if((*(int *)((social_current_room)+(192)))==-2) { int roll=social_roll_dice(6,1); if(roll-bonus<2) {social_prfmsg(380);found++;} }
+ if((*(int *)((social_current_room)+(196)))==-2) { int roll=social_roll_dice(6,1); if(roll-bonus<2) {social_prfmsg(381);found++;} }
+ if((*(int *)((social_current_room)+(200)))==-2) { int roll=social_roll_dice(6,1); if(roll-bonus<2) {social_prfmsg(382);found++;} }
+ if(!found)social_prfmsg(376);
  social_outprf(*social_usrnum);return 0;
 }
 /*
@@ -851,20 +851,20 @@ int command_statistics(void)
  else social_strcpy(equipped,social_item_catalog[social_current_player_2->items[social_current_player_2->weapon]].name);
  if(social_current_player_2->armor<0)social_strcpy(selected,social_text_clothes);
  else social_strcpy(selected,social_item_catalog[social_current_player_2->items[social_current_player_2->armor]].name);
- social_prfmsg(0x19e,social_describe_player_race(),social_current_player_2->class_name,social_current_player_2->home);
- social_prfmsg(0x1a0,social_current_player_2->strength,social_current_player_2->intelligence,social_current_player_2->wisdom,social_current_player_2->dexterity,social_current_player_2->charisma,social_current_player_2->constitution);
- social_prfmsg(0x19d,social_current_player_2->hits,social_current_player_2->max_hits);
- social_prfmsg(0x1a1,social_spr(social_text_ld_2,social_current_player_2->experience));
- social_prfmsg(0x19f,social_current_player_2->god);
- social_prfmsg(0x1a2,social_l2as(social_current_player_2->gold));
- social_prfmsg(0x1a3,selected);social_prfmsg(0x1a4,equipped);
+ social_prfmsg(414,social_describe_player_race(),social_current_player_2->class_name,social_current_player_2->home);
+ social_prfmsg(416,social_current_player_2->strength,social_current_player_2->intelligence,social_current_player_2->wisdom,social_current_player_2->dexterity,social_current_player_2->charisma,social_current_player_2->constitution);
+ social_prfmsg(413,social_current_player_2->hits,social_current_player_2->max_hits);
+ social_prfmsg(417,social_spr(social_text_ld_2,social_current_player_2->experience));
+ social_prfmsg(415,social_current_player_2->god);
+ social_prfmsg(418,social_l2as(social_current_player_2->gold));
+ social_prfmsg(419,selected);social_prfmsg(420,equipped);
  if(social_current_player_2->alignment>0 && social_current_player_2->alignment<20)social_prfmsg(0x1a5,social_text_lawful_2);
  else if(social_current_player_2->alignment>19 && social_current_player_2->alignment<40)social_prfmsg(0x1a5,social_text_lawful_3);
  else if(social_current_player_2->alignment>39 && social_current_player_2->alignment<60)social_prfmsg(0x1a5,social_text_neutral);
  else if(social_current_player_2->alignment>59 && social_current_player_2->alignment<80)social_prfmsg(0x1a5,social_text_chaotic_neutral_2);
- else social_prfmsg(0x1a5,social_text_chaotic_2);
- social_prfmsg(0x1a6,social_current_player_2->level);social_outprf(*social_usrnum);
- social_prfmsg(0x1b0,social_current_player_2->name,social_current_player_2->pronoun);social_broadcast_room_message(social_current_player_2);return 0;
+ else social_prfmsg(421,social_text_chaotic_2);
+ social_prfmsg(422,social_current_player_2->level);social_outprf(*social_usrnum);
+ social_prfmsg(432,social_current_player_2->name,social_current_player_2->pronoun);social_broadcast_room_message(social_current_player_2);return 0;
 }
 /*
  * Command toss.
@@ -875,14 +875,14 @@ int command_statistics(void)
 int command_toss(void)
 {
  int i,index;
- if(social_current_player_2->item_count<1) {social_prfmsg(0x78);social_outprf(*social_usrnum);}
+ if(social_current_player_2->item_count<1) {social_prfmsg(120);social_outprf(*social_usrnum);}
  else if(*social_margc>1) {
   index=social_find_inventory_item(social_margv[1]);
-  if(index==-1) {social_prfmsg(0x78);social_outprf(*social_usrnum);}
-  else if(social_sameto(social_margv[1],social_item_catalog[social_current_player_2->items[social_current_player_2->armor]].name)) {social_prfmsg(0xae);social_outprf(*social_usrnum);}
-  else if(social_sameto(social_margv[1],social_item_catalog[social_current_player_2->items[social_current_player_2->weapon]].name)) {social_prfmsg(0x83);social_outprf(*social_usrnum);}
+  if(index==-1) {social_prfmsg(120);social_outprf(*social_usrnum);}
+  else if(social_sameto(social_margv[1],social_item_catalog[social_current_player_2->items[social_current_player_2->armor]].name)) {social_prfmsg(174);social_outprf(*social_usrnum);}
+  else if(social_sameto(social_margv[1],social_item_catalog[social_current_player_2->items[social_current_player_2->weapon]].name)) {social_prfmsg(131);social_outprf(*social_usrnum);}
   else {
-   social_prfmsg(0x15c,social_item_catalog[social_current_player_2->items[index]].name);social_outprf(*social_usrnum);
+   social_prfmsg(348,social_item_catalog[social_current_player_2->items[index]].name);social_outprf(*social_usrnum);
    if(index<social_current_player_2->weapon)social_current_player_2->weapon--;
    if(index<social_current_player_2->armor)social_current_player_2->armor--;
    social_current_player_2->item_count--;
@@ -900,17 +900,17 @@ int command_toss(void)
 int command_follow(void)
 {
  char *base=commands_text_suicide;
- if(commands_sameas((char *)commands_current_player+0x16a,base+0x4e)) {
-  if(commands_sameas(commands_margv[1],base+0x55)) commands_strcpy((char *)commands_current_player+0x16a,base+0x5e);
-  else if(commands_sameas(commands_margv[1],base+0x67)) commands_strcpy((char *)commands_current_player+0x16a,base+0x6e);
-  else if(commands_sameas(commands_margv[1],base+0x75)) commands_strcpy((char *)commands_current_player+0x16a,base+0x7d);
-  else if(commands_sameas(commands_margv[1],base+0x85)) commands_strcpy((char *)commands_current_player+0x16a,base+0x91);
-  else { commands_prfmsg(0x1b3); commands_outprf(*commands_usrnum); return 0; }
+ if(commands_sameas((char *)commands_current_player+362,base+78)) {
+  if(commands_sameas(commands_margv[1],base+85)) commands_strcpy((char *)commands_current_player+362,base+94);
+  else if(commands_sameas(commands_margv[1],base+103)) commands_strcpy((char *)commands_current_player+362,base+110);
+  else if(commands_sameas(commands_margv[1],base+117)) commands_strcpy((char *)commands_current_player+362,base+125);
+  else if(commands_sameas(commands_margv[1],base+133)) commands_strcpy((char *)commands_current_player+362,base+145);
+  else { commands_prfmsg(435); commands_outprf(*commands_usrnum); return 0; }
   (void)base;
-  commands_prfmsg(0x1b1,(char *)commands_current_player+0x16a);
+  commands_prfmsg(433,(char *)commands_current_player+362);
   commands_outprf(*commands_usrnum); return 0;
  }
- commands_prfmsg(0x1b2); commands_outprf(*commands_usrnum); return 0;
+ commands_prfmsg(434); commands_outprf(*commands_usrnum); return 0;
 }
 #pragma option -k
 /*
@@ -927,13 +927,13 @@ int command_rest(void)
  register commands_room **room;
  (void)i;
  room=&commands_current_room;
- if((*(int *)((char *)(commands_current_player)+(0x198)))>0) {
-  commands_prfmsg(0x279); commands_outprf(*commands_usrnum); return 0;
+ if((*(int *)((char *)(commands_current_player)+(408)))>0) {
+  commands_prfmsg(633); commands_outprf(*commands_usrnum); return 0;
  }
  roll=commands_roll_dice(5,1);
  if(commands_sameas((char *)*room+0xb0,commands_text_d_4) ||
     commands_sameas((char *)*room+0xb0,commands_text_f_3) ||
-    commands_sameas((char *)*room+0xb0,commands_text_g_4)) {
+    commands_sameas((char *)*room+176,commands_text_g_4)) {
   const int combat_chance=commands_roll_dice(2,1);
   if((*room)->monster_count>0 && combat_chance==1) {
    roll=commands_roll_dice(3,1);
@@ -951,27 +951,27 @@ int command_rest(void)
     damage=commands_roll_dice(roll,1);
     commands_strcpy(attack,commands_monster_catalog[(*room)->monsters[i]].attack);
    }
-   if((*(int *)((char *)(commands_current_player)+(0x100)))==-1) roll=9;
-   else roll=commands_item_catalog[*(int *)((char *)commands_current_player+0x90+(*(int *)((char *)(commands_current_player)+(0x100)))*4)].damage;
+   if((*(int *)((char *)(commands_current_player)+(256)))==-1) roll=9;
+   else roll=commands_item_catalog[*(int *)((char *)commands_current_player+144+(*(int *)((char *)(commands_current_player)+(256)))*4)].damage;
    defense=commands_calculate_attack_threshold(1,roll);
    roll=commands_roll_dice(20,1);
    if(roll<defense) {
-    commands_prfmsg(0xb2,commands_monster_catalog[(*room)->monsters[i]].name);
+    commands_prfmsg(178,commands_monster_catalog[(*room)->monsters[i]].name);
     commands_outprf(*commands_usrnum); roll=0;
    } else {
-    if(commands_strlen(attack)>0) commands_prfmsg(0x98,commands_monster_catalog[(*room)->monsters[i]].name,attack,damage);
-    else commands_prfmsg(0xa7,commands_monster_catalog[(*room)->monsters[i]].name,damage);
+    if(commands_strlen(attack)>0) commands_prfmsg(152,commands_monster_catalog[(*room)->monsters[i]].name,attack,damage);
+    else commands_prfmsg(167,commands_monster_catalog[(*room)->monsters[i]].name,damage);
     commands_outprf(*commands_usrnum);
-    if(commands_strlen(attack)>0) commands_prfmsg(0xa3,commands_monster_catalog[(*room)->monsters[i]].name,(char *)commands_current_player+0x1e,attack);
-    else commands_prfmsg(0xa4,commands_monster_catalog[(*room)->monsters[i]].name,(char *)commands_current_player+0x1e);
+    if(commands_strlen(attack)>0) commands_prfmsg(163,commands_monster_catalog[(*room)->monsters[i]].name,(char *)commands_current_player+30,attack);
+    else commands_prfmsg(164,commands_monster_catalog[(*room)->monsters[i]].name,(char *)commands_current_player+30);
     commands_broadcast_room_message(commands_current_player);
     roll=commands_damage_player_record(damage,commands_current_player);
    }
    (void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;(void)roll;
    if(roll==1) {
-    commands_prfmsg(0x99,commands_monster_catalog[(*room)->monsters[i]].name);
-    commands_prfmsg(0x1e); commands_outprf(*commands_usrnum);
-    commands_prfmsg(0xa1,(char *)commands_current_player+0x1e,commands_monster_catalog[(*room)->monsters[i]].name,(char *)commands_current_player+0x1e);
+    commands_prfmsg(153,commands_monster_catalog[(*room)->monsters[i]].name);
+    commands_prfmsg(30); commands_outprf(*commands_usrnum);
+    commands_prfmsg(161,(char *)commands_current_player+30,commands_monster_catalog[(*room)->monsters[i]].name,(char *)commands_current_player+30);
     commands_broadcast_room_message(commands_current_player); (*commands_usrptr)[7]=5; return 0;
    }
   } else {
@@ -983,18 +983,18 @@ int command_rest(void)
     ++(*room)->monster_count;
     commands_dfaSetBlk(commands_room_file);
     commands_dfaGetLock(0,*room,0,5,0);
-    commands_dfaUpdateV(*room,0x494);
+    commands_dfaUpdateV(*room,1172);
     commands_dfaSetBlk(commands_player_file);
-    commands_prfmsg(0xe2,commands_monster_catalog[roll].name); commands_outprf(*commands_usrnum);
-    commands_prfmsg(0xe2,commands_monster_catalog[roll].name); commands_broadcast_room_message(commands_current_player);
+    commands_prfmsg(226,commands_monster_catalog[roll].name); commands_outprf(*commands_usrnum);
+    commands_prfmsg(226,commands_monster_catalog[roll].name); commands_broadcast_room_message(commands_current_player);
    }
   }
  }
- if((*(int *)((char *)(commands_current_player)+(0x84)))==0) (*(int *)((char *)(commands_current_player)+(0x198)))=1;
- else if((*(int *)((char *)(commands_current_player)+(0x84)))<7) (*(int *)((char *)(commands_current_player)+(0x198)))=(*(int *)((char *)(commands_current_player)+(0x84)));
- else (*(int *)((char *)(commands_current_player)+(0x198)))=6;
- commands_prfmsg(0xd3); commands_outprf(*commands_usrnum);
- commands_prfmsg(0xd4,(char *)commands_current_player+0x1e); commands_broadcast_room_message(commands_current_player);
+ if((*(int *)((char *)(commands_current_player)+(132)))==0) (*(int *)((char *)(commands_current_player)+(408)))=1;
+ else if((*(int *)((char *)(commands_current_player)+(132)))<7) (*(int *)((char *)(commands_current_player)+(408)))=(*(int *)((char *)(commands_current_player)+(132)));
+ else (*(int *)((char *)(commands_current_player)+(408)))=6;
+ commands_prfmsg(211); commands_outprf(*commands_usrnum);
+ commands_prfmsg(212,(char *)commands_current_player+30); commands_broadcast_room_message(commands_current_player);
  /* Keep the loop index live through the output boundary for BC5 allocation. */
  (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i;
  commands_heal_player(1); return 0;
@@ -1014,15 +1014,15 @@ int command_who(void)
  (void)i;
  player=&commands_target_player;
  text=commands_online_player_marker;
- commands_prfmsg(0x14b);
+ commands_prfmsg(331);
  for(i=0;i<*commands_nterms;++i) {
   *commands_usaptr=commands_uacoff(i);
   *commands_usrptr=commands_usroff(i);
-  *player=(commands_player_record *)(commands_players+i*0x1a8);
+  *player=(commands_player_record *)(commands_players+i*424);
   if((*commands_usrptr)[6]==commands_module_state) {
-   if((*(int *)((char *)(*player)+(0x148)))==0) commands_strcpy(text,commands_text_elf_3);
-   else if((*(int *)((char *)(*player)+(0x148)))==1) commands_strcpy(text,commands_text_dwarf_3);
-   else if((*(int *)((char *)(*player)+(0x148)))==2) commands_strcpy(text,commands_text_human_3);
+   if((*(int *)((char *)(*player)+(328)))==0) commands_strcpy(text,commands_text_elf_3);
+   else if((*(int *)((char *)(*player)+(328)))==1) commands_strcpy(text,commands_text_dwarf_3);
+   else if((*(int *)((char *)(*player)+(328)))==2) commands_strcpy(text,commands_text_human_3);
    else commands_strcpy(text,commands_text_halflin);
    if((*(int *)((char *)(*player)+(0x84)))<10) commands_prfmsg(0x14c,(*(int *)((char *)(*player)+(0x84))),(char *)*player+0x1e,text,(char *)*player+0x110);
    else commands_prfmsg(0x14d,(*(int *)((char *)(*player)+(0x84))),(char *)*player+0x1e,text,(char *)*player+0x110);
@@ -1030,7 +1030,7 @@ int command_who(void)
  }
  /* Keep the loop index live through the output boundary for BC5 allocation. */
  (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i; (void)i;
- commands_prfmsg(0x14e);
+ commands_prfmsg(334);
  commands_outprf(*commands_usrnum);
  *commands_usaptr=commands_uacoff(*commands_usrnum);
  *commands_usrptr=commands_usroff(*commands_usrnum);
@@ -1044,9 +1044,9 @@ int command_who(void)
  */
 int command_gold(void)
 {
- commands_prfmsg(0x1b8, *(int *)((char *)commands_current_player+0x8c));
+ commands_prfmsg(440, *(int *)((char *)commands_current_player+140));
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x1b9,(char *)commands_current_player+0x1e,(char *)commands_current_player+0xf8);
+ commands_prfmsg(441,(char *)commands_current_player+30,(char *)commands_current_player+248);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1058,9 +1058,9 @@ int command_gold(void)
  */
 int command_hum(void)
 {
- commands_prfmsg(0x1eb);
+ commands_prfmsg(491);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x1ea,(char *)commands_current_player+0x1e);
+ commands_prfmsg(490,(char *)commands_current_player+30);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1072,9 +1072,9 @@ int command_hum(void)
  */
 int command_grin(void)
 {
- commands_prfmsg(0x1ef);
+ commands_prfmsg(495);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x1ee,(char *)commands_current_player+0x1e,(char *)commands_current_player+0xf8);
+ commands_prfmsg(494,(char *)commands_current_player+30,(char *)commands_current_player+248);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1086,9 +1086,9 @@ int command_grin(void)
  */
 int command_smile(void)
 {
- commands_prfmsg(0x1ed);
+ commands_prfmsg(493);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x1ec,(char *)commands_current_player+0x1e);
+ commands_prfmsg(492,(char *)commands_current_player+30);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1100,9 +1100,9 @@ int command_smile(void)
  */
 int command_applaud(void)
 {
- commands_prfmsg(0x1f1);
+ commands_prfmsg(497);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x1f0,(char *)commands_current_player+0x1e,(char *)commands_current_player+0xf8);
+ commands_prfmsg(496,(char *)commands_current_player+30,(char *)commands_current_player+248);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1114,9 +1114,9 @@ int command_applaud(void)
  */
 int command_bow(void)
 {
- commands_prfmsg(0x1f7);
+ commands_prfmsg(503);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x1f6,(char *)commands_current_player+0x1e);
+ commands_prfmsg(502,(char *)commands_current_player+30);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1128,9 +1128,9 @@ int command_bow(void)
  */
 int command_cry(void)
 {
- commands_prfmsg(0x1f3);
+ commands_prfmsg(499);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x1f2,(char *)commands_current_player+0x1e);
+ commands_prfmsg(498,(char *)commands_current_player+30);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1142,9 +1142,9 @@ int command_cry(void)
  */
 int command_giggle(void)
 {
- commands_prfmsg(0x1f5);
+ commands_prfmsg(501);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x1f4,(char *)commands_current_player+0x1e);
+ commands_prfmsg(500,(char *)commands_current_player+30);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1156,9 +1156,9 @@ int command_giggle(void)
  */
 int command_hiss(void)
 {
- commands_prfmsg(0x1f9);
+ commands_prfmsg(505);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x1f8,(char *)commands_current_player+0x1e);
+ commands_prfmsg(504,(char *)commands_current_player+30);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1170,9 +1170,9 @@ int command_hiss(void)
  */
 int command_belch(void)
 {
- commands_prfmsg(0x1fb);
+ commands_prfmsg(507);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x1fa,(char *)commands_current_player+0x1e);
+ commands_prfmsg(506,(char *)commands_current_player+30);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1184,9 +1184,9 @@ int command_belch(void)
  */
 int command_jump(void)
 {
- commands_prfmsg(0x1fd);
+ commands_prfmsg(509);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x1fc,(char *)commands_current_player+0x1e);
+ commands_prfmsg(508,(char *)commands_current_player+30);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1198,9 +1198,9 @@ int command_jump(void)
  */
 int command_laugh(void)
 {
- commands_prfmsg(0x1ff);
+ commands_prfmsg(511);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x1fe,(char *)commands_current_player+0x1e);
+ commands_prfmsg(510,(char *)commands_current_player+30);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1212,9 +1212,9 @@ int command_laugh(void)
  */
 int command_shrug(void)
 {
- commands_prfmsg(0x201);
+ commands_prfmsg(513);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x200,(char *)commands_current_player+0x1e,(char *)commands_current_player+0xf8);
+ commands_prfmsg(512,(char *)commands_current_player+30,(char *)commands_current_player+248);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1226,9 +1226,9 @@ int command_shrug(void)
  */
 int command_lie(void)
 {
- commands_prfmsg(0x203);
+ commands_prfmsg(515);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x202,(char *)commands_current_player+0x1e);
+ commands_prfmsg(514,(char *)commands_current_player+30);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1240,9 +1240,9 @@ int command_lie(void)
  */
 int command_choke(void)
 {
- commands_prfmsg(0x205);
+ commands_prfmsg(517);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x204,(char *)commands_current_player+0x1e);
+ commands_prfmsg(516,(char *)commands_current_player+30);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1254,9 +1254,9 @@ int command_choke(void)
  */
 int command_sit(void)
 {
- commands_prfmsg(0x207);
+ commands_prfmsg(519);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x206,(char *)commands_current_player+0x1e);
+ commands_prfmsg(518,(char *)commands_current_player+30);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1268,9 +1268,9 @@ int command_sit(void)
  */
 int command_grovel(void)
 {
- commands_prfmsg(0x209);
+ commands_prfmsg(521);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x208,(char *)commands_current_player+0x1e,(char *)commands_current_player+0xf8);
+ commands_prfmsg(520,(char *)commands_current_player+30,(char *)commands_current_player+248);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1282,9 +1282,9 @@ int command_grovel(void)
  */
 int command_sneer(void)
 {
- commands_prfmsg(0x20b);
+ commands_prfmsg(523);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x20a,(char *)commands_current_player+0x1e);
+ commands_prfmsg(522,(char *)commands_current_player+30);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1296,9 +1296,9 @@ int command_sneer(void)
  */
 int command_cackle(void)
 {
- commands_prfmsg(0x20d);
+ commands_prfmsg(525);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x20c,(char *)commands_current_player+0x1e);
+ commands_prfmsg(524,(char *)commands_current_player+30);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1310,9 +1310,9 @@ int command_cackle(void)
  */
 int command_blush(void)
 {
- commands_prfmsg(0x20f);
+ commands_prfmsg(527);
  commands_outprf(*commands_usrnum);
- commands_prfmsg(0x20e,(char *)commands_current_player+0x1e);
+ commands_prfmsg(526,(char *)commands_current_player+30);
  commands_broadcast_room_message(commands_current_player);
  return 0;
 }
@@ -1324,9 +1324,9 @@ int command_blush(void)
  */
 int __cdecl command_gasp(void)
 {
-    emotes_prfmsg(0x211);
+    emotes_prfmsg(529);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x210, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(528, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1338,9 +1338,9 @@ int __cdecl command_gasp(void)
  */
 int __cdecl command_cower(void)
 {
-    emotes_prfmsg(0x213);
+    emotes_prfmsg(531);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x212, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(530, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1352,9 +1352,9 @@ int __cdecl command_cower(void)
  */
 int __cdecl command_smirk(void)
 {
-    emotes_prfmsg(0x215);
+    emotes_prfmsg(533);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x214, (char *)emotes_current_player + 0x1e, (char *)emotes_current_player + 0xf8);
+    emotes_prfmsg(532, (char *)emotes_current_player + 30, (char *)emotes_current_player + 248);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1366,9 +1366,9 @@ int __cdecl command_smirk(void)
  */
 int __cdecl command_chivalry(void)
 {
-    emotes_prfmsg(0x217);
+    emotes_prfmsg(535);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x216, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(534, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1380,9 +1380,9 @@ int __cdecl command_chivalry(void)
  */
 int __cdecl command_boo(void)
 {
-    emotes_prfmsg(0x219);
+    emotes_prfmsg(537);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x218, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(536, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1394,9 +1394,9 @@ int __cdecl command_boo(void)
  */
 int __cdecl command_frown(void)
 {
-    emotes_prfmsg(0x21b);
+    emotes_prfmsg(539);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x21a, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(538, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1408,9 +1408,9 @@ int __cdecl command_frown(void)
  */
 int __cdecl command_growl(void)
 {
-    emotes_prfmsg(0x21d);
+    emotes_prfmsg(541);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x21c, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(540, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1422,9 +1422,9 @@ int __cdecl command_growl(void)
  */
 int __cdecl command_grunt(void)
 {
-    emotes_prfmsg(0x21f);
+    emotes_prfmsg(543);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x21e, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(542, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1436,9 +1436,9 @@ int __cdecl command_grunt(void)
  */
 int __cdecl command_dance(void)
 {
-    emotes_prfmsg(0x221);
+    emotes_prfmsg(545);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x220, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(544, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1450,9 +1450,9 @@ int __cdecl command_dance(void)
  */
 int __cdecl command_sigh(void)
 {
-    emotes_prfmsg(0x223);
+    emotes_prfmsg(547);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x222, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(546, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1464,9 +1464,9 @@ int __cdecl command_sigh(void)
  */
 int __cdecl command_sing(void)
 {
-    emotes_prfmsg(0x225);
+    emotes_prfmsg(549);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x224, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(548, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1478,9 +1478,9 @@ int __cdecl command_sing(void)
  */
 int __cdecl command_sneeze(void)
 {
-    emotes_prfmsg(0x227);
+    emotes_prfmsg(551);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x226, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(550, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1492,9 +1492,9 @@ int __cdecl command_sneeze(void)
  */
 int __cdecl command_fuss(void)
 {
-    emotes_prfmsg(0x229);
+    emotes_prfmsg(553);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x228, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(552, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1506,9 +1506,9 @@ int __cdecl command_fuss(void)
  */
 int __cdecl command_smoke(void)
 {
-    emotes_prfmsg(0x22b);
+    emotes_prfmsg(555);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x22a, (char *)emotes_current_player + 0x1e, (char *)emotes_current_player + 0xf8);
+    emotes_prfmsg(554, (char *)emotes_current_player + 30, (char *)emotes_current_player + 248);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1520,9 +1520,9 @@ int __cdecl command_smoke(void)
  */
 int __cdecl command_spit(void)
 {
-    emotes_prfmsg(0x22d);
+    emotes_prfmsg(557);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x22c, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(556, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1534,9 +1534,9 @@ int __cdecl command_spit(void)
  */
 int __cdecl command_snicker(void)
 {
-    emotes_prfmsg(0x22f);
+    emotes_prfmsg(559);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x22e, (char *)emotes_current_player + 0x1e, (char *)emotes_current_player + 0xf8);
+    emotes_prfmsg(558, (char *)emotes_current_player + 30, (char *)emotes_current_player + 248);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1548,9 +1548,9 @@ int __cdecl command_snicker(void)
  */
 int __cdecl command_groan(void)
 {
-    emotes_prfmsg(0x231);
+    emotes_prfmsg(561);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x230, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(560, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1562,9 +1562,9 @@ int __cdecl command_groan(void)
  */
 int __cdecl command_fart(void)
 {
-    emotes_prfmsg(0x233);
+    emotes_prfmsg(563);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x232, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(562, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1576,9 +1576,9 @@ int __cdecl command_fart(void)
  */
 int __cdecl command_yawn(void)
 {
-    emotes_prfmsg(0x235);
+    emotes_prfmsg(565);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x234, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(564, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1590,9 +1590,9 @@ int __cdecl command_yawn(void)
  */
 int __cdecl command_redeyes(void)
 {
-    emotes_prfmsg(0x237);
+    emotes_prfmsg(567);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x236, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(566, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1604,9 +1604,9 @@ int __cdecl command_redeyes(void)
  */
 int __cdecl command_nod(void)
 {
-    emotes_prfmsg(0x239);
+    emotes_prfmsg(569);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x238, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(568, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1618,9 +1618,9 @@ int __cdecl command_nod(void)
  */
 int __cdecl command_bet(void)
 {
-    emotes_prfmsg(0x23b);
+    emotes_prfmsg(571);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x23a, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(570, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1632,9 +1632,9 @@ int __cdecl command_bet(void)
  */
 int __cdecl command_trade(void)
 {
-    emotes_prfmsg(0x23d);
+    emotes_prfmsg(573);
     emotes_outprf(*emotes_usrnum);
-    emotes_prfmsg(0x23c, (char *)emotes_current_player + 0x1e);
+    emotes_prfmsg(572, (char *)emotes_current_player + 30);
     emotes_broadcast_room_message(emotes_current_player);
     return 0;
 }
@@ -1646,9 +1646,9 @@ int __cdecl command_trade(void)
  */
 int command_commune(void)
 {
-    magic_prfmsg(0x23f);
+    magic_prfmsg(575);
     magic_outprf(*magic_usrnum);
-    magic_prfmsg(0x23e, magic_player->name);
+    magic_prfmsg(574, magic_player->name);
     magic_broadcast_room_message(magic_player);
     return 0;
 }
@@ -1660,9 +1660,9 @@ int command_commune(void)
  */
 int command_unhandled_action(void)
 {
-    magic_prfmsg(0x241);
+    magic_prfmsg(577);
     magic_outprf(*magic_usrnum);
-    magic_prfmsg(0x240, magic_player->name);
+    magic_prfmsg(576, magic_player->name);
     magic_broadcast_room_message(magic_player);
     return 0;
 }
@@ -1674,9 +1674,9 @@ int command_unhandled_action(void)
  */
 int command_barf(void)
 {
-    magic_prfmsg(0x243);
+    magic_prfmsg(579);
     magic_outprf(*magic_usrnum);
-    magic_prfmsg(0x242, magic_player->name);
+    magic_prfmsg(578, magic_player->name);
     magic_broadcast_room_message(magic_player);
     return 0;
 }
@@ -1688,9 +1688,9 @@ int command_barf(void)
  */
 int command_stomp(void)
 {
-    magic_prfmsg(0x245);
+    magic_prfmsg(581);
     magic_outprf(*magic_usrnum);
-    magic_prfmsg(0x244, magic_player->name);
+    magic_prfmsg(580, magic_player->name);
     magic_broadcast_room_message(magic_player);
     return 0;
 }
@@ -1702,9 +1702,9 @@ int command_stomp(void)
  */
 int command_cough(void)
 {
-    magic_prfmsg(0x247);
+    magic_prfmsg(583);
     magic_outprf(*magic_usrnum);
-    magic_prfmsg(0x246, magic_player->name);
+    magic_prfmsg(582, magic_player->name);
     magic_broadcast_room_message(magic_player);
     return 0;
 }
@@ -1716,9 +1716,9 @@ int command_cough(void)
  */
 int command_chuckle(void)
 {
-    magic_prfmsg(0x249);
+    magic_prfmsg(585);
     magic_outprf(*magic_usrnum);
-    magic_prfmsg(0x248, magic_player->name, ((char *)magic_player+0xf8));
+    magic_prfmsg(584, magic_player->name, ((char *)magic_player+248));
     magic_broadcast_room_message(magic_player);
     return 0;
 }
@@ -1730,9 +1730,9 @@ int command_chuckle(void)
  */
 int command_whistle(void)
 {
-    magic_prfmsg(0x24b);
+    magic_prfmsg(587);
     magic_outprf(*magic_usrnum);
-    magic_prfmsg(0x24a, magic_player->name);
+    magic_prfmsg(586, magic_player->name);
     magic_broadcast_room_message(magic_player);
     return 0;
 }
@@ -1744,9 +1744,9 @@ int command_whistle(void)
  */
 int command_blink(void)
 {
-    magic_prfmsg(0x24d);
+    magic_prfmsg(589);
     magic_outprf(*magic_usrnum);
-    magic_prfmsg(0x24c, magic_player->name, ((char *)magic_player+0xf8));
+    magic_prfmsg(588, magic_player->name, ((char *)magic_player+248));
     magic_broadcast_room_message(magic_player);
     return 0;
 }
@@ -1758,9 +1758,9 @@ int command_blink(void)
  */
 int command_snore(void)
 {
-    magic_prfmsg(0x24f);
+    magic_prfmsg(591);
     magic_outprf(*magic_usrnum);
-    magic_prfmsg(0x24e, magic_player->name);
+    magic_prfmsg(590, magic_player->name);
     magic_broadcast_room_message(magic_player);
     return 0;
 }
@@ -1773,35 +1773,35 @@ int command_snore(void)
 int command_help(void)
 {
  if (*magic_margc<2) {
-  if (magic_hasmkey(3)) magic_prfmsg(0xba); else magic_prfmsg(0xb9);
+  if (magic_hasmkey(3)) magic_prfmsg(186); else magic_prfmsg(185);
  }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0xba)) { magic_prfmsg(0xbc); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0xc1)) { magic_prfmsg(0xc5); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0xc6)) { magic_prfmsg(0xd0); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0xcd)) { magic_prfmsg(0xc7); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0xd5)) { magic_prfmsg(0xc8); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0xdc)) { magic_prfmsg(0xbd); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0xe5)) { magic_prfmsg(0xc4); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0xeb)) { magic_prfmsg(0xcd); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+186)) { magic_prfmsg(188); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+193)) { magic_prfmsg(197); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+198)) { magic_prfmsg(208); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+205)) { magic_prfmsg(199); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+213)) { magic_prfmsg(200); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+220)) { magic_prfmsg(189); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+229)) { magic_prfmsg(196); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+235)) { magic_prfmsg(205); }
  else if (magic_sameas(magic_margv[1],magic_text_suicide+0xf1) && magic_hasmkey(3)) { magic_prfmsg(0xbb); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0xf8)) { magic_prfmsg(0xc1); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+248)) { magic_prfmsg(193); }
  else if (magic_sameas(magic_margv[1],magic_text_suicide+0xfd)) { magic_prfmsg(0x19a); magic_prfmsg(0x1c); (*(magic_I32 *)((magic_U8 *)(*magic_usrptr)+(0x1c)))=100; }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0x105)) { magic_prfmsg(0xbe); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0x10a)) { magic_prfmsg(0xcf); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0x10f)) { magic_prfmsg(0xc6); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0x117)) { magic_prfmsg(0xd2); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0x11c)) { magic_prfmsg(0xca); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0x125)) { magic_prfmsg(0xbf); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0x12c)) { magic_prfmsg(0xcc); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0x133)) { magic_prfmsg(0xc3); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0x139)) { magic_prfmsg(0xc0); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0x140)) { magic_prfmsg(0xce); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0x149)) { magic_prfmsg(0xc9); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0x14f)) { magic_prfmsg(0xd1); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0x158)) { magic_prfmsg(0xcb); }
- else if (magic_sameas(magic_margv[1],magic_text_suicide+0x160)) { magic_prfmsg(0xc2); }
- else if (magic_hasmkey(3)) magic_prfmsg(0xba);
- else magic_prfmsg(0xb9);
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+261)) { magic_prfmsg(190); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+266)) { magic_prfmsg(207); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+271)) { magic_prfmsg(198); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+279)) { magic_prfmsg(210); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+284)) { magic_prfmsg(202); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+293)) { magic_prfmsg(191); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+300)) { magic_prfmsg(204); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+307)) { magic_prfmsg(195); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+313)) { magic_prfmsg(192); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+320)) { magic_prfmsg(206); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+329)) { magic_prfmsg(201); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+335)) { magic_prfmsg(209); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+344)) { magic_prfmsg(203); }
+ else if (magic_sameas(magic_margv[1],magic_text_suicide+352)) { magic_prfmsg(194); }
+ else if (magic_hasmkey(3)) magic_prfmsg(186);
+ else magic_prfmsg(185);
  magic_outprf(*magic_usrnum);
  return 0;
 }
@@ -1814,15 +1814,15 @@ int command_help(void)
 int command_hide(void)
 {
  if (((magic_player_view *)magic_current_player)->class_id==2 || ((magic_player_view *)magic_current_player)->class_id==6) {
-  if (((magic_player_view *)magic_current_player)->invisible>0) { magic_prfmsg(0x255); magic_outprf(*magic_usrnum); }
+  if (((magic_player_view *)magic_current_player)->invisible>0) { magic_prfmsg(597); magic_outprf(*magic_usrnum); }
   else {
-   magic_prfmsg(0x256); magic_outprf(*magic_usrnum);
-   magic_prfmsg(0x257,((magic_player_view *)magic_current_player)->name); magic_broadcast_room_message(((magic_player_view *)magic_current_player));
+   magic_prfmsg(598); magic_outprf(*magic_usrnum);
+   magic_prfmsg(599,((magic_player_view *)magic_current_player)->name); magic_broadcast_room_message(((magic_player_view *)magic_current_player));
    ((magic_player_view *)magic_current_player)->invisible=24;
    magic_strcpy(((magic_player_view *)magic_current_player)->name,magic_text_a_shadowy_presence);
-   magic_strcpy((char *)((magic_player_view *)magic_current_player)+0xf8,magic_text_its);
+   magic_strcpy((char *)((magic_player_view *)magic_current_player)+248,magic_text_its);
   }
- } else { magic_prfmsg(0x258); magic_outprf(*magic_usrnum); }
+ } else { magic_prfmsg(600); magic_outprf(*magic_usrnum); }
  return 0;
 }
 /*
@@ -1833,8 +1833,8 @@ int command_hide(void)
  */
 int command_unhide(void)
 {
- if (((magic_player_view *)magic_current_player)->invisible>0) { ((magic_player_view *)magic_current_player)->invisible=1; magic_prfmsg(0x25a); }
- else magic_prfmsg(0x259);
+ if (((magic_player_view *)magic_current_player)->invisible>0) { ((magic_player_view *)magic_current_player)->invisible=1; magic_prfmsg(602); }
+ else magic_prfmsg(601);
  magic_outprf(*magic_usrnum);
  return 0;
 }
@@ -1848,34 +1848,34 @@ int command_take(void)
 {
  char name[32]; int i,j; int n,v; magic_player_view *d;
  if (((magic_player_view *)magic_current_player)->item_count>=6) {
-  magic_prfmsg(0x88); magic_outprf(*magic_usrnum);
+  magic_prfmsg(136); magic_outprf(*magic_usrnum);
  } else if (*magic_margc==2) {
   i=magic_find_room_item(magic_margv[1]);
-  if (i<0) { magic_prfmsg(0x87); magic_outprf(*magic_usrnum); }
+  if (i<0) { magic_prfmsg(135); magic_outprf(*magic_usrnum); }
   else {
-   magic_strcpy(name,(char *)magic_item_catalog+(*(magic_I32 *)((magic_U8 *)(magic_current_room)+(0x80+i*4)))*88);
+   magic_strcpy(name,(char *)magic_item_catalog+(*(magic_I32 *)((magic_U8 *)(magic_current_room)+(128+i*4)))*88);
    magic_take_room_item(i); magic_remove_room_item(i);
-   magic_prfmsg(0x91,((magic_player_view *)magic_current_player)->name,name); magic_broadcast_room_message(((magic_player_view *)magic_current_player));
-   magic_prfmsg(0x90); magic_outprf(*magic_usrnum);
+   magic_prfmsg(145,((magic_player_view *)magic_current_player)->name,name); magic_broadcast_room_message(((magic_player_view *)magic_current_player));
+   magic_prfmsg(144); magic_outprf(*magic_usrnum);
   }
  } else if (*magic_margc==4 && ((magic_player_view *)magic_current_player)->class_id==2) {
   if (magic_sameas(magic_margv[2],magic_text_from)) {
    if (magic_find_visible_room_player(magic_margv[3])) {
-    if (((magic_player_view *)magic_target_player)->theft_guard>0) { magic_prfmsg(0x266,((magic_player_view *)magic_current_player)->name); magic_outprf(*magic_usrnum); return 0; }
+    if (((magic_player_view *)magic_target_player)->theft_guard>0) { magic_prfmsg(614,((magic_player_view *)magic_current_player)->name); magic_outprf(*magic_usrnum); return 0; }
     i=find_other_player_item(magic_margv[1]);
-    if (i==((magic_player_view *)magic_target_player)->weapon) { magic_prfmsg(0x27a); magic_outprf(*magic_usrnum); return 0; }
-    if (i==((magic_player_view *)magic_target_player)->armor) { magic_prfmsg(0x27b); magic_outprf(*magic_usrnum); return 0; }
+    if (i==((magic_player_view *)magic_target_player)->weapon) { magic_prfmsg(634); magic_outprf(*magic_usrnum); return 0; }
+    if (i==((magic_player_view *)magic_target_player)->armor) { magic_prfmsg(635); magic_outprf(*magic_usrnum); return 0; }
     if (i>-1) {
      if (magic_advance_dice_seed() & 14) {
-      magic_prfmsg(0x264); magic_outprf(*magic_usrnum);
-      magic_prfmsg(0x25f,((magic_player_view *)magic_current_player)->name,magic_item_catalog+((magic_player_view *)magic_target_player)->items[i]*88);
-      magic_prfmsg(0x285,((magic_player_view *)magic_target_player)->hits); magic_outprf(*magic_othusn);
-      magic_prfmsg(0x260,((magic_player_view *)magic_current_player)->name,((magic_player_view *)magic_target_player)->name,magic_item_catalog+((magic_player_view *)magic_target_player)->items[i]*88);
+      magic_prfmsg(612); magic_outprf(*magic_usrnum);
+      magic_prfmsg(607,((magic_player_view *)magic_current_player)->name,magic_item_catalog+((magic_player_view *)magic_target_player)->items[i]*88);
+      magic_prfmsg(645,((magic_player_view *)magic_target_player)->hits); magic_outprf(*magic_othusn);
+      magic_prfmsg(608,((magic_player_view *)magic_current_player)->name,((magic_player_view *)magic_target_player)->name,magic_item_catalog+((magic_player_view *)magic_target_player)->items[i]*88);
       magic_broadcast_room_combat(*magic_usrnum,*magic_othusn,magic_current_room);
      } else {
-      magic_prfmsg(0x263); magic_outprf(*magic_usrnum);
-      magic_prfmsg(0x261,((magic_player_view *)magic_current_player)->name,magic_item_catalog+((magic_player_view *)magic_target_player)->items[i]*88);
-      magic_prfmsg(0x285,((magic_player_view *)magic_target_player)->hits); magic_outprf(*magic_othusn);
+      magic_prfmsg(611); magic_outprf(*magic_usrnum);
+      magic_prfmsg(609,((magic_player_view *)magic_current_player)->name,magic_item_catalog+((magic_player_view *)magic_target_player)->items[i]*88);
+      magic_prfmsg(645,((magic_player_view *)magic_target_player)->hits); magic_outprf(*magic_othusn);
       /* Sequence each source load before the destination index and pointer loads. */
       v=((magic_player_view *)magic_target_player)->items[i]; d=((magic_player_view *)magic_current_player); n=d->item_count; d=((magic_player_view *)magic_current_player); d->items[n]=v;
       v=((magic_player_view *)magic_target_player)->charges[i]; d=((magic_player_view *)magic_current_player); n=d->item_count; d=((magic_player_view *)magic_current_player); d->charges[n]=v;
@@ -1883,19 +1883,19 @@ int command_take(void)
       if (i<((magic_player_view *)magic_target_player)->weapon) ((magic_player_view *)magic_current_player)->weapon--;
       if (i<((magic_player_view *)magic_target_player)->armor) ((magic_player_view *)magic_current_player)->armor--;
       for (j=i;j<6;j++) { ((magic_player_view *)magic_target_player)->items[j]=((magic_player_view *)magic_target_player)->items[j+1]; ((magic_player_view *)magic_target_player)->charges[j]=((magic_player_view *)magic_target_player)->charges[j+1]; }
-      magic_prfmsg(0x262,((magic_player_view *)magic_current_player)->name,((magic_player_view *)magic_target_player)->name,magic_item_catalog+((magic_player_view *)magic_target_player)->items[i]*88);
+      magic_prfmsg(610,((magic_player_view *)magic_current_player)->name,((magic_player_view *)magic_target_player)->name,magic_item_catalog+((magic_player_view *)magic_target_player)->items[i]*88);
       magic_broadcast_room_combat(*magic_usrnum,*magic_othusn,magic_current_room);
      }
     } else {
-     magic_prfmsg(0x25d,((magic_player_view *)magic_target_player)->name,magic_margv[1]); magic_outprf(*magic_usrnum);
-     magic_prfmsg(0x25e,((magic_player_view *)magic_current_player)->name); magic_broadcast_room_message(((magic_player_view *)magic_current_player));
+     magic_prfmsg(605,((magic_player_view *)magic_target_player)->name,magic_margv[1]); magic_outprf(*magic_usrnum);
+     magic_prfmsg(606,((magic_player_view *)magic_current_player)->name); magic_broadcast_room_message(((magic_player_view *)magic_current_player));
     }
    } else {
-    magic_prfmsg(0x25b,magic_margv[3]); magic_outprf(*magic_usrnum);
-    magic_prfmsg(0x25c,((magic_player_view *)magic_current_player)->name); magic_broadcast_room_message(((magic_player_view *)magic_current_player));
+    magic_prfmsg(603,magic_margv[3]); magic_outprf(*magic_usrnum);
+    magic_prfmsg(604,((magic_player_view *)magic_current_player)->name); magic_broadcast_room_message(((magic_player_view *)magic_current_player));
    }
   }
- } else { magic_prfmsg(0x86); magic_outprf(*magic_usrnum); }
+ } else { magic_prfmsg(134); magic_outprf(*magic_usrnum); }
  return 0;
 }
 /*
@@ -1909,12 +1909,12 @@ int cast_player_illusion(void)
  if (((magic_player_view *)magic_current_player)->class_id==3 || ((magic_player_view *)magic_current_player)->class_id==6) {
   if (((magic_player_view *)magic_current_player)->level>6) {
    if (magic_find_room_player(magic_margv[2]) && *magic_margc>3) {
-    magic_rstrin(); magic_prfmsg(0x267,((magic_player_view *)magic_current_player)->name,magic_margv[3]);
-    magic_prfmsg(0x285,((magic_player_view *)magic_target_player)->hits); magic_outprf(*magic_othusn);
-    magic_prfmsg(0x269,((magic_player_view *)magic_target_player)->name); magic_outprf(*magic_usrnum);
-   } else { magic_prfmsg(0x268); magic_outprf(*magic_usrnum); }
-  } else { magic_prfmsg(0x26b); magic_outprf(*magic_usrnum); }
- } else { magic_prfmsg(0x26a); magic_outprf(*magic_usrnum); }
+    magic_rstrin(); magic_prfmsg(615,((magic_player_view *)magic_current_player)->name,magic_margv[3]);
+    magic_prfmsg(645,((magic_player_view *)magic_target_player)->hits); magic_outprf(*magic_othusn);
+    magic_prfmsg(617,((magic_player_view *)magic_target_player)->name); magic_outprf(*magic_usrnum);
+   } else { magic_prfmsg(616); magic_outprf(*magic_usrnum); }
+  } else { magic_prfmsg(619); magic_outprf(*magic_usrnum); }
+ } else { magic_prfmsg(618); magic_outprf(*magic_usrnum); }
  return 0;
 }
 /*
@@ -1927,7 +1927,7 @@ short find_other_player_item(const char *name)
  int i;
  if (((magic_player_view *)magic_target_player)->item_count<1) return -1;
  for (i=0;i<((magic_player_view *)magic_target_player)->item_count;i++) {
-  if (magic_sameto(name,(char *)magic_item_catalog+((magic_player_view *)magic_target_player)->items[i]*0x58)) return i;
+  if (magic_sameto(name,(char *)magic_item_catalog+((magic_player_view *)magic_target_player)->items[i]*88)) return i;
  }
  return -1;
 }
@@ -1939,11 +1939,11 @@ short find_other_player_item(const char *name)
  */
 int command_list(void)
 {
- if (((magic_player_view *)magic_current_player)->class_id==5) magic_prfmsg(0x26c);
- else if (((magic_player_view *)magic_current_player)->class_id==3) magic_prfmsg(0x26d);
- else if (((magic_player_view *)magic_current_player)->class_id==6) magic_prfmsg(0x26e);
- else if (((magic_player_view *)magic_current_player)->class_id==1) magic_prfmsg(0x26f);
- else magic_prfmsg(0x270);
+ if (((magic_player_view *)magic_current_player)->class_id==5) magic_prfmsg(620);
+ else if (((magic_player_view *)magic_current_player)->class_id==3) magic_prfmsg(621);
+ else if (((magic_player_view *)magic_current_player)->class_id==6) magic_prfmsg(622);
+ else if (((magic_player_view *)magic_current_player)->class_id==1) magic_prfmsg(623);
+ else magic_prfmsg(624);
  magic_outprf(*magic_usrnum); return 0;
 }
 /*
@@ -1960,23 +1960,23 @@ void charm_room_monster(void)
    i=magic_find_room_monster(magic_margv[2]);
    if (i>-1) {
     if (magic_roll_dice(3,1)!=1) {
-     magic_prfmsg(0x278); magic_outprf(*magic_usrnum);
-     magic_prfmsg(0x1da,((magic_player_view *)magic_current_player)->name); magic_broadcast_room_message(((magic_player_view *)magic_current_player)); return;
+     magic_prfmsg(632); magic_outprf(*magic_usrnum);
+     magic_prfmsg(474,((magic_player_view *)magic_current_player)->name); magic_broadcast_room_message(((magic_player_view *)magic_current_player)); return;
     }
     if (magic_sameas((char *)magic_current_room+0xb0,magic_text_g_5) || magic_sameas((char *)magic_current_room+0xb0,magic_text_o_4)) {
      magic_remove_room_monster(i,((magic_player_view *)magic_current_player),magic_current_room);
-     magic_prfmsg(0x273,magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(magic_current_room)+(0x48+i*4)))*100); magic_outprf(*magic_usrnum);
-     magic_prfmsg(0x274,((magic_player_view *)magic_current_player)->name,magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(magic_current_room)+(0x48+i*4)))*100); magic_broadcast_room_message(((magic_player_view *)magic_current_player)); return;
+     magic_prfmsg(627,magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(magic_current_room)+(72+i*4)))*100); magic_outprf(*magic_usrnum);
+     magic_prfmsg(628,((magic_player_view *)magic_current_player)->name,magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(magic_current_room)+(72+i*4)))*100); magic_broadcast_room_message(((magic_player_view *)magic_current_player)); return;
     }
-    magic_prfmsg(0x278); magic_outprf(*magic_usrnum);
-    magic_prfmsg(0x1da,((magic_player_view *)magic_current_player)->name); magic_broadcast_room_message(((magic_player_view *)magic_current_player)); return;
+    magic_prfmsg(632); magic_outprf(*magic_usrnum);
+    magic_prfmsg(474,((magic_player_view *)magic_current_player)->name); magic_broadcast_room_message(((magic_player_view *)magic_current_player)); return;
    }
-   magic_prfmsg(0x275,magic_margv[2]); magic_outprf(*magic_usrnum);
-   magic_prfmsg(0x25c,((magic_player_view *)magic_current_player)->name); magic_broadcast_room_message(((magic_player_view *)magic_current_player)); return;
+   magic_prfmsg(629,magic_margv[2]); magic_outprf(*magic_usrnum);
+   magic_prfmsg(604,((magic_player_view *)magic_current_player)->name); magic_broadcast_room_message(((magic_player_view *)magic_current_player)); return;
   }
-  magic_prfmsg(0x277); magic_outprf(*magic_usrnum); return;
+  magic_prfmsg(631); magic_outprf(*magic_usrnum); return;
  }
- magic_prfmsg(0x258); magic_outprf(*magic_usrnum); return;
+ magic_prfmsg(600); magic_outprf(*magic_usrnum); return;
 }
 /*
  * Command id.
@@ -1986,13 +1986,13 @@ void charm_room_monster(void)
  */
 int command_id(void)
 {
- magic_prfmsg(0x43,magic_current_room,magic_current_room+10,magic_current_room+20,magic_current_room+30,magic_current_room+40,magic_current_room+50,magic_current_room+60);
- if ((*(magic_I32 *)((magic_U8 *)(magic_current_room)+(0x490)))!=1) magic_prfmsg(0x44,magic_text_none);
- else magic_prfmsg(0x44,magic_current_room+0xfa);
- if ((*(magic_I32 *)((magic_U8 *)(magic_current_room)+(0x48c)))==0) magic_prfmsg(0x45,magic_text_none);
- else magic_prfmsg(0x45,magic_current_room+0xed);
- if ((*(magic_I32 *)((magic_U8 *)(magic_current_room)+(0xd8)))<1) magic_prfmsg(0x46,magic_text_none);
- else magic_prfmsg(0x46,magic_current_room+0xe0);
+ magic_prfmsg(67,magic_current_room,magic_current_room+10,magic_current_room+20,magic_current_room+30,magic_current_room+40,magic_current_room+50,magic_current_room+60);
+ if ((*(magic_I32 *)((magic_U8 *)(magic_current_room)+(1168)))!=1) magic_prfmsg(68,magic_text_none);
+ else magic_prfmsg(68,magic_current_room+250);
+ if ((*(magic_I32 *)((magic_U8 *)(magic_current_room)+(1164)))==0) magic_prfmsg(69,magic_text_none);
+ else magic_prfmsg(69,magic_current_room+237);
+ if ((*(magic_I32 *)((magic_U8 *)(magic_current_room)+(216)))<1) magic_prfmsg(70,magic_text_none);
+ else magic_prfmsg(70,magic_current_room+224);
  magic_outprf(*magic_usrnum); return 0;
 }
 /*
@@ -2009,11 +2009,11 @@ int command_gossip(void)
  magic_rstrin();
  if (magic_strlen(magic_input)>4) magic_strcpy(buf,magic_input+4);
  if (*magic_margc==1) {
-  magic_prfmsg(0x61); magic_outprf(*magic_usrnum); return 0;
+  magic_prfmsg(97); magic_outprf(*magic_usrnum); return 0;
  } else {
-  magic_prfmsg(0x62); magic_outprf(*magic_usrnum);
+  magic_prfmsg(98); magic_outprf(*magic_usrnum);
   magic_clrprf(); magic_prf(magic_text_empty_27);
-  magic_prfmsg(0x28b,name,buf); magic_notify_player_departure(); return 0;
+  magic_prfmsg(651,name,buf); magic_notify_player_departure(); return 0;
  }
 }
 /*
@@ -2025,10 +2025,10 @@ int command_gossip(void)
 int command_prompt(void)
 {
  if (*magic_margc==2) {
-  if (magic_sameas(magic_margv[1],magic_text_on)) { magic_prfmsg(0x28c); ((magic_player_view *)magic_current_player)->prompt_off=0; return 0; }
-  if (magic_sameas(magic_margv[1],magic_text_off)) { magic_prfmsg(0x28d); ((magic_player_view *)magic_current_player)->prompt_off=1; return 0; }
+  if (magic_sameas(magic_margv[1],magic_text_on)) { magic_prfmsg(652); ((magic_player_view *)magic_current_player)->prompt_off=0; return 0; }
+  if (magic_sameas(magic_margv[1],magic_text_off)) { magic_prfmsg(653); ((magic_player_view *)magic_current_player)->prompt_off=1; return 0; }
  }
- magic_prfmsg(0x28e); return 0;
+ magic_prfmsg(654); return 0;
 }
 /*
  * Command autocombat.
@@ -2039,10 +2039,10 @@ int command_prompt(void)
 int command_autocombat(void)
 {
  if (*magic_margc==2) {
-  if (magic_sameas(magic_margv[1],magic_text_on)) { magic_prfmsg(0x28f); ((magic_player_view *)magic_current_player)->auto_combat=1; return 0; }
-  if (magic_sameas(magic_margv[1],magic_text_off)) { magic_prfmsg(0x290); ((magic_player_view *)magic_current_player)->auto_combat=0; return 0; }
+  if (magic_sameas(magic_margv[1],magic_text_on)) { magic_prfmsg(655); ((magic_player_view *)magic_current_player)->auto_combat=1; return 0; }
+  if (magic_sameas(magic_margv[1],magic_text_off)) { magic_prfmsg(656); ((magic_player_view *)magic_current_player)->auto_combat=0; return 0; }
  }
- magic_prfmsg(0x291); return 0;
+ magic_prfmsg(657); return 0;
 }
 /*
  * Resolve monster attack.
@@ -2055,48 +2055,48 @@ int resolve_monster_attack(magic_player_view *magic_p,magic_U8 *volatile m,int i
  int damage,threshold; char weapon[32],attack[16]; register int roll;
  magic_combat_damage_applied=0;
  if (magic_p->weapon==-1) { roll=2; magic_strcpy(weapon,(char *)magic_text_hands_2); }
- else { roll=(*(magic_I32 *)((magic_U8 *)(((char *)magic_item_catalog+(magic_p->items[magic_p->weapon])*88))+(0x24))); magic_strcpy(weapon,((char *)magic_item_catalog+(magic_p->items[magic_p->weapon])*88)); }
+ else { roll=(*(magic_I32 *)((magic_U8 *)(((char *)magic_item_catalog+(magic_p->items[magic_p->weapon])*88))+(36))); magic_strcpy(weapon,((char *)magic_item_catalog+(magic_p->items[magic_p->weapon])*88)); }
  /* Keep the initialized roll in the preferred saved register. */
  roll=roll;
  damage=magic_roll_dice(roll,1)+magic_strength_attack_bonus(magic_p->strength);
  if (damage<1) {
-  magic_prfmsg(0x96,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100)); magic_outprf(user);
+  magic_prfmsg(150,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100)); magic_outprf(user);
   magic_prfmsg(0xa8,magic_p->name,(char *)((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100),(char *)magic_p+0xf8,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100)); magic_broadcast_room_message(magic_p);
  } else {
-  threshold=magic_calculate_attack_threshold(magic_p->level,(*(magic_I32 *)((magic_U8 *)(((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100))+(0x24))));
+  threshold=magic_calculate_attack_threshold(magic_p->level,(*(magic_I32 *)((magic_U8 *)(((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100))+(36))));
   /* Comparing the assigned roll directly lets BCC use INC flags. */
   if ((roll=magic_strength_attack_bonus(magic_p->strength),roll>-1)) threshold-=magic_strength_attack_bonus(magic_p->strength); else threshold+=magic_strength_attack_bonus(magic_p->strength);
   if ((roll=magic_dexterity_attack_bonus(magic_p->dexterity),roll>-1)) threshold-=magic_dexterity_attack_bonus(magic_p->dexterity); else threshold+=magic_dexterity_attack_bonus(magic_p->dexterity);
-  if (magic_roll_dice(20,1)>=threshold) { magic_prfmsg(0x94); magic_outprf(user); }
+  if (magic_roll_dice(20,1)>=threshold) { magic_prfmsg(148); magic_outprf(user); }
   else {
-   magic_prfmsg(0x95,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100),weapon,damage); magic_outprf(user);
-   magic_prfmsg(0xa6,magic_p->name,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100),(char *)magic_p+0xf8,weapon); magic_broadcast_room_message(magic_p);
+   magic_prfmsg(149,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100),weapon,damage); magic_outprf(user);
+   magic_prfmsg(166,magic_p->name,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100),(char *)magic_p+248,weapon); magic_broadcast_room_message(magic_p);
    magic_damage_room_monster(damage,i,magic_p,m);
   }
-  if ((*(magic_I32 *)((magic_U8 *)(m)+(0x60+i*4)))<1) {
+  if ((*(magic_I32 *)((magic_U8 *)(m)+(96+i*4)))<1) {
    magic_p->combat_target=-1;
-   magic_prfmsg(0x97,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100)); magic_outprf(user);
-   magic_prfmsg(0xa5,magic_p->name,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100)); magic_broadcast_room_message(magic_p);
-   magic_p->experience+=(*(magic_I32 *)((magic_U8 *)(((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100))+(0x44)));
-   magic_drop_monster_treasure(i,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100)); magic_remove_room_monster(i,magic_p,m);
+   magic_prfmsg(151,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100)); magic_outprf(user);
+   magic_prfmsg(165,magic_p->name,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100)); magic_broadcast_room_message(magic_p);
+   magic_p->experience+=(*(magic_I32 *)((magic_U8 *)(((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100))+(68)));
+   magic_drop_monster_treasure(i,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100)); magic_remove_room_monster(i,magic_p,m);
   } else {
    roll=magic_roll_dice(3,1);
    if ((*(magic_I32 *)((magic_U8 *)(((char *)magic_item_catalog+((*(magic_I32 *)((magic_U8 *)(((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100))+(0x4c))))*88))+(0x28)))==1 && roll==1) {
-    roll=(*(magic_I32 *)((magic_U8 *)(((char *)magic_item_catalog+((*(magic_I32 *)((magic_U8 *)(((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100))+(0x4c))))*88))+(0x24)));
+    roll=(*(magic_I32 *)((magic_U8 *)(((char *)magic_item_catalog+((*(magic_I32 *)((magic_U8 *)(((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100))+(76))))*88))+(36)));
     /* Keep the initialized roll in the preferred saved register. */
  roll=roll;
- damage=magic_roll_dice(roll,1); magic_strcpy(attack,((char *)magic_item_catalog+((*(magic_I32 *)((magic_U8 *)(((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100))+(0x4c))))*88));
+ damage=magic_roll_dice(roll,1); magic_strcpy(attack,((char *)magic_item_catalog+((*(magic_I32 *)((magic_U8 *)(((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100))+(76))))*88));
    } else if ((*(magic_I32 *)((magic_U8 *)(((char *)magic_item_catalog+((*(magic_I32 *)((magic_U8 *)(((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100))+(0x50))))*88))+(0x28)))==1 && roll==2) {
-    roll=(*(magic_I32 *)((magic_U8 *)(((char *)magic_item_catalog+((*(magic_I32 *)((magic_U8 *)(((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100))+(0x50))))*88))+(0x24)));
+    roll=(*(magic_I32 *)((magic_U8 *)(((char *)magic_item_catalog+((*(magic_I32 *)((magic_U8 *)(((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100))+(80))))*88))+(36)));
     /* Keep the initialized roll in the preferred saved register. */
  roll=roll;
- damage=magic_roll_dice(roll,1); magic_strcpy(attack,((char *)magic_item_catalog+((*(magic_I32 *)((magic_U8 *)(((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100))+(0x50))))*88));
+ damage=magic_roll_dice(roll,1); magic_strcpy(attack,((char *)magic_item_catalog+((*(magic_I32 *)((magic_U8 *)(((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100))+(80))))*88));
    } else {
-    roll=(*(magic_I32 *)((magic_U8 *)(((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100))+(0x28))); /* Keep the initialized roll in the preferred saved register. */
+    roll=(*(magic_I32 *)((magic_U8 *)(((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100))+(40))); /* Keep the initialized roll in the preferred saved register. */
  roll=roll;
- damage=magic_roll_dice(roll,1); magic_strcpy(attack,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100)+0x2c);
+ damage=magic_roll_dice(roll,1); magic_strcpy(attack,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100)+44);
    }
-   if (magic_p->armor==-1) roll=9; else roll=(*(magic_I32 *)((magic_U8 *)(((char *)magic_item_catalog+(magic_p->items[magic_p->armor])*88))+(0x24)));
+   if (magic_p->armor==-1) roll=9; else roll=(*(magic_I32 *)((magic_U8 *)(((char *)magic_item_catalog+(magic_p->items[magic_p->armor])*88))+(36)));
    threshold=magic_calculate_attack_threshold(1,roll);
    if ((roll=magic_dexterity_attack_bonus(magic_p->dexterity),roll>-1)) threshold+=magic_dexterity_attack_bonus(magic_p->dexterity); else threshold-=magic_dexterity_attack_bonus(magic_p->dexterity);
    roll=magic_roll_dice(20,1);
@@ -2104,11 +2104,11 @@ int resolve_monster_attack(magic_player_view *magic_p,magic_U8 *volatile m,int i
     if (roll>9) magic_prfmsg(0x18f,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100)); else magic_prfmsg(0xb2,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100));
     magic_outprf(user); roll=0;
    } else {
-    if (magic_strlen(attack)>0) magic_prfmsg(0x98,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100),attack,damage);
-    else magic_prfmsg(0xa7,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100),damage);
+    if (magic_strlen(attack)>0) magic_prfmsg(152,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100),attack,damage);
+    else magic_prfmsg(167,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100),damage);
     magic_outprf(user);
-    if (magic_strlen(attack)>0) magic_prfmsg(0xa3,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100),magic_p->name,attack);
-    else magic_prfmsg(0xa4,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(0x48+(i)*4)))*100),magic_p->name);
+    if (magic_strlen(attack)>0) magic_prfmsg(163,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100),magic_p->name,attack);
+    else magic_prfmsg(164,((char *)magic_monster_catalog+(*(magic_I32 *)((magic_U8 *)(m)+(72+(i)*4)))*100),magic_p->name);
     magic_broadcast_room_message(magic_p); roll=magic_damage_player_record(damage,magic_p);
    }
    if (roll==1) {
@@ -2117,15 +2117,15 @@ int resolve_monster_attack(magic_player_view *magic_p,magic_U8 *volatile m,int i
     magic_p->constitution--;
     if (magic_p->constitution>0) {
      magic_dfaSetBlk(magic_room_file); magic_combat_damage_applied=1;
-     magic_prfmsg(0x27e); magic_outprf(user);
+     magic_prfmsg(638); magic_outprf(user);
      magic_p->gold=0; magic_p->item_count=0; magic_p->weapon=-1; magic_p->armor=-1; magic_p->hits=magic_p->max_hits/2;
-     magic_prfmsg(0x70,magic_p->name); magic_broadcast_room_message(magic_p);
+     magic_prfmsg(112,magic_p->name); magic_broadcast_room_message(magic_p);
     } else {
-     magic_prfmsg(0x27f); magic_prfmsg(0x1e); magic_outprf(user);
+     magic_prfmsg(639); magic_prfmsg(30); magic_outprf(user);
      *magic_usaptr=magic_uacoff(user); *magic_usrptr=magic_usroff(user);
-     magic_target_room=magic_rooms+user*0x494;
-     magic_target_player=(magic_player_record *)(magic_players+user*0x1a8);
-     (*(magic_I32 *)((magic_U8 *)(*magic_usrptr)+(0x1c)))=5;
+     magic_target_room=magic_rooms+user*1172;
+     magic_target_player=(magic_player_record *)(magic_players+user*424);
+     (*(magic_I32 *)((magic_U8 *)(*magic_usrptr)+(28)))=5;
     }
     return 0;
    }
@@ -2142,12 +2142,12 @@ int resolve_monster_attack(magic_player_view *magic_p,magic_U8 *volatile m,int i
 int command_where(void)
 {
  int i;
- magic_prfmsg(0x293);
+ magic_prfmsg(659);
  for (i=0;i<*magic_nterms;i++) {
   *magic_usrptr=magic_usroff(i);
-  magic_target_player=(magic_player_record *)(magic_players+i*0x1a8);
-  if ((*(magic_I32 *)((magic_U8 *)(*magic_usrptr)+(0x18)))==magic_module_state)
-   magic_prfmsg(0x294,((magic_player_view *)magic_target_player)->name,((magic_player_view *)magic_target_player)->level,((magic_player_view *)magic_target_player)->room);
+  magic_target_player=(magic_player_record *)(magic_players+i*424);
+  if ((*(magic_I32 *)((magic_U8 *)(*magic_usrptr)+(24)))==magic_module_state)
+   magic_prfmsg(660,((magic_player_view *)magic_target_player)->name,((magic_player_view *)magic_target_player)->level,((magic_player_view *)magic_target_player)->room);
  }
  magic_outprf(*magic_usrnum);
  *magic_usrptr=magic_usroff(*magic_usrnum);
